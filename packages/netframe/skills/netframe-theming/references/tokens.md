@@ -4,6 +4,20 @@
 
 Default values on `:root`. Override any token with plain CSS; no rebuild.
 
+## default
+
+| Token | Default |
+| --- | --- |
+| `--nf-default-color-warning` | `#fca311` |
+| `--nf-default-font-display` | `Space Grotesk, system-ui, sans-serif` |
+| `--nf-default-font-body` | `JetBrains Mono, Courier New, monospace` |
+| `--nf-default-font-mono` | `JetBrains Mono, Courier New, monospace` |
+| `--nf-default-font-label` | `VT323, Courier New, monospace` |
+| `--nf-default-border-thin` | `1px` |
+| `--nf-default-border-base` | `1px` |
+| `--nf-default-border-medium` | `2px` |
+| `--nf-default-border-thick` | `4px` |
+
 ## color
 
 | Token | Default |
@@ -168,27 +182,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#000000` |
 | `--nf-color-surface` | `#0f0f0f` |
 | `--nf-color-surface-lowest` | `#0a0a0a` |
@@ -221,27 +214,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#0d0d0d` |
 | `--nf-color-surface` | `#141414` |
 | `--nf-color-surface-lowest` | `#0f0f0f` |
@@ -274,27 +246,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#1a0b2e` |
 | `--nf-color-surface` | `#221340` |
 | `--nf-color-surface-lowest` | `#160930` |
@@ -331,27 +282,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#050505` |
 | `--nf-color-surface` | `#0e0e0c` |
 | `--nf-color-surface-lowest` | `#090908` |
@@ -375,7 +305,7 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-color-on-error` | `#000000` |
 | `--nf-color-text` | `#e8e0cc` |
 | `--nf-color-text-muted` | `#c0b080` |
-| `--nf-color-text-subtle` | `#907040` |
+| `--nf-color-text-subtle` | `#b09a70` |
 | `--nf-color-text-inverse` | `#000000` |
 | `--nf-color-border` | `#2c2618` |
 | `--nf-color-border-strong` | `#5a4820` |
@@ -403,27 +333,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#000b00` |
 | `--nf-color-surface` | `#001200` |
 | `--nf-color-surface-lowest` | `#000a00` |
@@ -460,27 +369,6 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 
 | Token | Value |
 | --- | --- |
-| `--nf-font-interface` | `initial` |
-| `--nf-border-control` | `initial` |
-| `--nf-button-shadow` | `initial` |
-| `--nf-panel-shadow` | `initial` |
-| `--nf-pressed-offset` | `initial` |
-| `--nf-font-control-heading` | `initial` |
-| `--nf-color-label` | `initial` |
-| `--nf-color-input-text` | `initial` |
-| `--nf-color-input-border` | `initial` |
-| `--nf-color-input-placeholder` | `initial` |
-| `--nf-color-success` | `initial` |
-| `--nf-color-status-warning` | `initial` |
-| `--nf-tab-selected-surface` | `initial` |
-| `--nf-button-primary-hover` | `initial` |
-| `--nf-button-primary-hover-text` | `initial` |
-| `--nf-button-secondary-hover` | `initial` |
-| `--nf-button-secondary-hover-text` | `initial` |
-| `--nf-panel-header-surface` | `initial` |
-| `--nf-panel-header-border` | `initial` |
-| `--nf-panel-overflow` | `initial` |
-| `--nf-corner-content` | `initial` |
 | `--nf-color-bg` | `#0d0d0d` |
 | `--nf-color-surface` | `#141414` |
 | `--nf-color-surface-lowest` | `#0a0a0a` |
@@ -525,3 +413,58 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-crt-rgb-r` | `rgba(255, 0, 0, 0.04)` |
 | `--nf-crt-rgb-g` | `rgba(0, 0, 0, 0.00)` |
 | `--nf-crt-rgb-b` | `rgba(0, 0, 0, 0.00)` |
+
+### `nf-theme-noir`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `#10100f` |
+| `--nf-color-surface` | `#1b1a17` |
+| `--nf-color-surface-lowest` | `#151412` |
+| `--nf-color-surface-low` | `#1b1a17` |
+| `--nf-color-surface-container` | `#211f1b` |
+| `--nf-color-surface-high` | `#27251f` |
+| `--nf-color-surface-highest` | `#2d2a24` |
+| `--nf-color-surface-bright` | `#363229` |
+| `--nf-color-primary` | `#c3a46b` |
+| `--nf-color-on-primary` | `#10100f` |
+| `--nf-color-primary-dim` | `#ac8f5a` |
+| `--nf-color-primary-fixed` | `#d6ba86` |
+| `--nf-color-secondary` | `#91a9ad` |
+| `--nf-color-on-secondary` | `#10100f` |
+| `--nf-color-secondary-dim` | `#748e94` |
+| `--nf-color-tertiary` | `#d8cebc` |
+| `--nf-color-on-tertiary` | `#10100f` |
+| `--nf-color-tertiary-dim` | `#b8b0a0` |
+| `--nf-color-success` | `#9aae91` |
+| `--nf-color-warning` | `#d4ae69` |
+| `--nf-color-status-warning` | `var(--nf-color-warning)` |
+| `--nf-color-error` | `#da8e80` |
+| `--nf-color-error-container` | `#482721` |
+| `--nf-color-on-error` | `#10100f` |
+| `--nf-color-text` | `#e8e1d2` |
+| `--nf-color-text-muted` | `#b8b0a0` |
+| `--nf-color-text-subtle` | `#a49b89` |
+| `--nf-color-text-inverse` | `#10100f` |
+| `--nf-color-border` | `#48443a` |
+| `--nf-color-border-strong` | `#8b8271` |
+| `--nf-font-display` | `'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif` |
+| `--nf-font-interface` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-font-control-heading` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-border-control` | `1px` |
+| `--nf-button-shadow` | `0 1px 2px rgb(0 0 0 / 30%)` |
+| `--nf-panel-shadow` | `0 6px 20px rgb(0 0 0 / 30%)` |
+| `--nf-pressed-offset` | `1px` |
+| `--nf-color-label` | `var(--nf-color-text-muted)` |
+| `--nf-color-input-text` | `var(--nf-color-text)` |
+| `--nf-color-input-border` | `var(--nf-color-border-strong)` |
+| `--nf-color-input-placeholder` | `var(--nf-color-text-muted)` |
+| `--nf-input-shadow` | `inset 0 1px 4px rgb(0 0 0 / 35%)` |
+| `--nf-button-primary-hover` | `var(--nf-color-primary-fixed)` |
+| `--nf-button-primary-hover-text` | `var(--nf-color-on-primary)` |
+| `--nf-button-secondary-hover` | `var(--nf-color-secondary)` |
+| `--nf-button-secondary-hover-text` | `var(--nf-color-on-secondary)` |
+| `--nf-panel-header-surface` | `var(--nf-color-surface-container)` |
+| `--nf-panel-header-border` | `1px solid var(--nf-color-border)` |
+| `--nf-panel-overflow` | `visible` |
+| `--nf-tab-selected-surface` | `transparent` |

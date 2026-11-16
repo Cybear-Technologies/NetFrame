@@ -24,7 +24,7 @@ test('every var(--nf-*) without a fallback is defined on :root', () => {
   assert.deepEqual([...missing], []);
 });
 
-test('six alternate themes compile alongside the default palette', () => {
+test('seven alternate themes compile alongside the default palette', () => {
   assert.deepEqual(Object.keys(palettes()).sort(), [
     'default',
     'nf-theme-chiba-city',
@@ -32,8 +32,22 @@ test('six alternate themes compile alongside the default palette', () => {
     'nf-theme-iron-signal',
     'nf-theme-neon-80s',
     'nf-theme-night-city',
+    'nf-theme-noir',
     'nf-theme-renaissance',
   ]);
+});
+
+test('Noir semantic text and necessary field boundaries meet contrast requirements', () => {
+  const palette = palettes()['nf-theme-noir'];
+  const color = (token) => resolveColor(`var(--nf-color-${token})`, palette);
+  for (const token of ['text', 'text-muted', 'text-subtle', 'success', 'warning', 'error']) {
+    for (const surface of ['bg', 'surface-lowest', 'surface-low', 'surface-container', 'surface-high', 'surface-highest', 'surface-bright']) {
+      assert.ok(contrast(color(token), color(surface)) >= 4.5, `${token} on ${surface}`);
+    }
+  }
+  for (const surface of ['surface-lowest', 'surface-low']) {
+    assert.ok(contrast(color('input-border'), color(surface)) >= 3, `field boundary on ${surface}`);
+  }
 });
 
 // Filled button states: every background swap must carry its own foreground.
@@ -100,7 +114,7 @@ test('brand colours reach 4.5:1 as text on every surface and behind their on-* c
   assert.deepEqual(failures, []);
 });
 
-test('alerts use opaque surfaces with readable text and links in all seven palettes', () => {
+test('alerts use opaque surfaces with readable text and links in all palettes', () => {
   assert.equal(rules.get('.nf-alert')['background-color'], 'var(--nf-color-surface-high)');
   assert.equal(rules.get('.nf-alert').color, 'var(--nf-color-text)');
   for (const [name, palette] of Object.entries(palettes())) {

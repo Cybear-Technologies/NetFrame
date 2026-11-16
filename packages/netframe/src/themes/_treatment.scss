@@ -17,6 +17,7 @@
   --nf-color-input-text: initial;
   --nf-color-input-border: initial;
   --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
   --nf-color-success: initial;
   --nf-color-status-warning: initial;
   --nf-tab-selected-surface: initial;
@@ -28,7 +29,6 @@
   --nf-panel-header-border: initial;
   --nf-panel-overflow: initial;
   --nf-corner-content: initial;
-
 }
 
 // Zero specificity preserves explicit typography utilities on the boundary.
@@ -36,5 +36,20 @@
 @mixin nf-theme-interface($nf-theme) {
   :where(.#{$nf-theme}) {
     font-family: var(--nf-font-interface, var(--nf-font-body));
+  }
+
+  // Reset only at nested boundaries. Standalone themes still inherit runtime
+  // :root font overrides. Zero specificity lets explicit consumer overrides
+  // and each theme's own declared fonts/borders take precedence.
+  :where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.#{$nf-theme}) {
+    --nf-font-display: var(--nf-default-font-display);
+    --nf-font-body: var(--nf-default-font-body);
+    --nf-font-mono: var(--nf-default-font-mono);
+    --nf-font-label: var(--nf-default-font-label);
+    --nf-border-thin: var(--nf-default-border-thin);
+    --nf-border-base: var(--nf-default-border-base);
+    --nf-border-medium: var(--nf-default-border-medium);
+    --nf-border-thick: var(--nf-default-border-thick);
+    --nf-color-warning: var(--nf-default-color-warning);
   }
 }

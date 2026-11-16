@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "shared": "Generate one complete static HTML document using only the installed NetFrame package and the supplied packaged consumer skills/references. No framework, runtime dependency, external resource, CDN, docs-only CSS, or invented nf-* class/token/API. Use ./node_modules/netframe/dist/netframe.css and ./node_modules/netframe/dist/themes.css. Self-contained optional JavaScript is allowed. Use component classes instead of recreating their visual treatments. Add only practical page-layout CSS. Keep all controls square. Ensure labels, states, focus, long content, 320px reflow and 200% text enlargement work, including headings inside narrow cards. Return only the HTML source, with no markdown fences or explanation. Do not include inspiration captions or franchise references.",
+  "tasks": [
+    {
+      "id": "settings",
+      "prompt": "Create a Renaissance account settings form headed Settings. Use an input group with a prefix addon and a labelled Account identifier text field, an associated validation message with aria-invalid=true initially, a native switch labelled Email notifications, and Save settings and Reset actions. Include a long helper message and account identifier archive_operations_team_europe_west_2026. Layout must fit a narrow phone and a desktop column. No submission backend is needed."
+    },
+    {
+      "id": "dashboard",
+      "prompt": "Create a Noir dashboard headed Operations. Use multiple cards, interactive Overview and Activity tabs, Healthy and Degraded textual status indicators, and a table with a caption or accessible label. Table contains at least three rows and a long identifier archive_operations_europe_west_primary_2026. Tabs must update aria-selected, panel visibility and keyboard focus using the documented optional controller. Make wide table content locally scrollable without widening the page."
+    },
+    {
+      "id": "reflow",
+      "prompt": "Create a responsive Renaissance page headed Archive delivery with cards, fields, a badge and multiple adjacent action buttons. Include the exact long identifier operations_archive_distribution_identifier_without_breaks_2026_europe_west and a long URL https://example.invalid/archive/operations/primary-delivery-manifest-2026.json as visible text. Include a long validation message associated with a labelled Destination field and two long action labels. Preserve access to every character at 320px and with doubled text size."
+    },
+    {
+      "id": "modal",
+      "prompt": "Create a Noir page with two independent modal instances, opened by Open connection and Open archive buttons. Each dialog has an accessible title, close button, a labelled text field and a Cancel action. Use the documented optional modal controller, adapting selectors as needed for multiple instances with unique IDs. Closed dialogs must be hidden; open/close, Escape, focus trap, focus restoration and background inertness must work. Content must fit short landscape and phone layouts."
+    },
+    {
+      "id": "themes",
+      "prompt": "Create a small responsive page with a Theme select offering exactly Default, Renaissance and Noir. Selection must apply the corresponding public theme class, remove the previous class, persist under localStorage key nf-theme, and survive reload. Storage errors must not break switching. Show a card with a labelled Account field, primary and secondary buttons, and a small tab bar so component treatments can be compared. No class is the default theme."
+    }
+  ]
+}

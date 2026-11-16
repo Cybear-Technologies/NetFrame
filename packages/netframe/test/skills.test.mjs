@@ -115,7 +115,7 @@ test('theme hex values in the root README match the compiled palettes', () => {
   const readme = fs.readFileSync(path.join(REPO, 'README.md'), 'utf8');
   const all = palettes();
   const sections = [...readme.matchAll(/^### (DEFAULT|`(nf-theme-[a-z0-9-]+)`)\n\n> (.+)$/gm)];
-  assert.equal(sections.length, 7, 'expected the default palette plus six themes in the README');
+  assert.equal(sections.length, Object.keys(all).length, 'README must cover every compiled palette');
   const problems = [];
   for (const [, heading, theme, line] of sections) {
     const palette = all[theme ?? 'default'];

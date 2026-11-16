@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" class="nf-theme-renaissance">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings</title>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--nf-color-bg);
+      color: var(--nf-color-text);
+      font-family: var(--nf-font-body);
+    }
+    main {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 44rem;
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+      padding-bottom: max(var(--nf-space-6), env(safe-area-inset-bottom));
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--nf-font-display);
+      font-size: var(--nf-text-4xl);
+      line-height: var(--nf-leading-tight);
+    }
+    .settings-form {
+      display: grid;
+      gap: var(--nf-space-6);
+    }
+    .settings-form > *, .nf-field {
+      min-width: 0;
+    }
+    .nf-input-group > .nf-input {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .intro {
+      margin: var(--nf-space-3) 0 var(--nf-space-6);
+      line-height: var(--nf-leading-relaxed);
+    }
+    p, label, .nf-input-group-addon {
+      overflow-wrap: anywhere;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nf-space-3);
+    }
+    .status {
+      margin: 0;
+      min-height: 1.5em;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 24rem) {
+      main { padding: var(--nf-space-4); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="nf-card" aria-labelledby="settings-heading">
+      <header class="nf-card-header">
+        <h1 id="settings-heading">Settings</h1>
+      </header>
+      <div class="nf-card-body">
+        <p class="intro nf-text-muted">Manage your account identity and notification preferences.</p>
+        <form id="settings-form" class="settings-form" novalidate>
+          <div class="nf-field">
+            <label class="nf-label" for="account-identifier">Account identifier</label>
+            <div class="nf-input-group nf-input-group-stacked">
+              <span class="nf-input-group-addon" id="account-prefix">Account /</span>
+              <input
+                class="nf-input"
+                type="text"
+                id="account-identifier"
+                name="account_identifier"
+                value="archive_operations_team_europe_west_2026"
+                required
+                maxlength="32"
+                pattern="[a-z0-9_]+"
+                aria-invalid="true"
+                aria-describedby="account-prefix account-helper account-error"
+                spellcheck="false"
+                autocapitalize="none"
+              >
+            </div>
+            <p class="nf-helper" id="account-helper">Use 1–32 lowercase letters, numbers, or underscores. This identifier helps your colleagues recognize the account across shared archives, exported records, and notification messages; choose a stable name that remains understandable when your team’s responsibilities or location change. Long identifiers can be reviewed by moving the cursor within the field.</p>
+            <p class="nf-helper nf-helper-error" id="account-error">The current identifier is too long. Shorten it to 32 characters or fewer.</p>
+          </div>
+
+          <label class="nf-switch" for="email-notifications">
+            <input class="nf-switch-input" type="checkbox" role="switch" id="email-notifications" name="email_notifications" checked>
+            <span class="nf-switch-track" aria-hidden="true"></span>
+            <span class="nf-switch-label">Email notifications</span>
+          </label>
+
+          <div class="actions">
+            <button class="nf-button nf-button-primary" type="submit">Save settings</button>
+            <button class="nf-button nf-button-outline" type="reset">Reset</button>
+          </div>
+          <p class="status nf-text-muted" id="settings-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('settings-form');
+      const identifier = document.getElementById('account-identifier');
+      const error = document.getElementById('account-error');
+      const status = document.getElementById('settings-status');
+
+      function validate() {
+        const value = identifier.value;
+        const message = !value
+          ? 'Enter an account identifier.'
+          : value.length > 32
+            ? 'The current identifier is too long. Shorten it to 32 characters or fewer.'
+            : !/^[a-z0-9_]+$/.test(value)
+              ? 'Use only lowercase letters, numbers, and underscores.'
+              : '';
+        identifier.setAttribute('aria-invalid', String(Boolean(message)));
+        error.textContent = message;
+        error.hidden = !message;
+        return !message;
+      }
+
+      identifier.addEventListener('input', () => {
+        validate();
+        status.textContent = '';
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!validate()) {
+          status.textContent = 'Settings were not saved. Review the account identifier.';
+          identifier.focus();
+          return;
+        }
+        status.textContent = 'Settings validated. This demonstration does not store or send your changes.';
+      });
+
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          validate();
+          status.textContent = 'Original settings restored.';
+        }, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

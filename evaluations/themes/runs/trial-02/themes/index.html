@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Theme preview</title>
+  <script>
+    (() => {
+      const allowed = ['nf-theme-renaissance', 'nf-theme-noir'];
+      try {
+        const saved = localStorage.getItem('nf-theme');
+        if (allowed.includes(saved)) document.documentElement.classList.add(saved);
+      } catch {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--nf-color-bg);
+      color: var(--nf-color-text);
+      font-family: var(--nf-font-body);
+    }
+    main {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 48rem;
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+    }
+    h1 { font-family: var(--nf-font-display); overflow-wrap: anywhere; }
+    .page-heading { margin-bottom: var(--nf-space-8); }
+    .theme-field { max-width: 24rem; }
+    .nf-card { min-width: 0; }
+    .nf-card-header, .nf-card-body, .nf-card-footer { overflow-wrap: anywhere; }
+    .nf-field { min-width: 0; }
+    .nf-input, .nf-select { box-sizing: border-box; max-width: 100%; }
+    .actions { gap: var(--nf-space-3); }
+    .preview-tabs { margin-top: var(--nf-space-6); }
+    .nf-tab-list { max-width: 100%; }
+    .nf-tab-panel p { margin-block: var(--nf-space-4); }
+    @media (max-width: 360px) {
+      main { padding: var(--nf-space-4); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-heading">
+      <h1>Theme preview</h1>
+      <p class="nf-text-muted">Compare account controls across three palettes.</p>
+      <div class="nf-field theme-field">
+        <label class="nf-label" for="theme">Theme</label>
+        <select class="nf-select" id="theme" name="theme">
+          <option value="">Default</option>
+          <option value="nf-theme-renaissance">Renaissance</option>
+          <option value="nf-theme-noir">Noir</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="nf-card" aria-labelledby="account-title">
+      <div class="nf-card-header">
+        <h2 class="nf-card-title" id="account-title">Account settings</h2>
+        <p class="nf-card-subtitle">A compact component preview</p>
+      </div>
+      <div class="nf-card-body">
+        <div class="nf-field">
+          <label class="nf-label" for="account">Account</label>
+          <input class="nf-input" id="account" name="account" type="text"
+            autocomplete="username" value="alex.morgan" aria-describedby="account-help">
+          <p class="nf-helper" id="account-help">Use your account name, including any organization identifier.</p>
+        </div>
+
+        <div class="nf-tabs preview-tabs">
+          <div class="nf-tab-list" role="tablist" aria-label="Account information">
+            <button class="nf-tab" type="button" role="tab" id="profile-tab"
+              aria-selected="true" aria-controls="profile-panel">Profile</button>
+            <button class="nf-tab" type="button" role="tab" id="security-tab"
+              aria-selected="false" aria-controls="security-panel" tabindex="-1">Security</button>
+          </div>
+          <div class="nf-tab-panel" role="tabpanel" id="profile-panel"
+            aria-labelledby="profile-tab" tabindex="0">
+            <p>Your account name identifies your profile across shared workspaces.</p>
+          </div>
+          <div class="nf-tab-panel" role="tabpanel" id="security-panel"
+            aria-labelledby="security-tab" tabindex="0" hidden>
+            <p>Keep your account details current and review access regularly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="nf-card-footer nf-flex nf-flex-wrap actions">
+        <button class="nf-button nf-button-primary" type="button" id="save">Save changes</button>
+        <button class="nf-button nf-button-secondary" type="button" id="reset">Reset account</button>
+      </div>
+    </section>
+    <p role="status" id="feedback" aria-live="polite"></p>
+  </main>
+  <script>
+    (() => {
+      const themes = ['nf-theme-renaissance', 'nf-theme-noir'];
+      const root = document.documentElement;
+      const select = document.getElementById('theme');
+      select.value = themes.find(theme => root.classList.contains(theme)) || '';
+
+      select.addEventListener('change', () => {
+        const value = themes.includes(select.value) ? select.value : '';
+        root.classList.remove(...themes);
+        if (value) root.classList.add(value);
+        try { localStorage.setItem('nf-theme', value); } catch {}
+      });
+
+      document.querySelectorAll('.nf-tab-list').forEach(list => {
+        const tabs = [...list.querySelectorAll('.nf-tab')];
+        function activate(tab, focus = false) {
+          tabs.forEach(item => {
+            const active = item === tab;
+            item.setAttribute('aria-selected', String(active));
+            item.tabIndex = active ? 0 : -1;
+            document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+          });
+          if (focus) tab.focus();
+        }
+        list.addEventListener('click', event => {
+          const tab = event.target.closest('.nf-tab');
+          if (tabs.includes(tab)) activate(tab);
+        });
+        list.addEventListener('keydown', event => {
+          const index = tabs.indexOf(document.activeElement);
+          if (index < 0) return;
+          const next = {
+            ArrowRight: tabs[(index + 1) % tabs.length],
+            ArrowLeft: tabs[(index - 1 + tabs.length) % tabs.length],
+            Home: tabs[0],
+            End: tabs[tabs.length - 1]
+          }[event.key];
+          if (next) {
+            event.preventDefault();
+            activate(next, true);
+          }
+        });
+      });
+
+      const account = document.getElementById('account');
+      const feedback = document.getElementById('feedback');
+      document.getElementById('save').addEventListener('click', () => {
+        feedback.textContent = 'Preview updated. Account changes are not stored.';
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        account.value = account.defaultValue;
+        feedback.textContent = 'Account field reset.';
+      });
+    })();
+  </script>
+</body>
+</html>

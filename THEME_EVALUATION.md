@@ -1,41 +1,112 @@
-# Theme evaluation gates
+# Renaissance + Noir evaluation record
 
-Status applies to final theme implementation, not baseline. No final gate passed yet.
+Final acceptance remains **open**. Source implementation, production sweeps and packaged-consumer evaluations are substantial; they do not certify every component/state or real-device/AT combination. `THEME_IMPLEMENTATION_STATUS.md` is the resume entry; `THEME_COMPONENT_COVERAGE.md` is the evidence-based component inventory.
 
-| Gate | Required coverage | Status / evidence | Precise next action |
-| --- | --- | --- | --- |
-| A Production docs | Build + preview, current CSS/fonts/references, selectors on landing/docs, persistence/reload/navigation/switch-away, console/assets/links, computed styles + interactions | partial Renaissance pass: selector/persistence/navigation/switch-away, shell vs explicit effects, current CSS/llms byte sync; Noir not run | Complete route/assets/link checks for both themes; add Noir |
-| B Reflow/layout | Every public route at 320/390/768/desktop, representative 1024/1440, actual breakpoints ±1, short landscape; default/Renaissance/Noir + sample other fonts; independent narrow fixtures; long content/expanded overlays/200% text; box containment/hit tests/local scrolling/focus | partial: representative 280px local fixture, 200% text and production button screenshots; existing default responsive suite passes; required themed route sweep not run | Extend existing responsive helpers/specs for full requested dimensions; new foundation/Renaissance specs already explicitly mobile-selected |
-| C Code panels | Demo + standalone MDX; HTML/CSS/JS/shell/import paths; phone width, copy fidelity/indentation/newlines, copy-button reachability, keyboard scrolling, increased text size | existing demo-code/copy tests pass; theme-specific expanded evaluations not run | Reuse demo-code tests; add MDX code-panel coverage and original-source comparisons |
-| D References/examples | Build before generator; freshness, public classes/tokens/imports/theme lists, recipe labels; run executable controllers, multiple instances; package/CLI/skills tests | current partial implementation pass: build/generator/freshness/package/CLI/skills/executable examples; final Noir/docs output not available | Repeat against final assets; add multiple-instance/consumer coverage |
-| E Consumer generation | Five versioned tasks, actual packed npm package + packaged skills only; retain raw outputs; valid APIs/HTML/labels/states/focus/responsiveness/interactions/no external assets; frozen regressions distinct from fresh runs | not started | Create versioned task prompts/rubric and clean packed consumer fixture; discover available generation tooling. Record model/version/prompts/output/failures. Do not hand-correct and claim generation success |
-| F Handoff | Commands/status/artifacts/limitations/next actions for every gate | in progress | Keep this report and implementation status current after chunks |
+## Gate A — package/API/static checks: PASS for current implementation
 
-## Baseline and foundation commands
+`pnpm run build`, `pnpm run skills:build`, then `pnpm run check`: exit 0. Latest check includes Stylelint, Astro check, build-script TypeScript checks, 33 package/CSS/CLI/skills tests, production docs build and **371 Chromium tests**.
 
-Full baseline: `pnpm run check > .theme-evaluation/baseline-check.log 2>&1` → exit 0, 306 Chromium tests. Baseline completed; no background process remains.
+Latest logs: `.theme-evaluation/expanded-code-final-{build,skills}.log` and `expanded-final-check.log`.
 
-## Latest results (Renaissance chunk 2a; not final acceptance)
+Checks exercise eight total palettes, filled foreground contrast, shipped exports/packaging, real packed CLI, skill/API validity, freshness and existing executable examples. No runtime or dependency additions. Public CSS/Sass APIs, explicit effects and unrelated theme baselines preserved.
 
-| Command / procedure | Result | Evidence |
+Production equality, exit 0:
+
+```sh
+cmp packages/netframe/dist/netframe.css apps/docs/public/netframe.css
+cmp packages/netframe/dist/themes.css apps/docs/public/themes.css
+cmp packages/netframe/dist/netframe.css apps/docs/dist/netframe.css
+cmp packages/netframe/dist/themes.css apps/docs/dist/themes.css
+cmp apps/docs/public/llms-full.txt apps/docs/dist/llms-full.txt
+git diff --check
+```
+
+No audit performed in this continuation; no dependency changes.
+
+## Gate B — responsive production documentation: AUTOMATED SWEEP PASS / broader manual gate open
+
+`theme-layout.spec.ts` uses actual built pages, not a synthetic style-only gallery:
+
+- Every built route for default/Renaissance/Noir at 320/390/768/1440.
+- Content/document overflow, horizontal offenders, and allowed local scroll regions.
+- Docs breakpoint edges, short landscape and 200% root text.
+- Mobile navigation/focus checks in both emulator engines.
+- Representative unrelated-theme narrow samples.
+- axe WCAG 2/2.1 AA on every route for Renaissance and Noir.
+
+Production failures found and fixed: Renaissance subtle-label contrast; landing grid's min-content widths; non-wrapping enlarged docs topbar; themed demo-wrapper minimum sizing. Global wrapper shrinking was rejected after it changed an unrelated alert baseline; only Renaissance/Noir get that fix.
+
+Latest full mobile command:
+
+```sh
+pnpm --filter @netframe/docs run test:mobile
+```
+
+Exit 0: **200 passed, 46 explicitly desktop-only skipped**. Log `.theme-evaluation/expanded-final-mobile.log`. Focused prior mobile run: 74 passed/46 skipped, `.theme-evaluation/resume-final-mobile.log`.
+
+The 200% root-font check is **not** OS text scaling, actual browser zoom or a screen-reader run. No physical iOS/Android device, actual 400% zoom, full theme text-spacing/open-overlay matrix or notch/keyboard/browser-chrome validation performed.
+
+## Gate C — code presentation/copy: ALL-MDX AUTOMATED SWEEP PASS / broader manual gate open
+
+`theme-code.spec.ts` now enumerates **every built MDX route**, comparing every standalone rendered Markdown fence to original MDX and every demo's displayed text to copied source for default/Renaissance/Noir. Verifies real Chromium clipboard; mocks clipboard success only on nonportable engines. Code regions/copy controls tested at narrow width and enlarged text without hiding document overflow. Existing executable docs-snippet tests also pass in the full required check.
+
+Expanded 18-case sweep passed in Chromium/mobile Chromium/mobile WebKit: `.theme-evaluation/code-all-mdx-acceptance.log`. It exposed genuine 200% reflow bugs in avatar groups, divider labels/vertical examples, block spinners, default's alert-example outer section, tooltip side spacing and glow-example cards. Fixed the responsible components/examples, not document overflow. Kept all explicit effects. Initial failure/diagnostic logs remain as `code-all-mdx-*.log` / `code-expanded-diagnostics.log`; initial traces retained in `code-all-mdx-initial-results/`. Pointer neutralization separates code reflow from accidental hover after clicking Copy.
+
+Full-size review is still needed for representative longest SCSS/shell/HTML/JavaScript code blocks on physical phones/actual zoom. Passing text-equality/reflow assertions do not certify every visual detail.
+
+## Gate D — generated consumer references: PASS
+
+Hand-written usage/theming skills updated and compiled references regenerated from current public sources. Reset-only optional `initial` values filtered out of generated token tables. Updated theme registration/counts/classes/controllers compile and pass freshness/unknown-API tests. Built production llms-full matches public source byte-for-byte.
+
+This is reference freshness, **not** evidence that an agent generated usable UI; Gate E is separate.
+
+## Gate E — real packaged-skill consumer generation: EXECUTED / mixed results retained
+
+Versioned implementation and detailed rubric: `evaluations/themes/{README.md,tasks-v1.json,tasks.json,prepare.mjs,generate.mjs,frozen.json}`. Original trials under `evaluations/themes/runs/`.
+
+Protocol: actual package tarball → offline independent consumer install → only installed shipped SKILL.md/class/token/controller references → isolated fresh `pi`, no tools/context discovery/extensions/MCP → original uncorrected HTML retained. Metadata includes exact task/prompt, package version/integrity/SHA-256, skill hashes, requested/actual model/provider, process/message status and timestamp. Browser rubric covers public APIs, browser parsing/duplicate IDs/errors, axe/semantics, 320/390/1440 + 667×320 + 200% text, assets/external requests and real task interactions.
+
+| Trial | Actual result | Preserve / interpretation |
 | --- | --- | --- |
-| `pnpm run build && pnpm run skills:build && pnpm run check` | exit 0; 32 package tests and 321 Chromium tests; lint/typecheck/build/reference freshness pass | `.theme-evaluation/renaissance-final-{build,skills,check}.log` |
-| `THEME_SCREENSHOTS=1 pnpm --filter @netframe/docs exec playwright test tests/renaissance.spec.ts tests/theme-foundation.spec.ts --project=chromium --project=mobile-chromium --project=mobile-webkit` | exit 0; 45 tests | `.theme-evaluation/renaissance-final-focused.log` |
-| `pnpm --filter @netframe/docs exec playwright test --project=visual --grep-invert renaissance` | exit 0; 29 unchanged visual baselines; two Renaissance baselines deliberately excluded, not approved/updated | `.theme-evaluation/renaissance-final-unrelated-visual.log` |
-| `cmp packages/netframe/dist/netframe.css apps/docs/public/netframe.css && cmp packages/netframe/dist/themes.css apps/docs/public/themes.css && cmp packages/netframe/dist/netframe.css apps/docs/dist/netframe.css && cmp packages/netframe/dist/themes.css apps/docs/dist/themes.css && cmp apps/docs/public/llms-full.txt apps/docs/dist/llms-full.txt` | exit 0 | Production build CSS/themes/reference copies current |
-| `git diff --check` | exit 0 | No whitespace errors |
-| Open production button screenshots in image reader | desktop Chromium + mobile WebKit reviewed; coherent button variants, no apparent clipping in these examples | `.theme-evaluation/renaissance-buttons-{chromium,mobile-webkit}.png`; mobile Chromium also captured |
+| 01, requested openai/gpt-5.5 | No HTML for any task: provider rejected model for this account | Raw model errors retained. Process exit 0 is not a pass. Not a generation-quality result. |
+| 02, openai/gpt-6.1-sol, task v1 | Five original outputs. Dashboard, long reflow, two modals and persistent switcher passed three required projects. Settings failed enlarged-text reflow: 259px document overflow on all three | Original HTML unchanged. Failure drove clearer skills and task-v2 text-enlargement requirement. |
+| 03/settings, same model, task v2 | Fresh original settings output passed Chromium/mobile Chromium/mobile WebKit | Improved packaged usage guidance supplied. No HTML repair. This is one fresh retry, not five regenerated tasks. |
+| Current frozen regression | trial-03 settings + four trial-02 outputs pass required projects; included in 371 Chromium/200 mobile suites | Frozen reruns are not new generations. Current package under test is attached separately from immutable generation package hash. |
 
-Interim explicit-font-utility regression test failed due to an authored fixture naming nonexistent `nf-font-mono`. Replaced with the actual `nf-font-body` utility and reran: full check exit 0; focused projects 45 passed. Original failure logs retained in `.theme-evaluation/renaissance-utility-fixture-failed-{check,focused}.log`. This is not a fresh consumer-generation trial.
+Complete original failed/passing prompts, raw output/stderr and HTML remain intact. Trial 02 had early harness failures (hidden native switch pointer click; table queried after hiding its tab) fixed in the test harness, not the generated output. Those logs remain separate. The enlarged-text settings failure was genuine output failure.
 
-Mobile projects explicitly include both new specs. Screenshots load fonts and disable animations. These are local working screenshots, not replacement visual baselines.
+One successful model only. No cross-model reliability, fresh-full-set-after-feedback or standards-validator claim. Browser parsing + duplicate ID/axe checks are not a complete HTML standards validator.
 
-Unperformed: full themed route sweep (B), expanded code-renderer/copy fidelity matrix (C), theme-specific complete axe/state/forced-colors/reduced-motion/overlay checks, desktop Firefox/WebKit run, physical-device/screen-reader testing, all consumer generation trials (E). Noir not implemented or evaluated. No automated generation tool discovered or trial performed yet. Frozen consumer fixtures do not yet exist. Preserve these distinctions on resume.
+Generation logs: `.theme-evaluation/generation-trial-0{1,2,3}.log`.
+Evaluation logs: `.theme-evaluation/consumer-trial-02*.log`, `consumer-trial-03-settings.log`, plus final required suites.
 
-## Visual / manual policy
-Use Playwright 1.65.1 bundled Chromium, Darwin screenshots as documented in `apps/docs/tests/README.md`. Load fonts, disable animations/caret; review images before updating any committed baseline. Do not blindly accept differences. Existing Renaissance baselines intentionally need review after redesign; other-theme appearance must remain unchanged.
+## Gate F — component/state/browser visual review: PARTIAL
 
-No physical-device, screen-reader, or actual browser zoom checks performed yet. Manual visual inspection limited to the Renaissance production button-page screenshots above. Emulation and axe do not substitute. Screenshots for both completed themes still required. Do not report automated generation as available until tool discovery confirms it.
+- All 23 representative first-demo previews rendered for both themes with production CSS. Both contact sheets opened and visually reviewed: `.theme-evaluation/{renaissance,noir}-component-inventory.png`. Generation command: `THEME_SCREENSHOTS=1 pnpm --filter @netframe/docs exec playwright test tests/theme-inventory.spec.ts --project=chromium` (exit 0).
+- Opened Renaissance production button desktop/mobile WebKit and Noir real card page screenshots.
+- Reviewed both Renaissance palette actual/diff pairs before updating its two Darwin baselines; opened both new Noir palette baselines. Expanded all-MDX 200% checks then justified one additional default **docs alert-example** section shrink fix: reviewed old/actual/diff before accepting that baseline. No unrelated palette styling changed.
+- Full visual suite now **33 passed**, exit 0: `.theme-evaluation/expanded-final-all-visual.log`. 28 other existing baselines remain unchanged. Historical 29-baseline run predates the intentional docs alert-example reflow fix. Review artifacts preserved under `.theme-evaluation/theme-visual-review-results/`; creation/review/update command logs retained. Alert-example review artifacts: `.theme-evaluation/expanded-final-visual-review-results/`; update log: `alert-demo-reviewed-snapshot-update.log`.
+- This is not all variants/states. See coverage matrix; full forced-colors/reduced-motion/overlay/native-input families and real AT remain open.
 
-## Local artifact handling
-`.theme-evaluation/` contains complete command logs, exit files and later screenshots. These are local, ignored artifacts; persistent summaries live in these Markdown records. Preserve failure logs when filtering. Do not include artifacts in npm exports/files.
+### New unresolved Firefox result — do not suppress
+
+```sh
+pnpm --filter @netframe/docs exec playwright test tests/noir.spec.ts tests/renaissance.spec.ts tests/theme-foundation.spec.ts tests/theme-code.spec.ts tests/theme-consumer.spec.ts --project=firefox --project=webkit
+```
+
+Exit 1: **65 passed, 3 failed**. Failures are consumer settings, reflow and persistent-theme pages in Firefox (`Page crashed`). Desktop WebKit's focused cases pass. Retried all five consumers with one Firefox worker: 2 passed, same 3 crashes. Retried isolated settings with `DEBUG=pw:browser`: Firefox content subprocess exits on **signal 11**, followed by Juggler `SimpleChannel` errors.
+
+Latest rerun with the final package, both consumer desktop projects and one worker: exit 1, **7 passed / same 3 Firefox crashes**, `.theme-evaluation/expanded-final-consumer-desktop.log`; traces/context in `expanded-final-consumer-desktop-results/`.
+
+Root cause has not been assigned to browser, harness or library. Do not mark these tests skipped, mutate the original generated files, or claim all desktop engines pass. Full desktop repository suites have not been run in this continuation.
+
+Logs: `resume-cross-browser.log`, `firefox-consumer-serial.log`, `firefox-consumer-debug.log`. Preserved traces/context under `.theme-evaluation/cross-browser-failed-results/` and `.theme-evaluation/firefox-consumer-debug-results/`. Subsequent Playwright runs clear `apps/docs/test-results/`; preserve evidence before running another suite.
+
+## Final acceptance checklist still open
+
+- [ ] Reconcile complete component/variant/state matrix, beyond first-demo contact sheets.
+- [ ] Full theme-specific forced-colors/reduced-motion/open-overlay and pseudo-element utility coexistence checks.
+- [ ] Investigate Firefox signal-11 crashes; rerun affected and full relevant engine suites after fix.
+- [ ] Representative longest-code visual review at actual zoom/on devices.
+- [ ] Physical mobile, native AT, actual zoom/OS scaling and manual text-spacing gates, or explicit maintainer disposition of unavailable manual checks.
+- [ ] Refresh all checks and these records after future fixes; no publishing/pushing/tagging without explicit authorization.

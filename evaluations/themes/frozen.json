@@ -1,0 +1,6 @@
+{
+  "taskVersion": 2,
+  "run": "trial-02",
+  "tasks": { "settings": "trial-03" },
+  "note": "Original, uncorrected outputs. Four task-v1 outputs from trial-02; settings retried fresh with task-v2 and improved skill guidance in trial-03. Trial-02 settings remains retained as a failed result. Repeated browser runs are frozen regressions, not fresh generation. Use generate.mjs with a new run name for fresh trials."
+}

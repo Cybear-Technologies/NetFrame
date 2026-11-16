@@ -9,13 +9,13 @@ import ExampleBehavior from '../../components/ExampleBehavior.astro';
 
 # Alert
 
-Persistent in-page messages, never auto-dismissed. Hard-edged status rails use the same mappings as Toast: info → tertiary, success → primary, warning → secondary, error → error. Text labels carry meaning without color or an icon library.
+Persistent in-page messages, never auto-dismissed. Hard-edged status rails share Toast's semantic mappings: info → tertiary, success → the success token (primary fallback), warning → the status-warning token (secondary fallback), error → error. Noir supplies distinct sage success and amber warning colors. Text labels carry meaning without color or an icon library.
 
 ## Optional dismissal
 
 Static callouts have **no live-region role**. The optional controller below reveals the close button only after initialization. Each `data-alert-demo` requires a surviving `data-alert-return` focus target; choose a logical next control in your application. No focus moves when the notice appears or when dismissal happens while focus is elsewhere. Native `disabled` suppresses activation; `aria-disabled` alone needs the controller's guard.
 
-<ComponentDemo stacked title="Dismissible maintenance notice" code={`<section data-alert-demo aria-label="Persistent maintenance notice">
+<ComponentDemo stacked title="Dismissible maintenance notice" code={`<section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
     <div class="nf-alert nf-alert-warning" data-alert>
       <span class="nf-alert-icon" aria-hidden="true">!</span>
       <div class="nf-alert-content">
@@ -30,7 +30,7 @@ Static callouts have **no live-region role**. The optional controller below reve
     </div>
     <button class="nf-button nf-button-ghost" type="button" data-alert-return>Continue working</button>
   </section>`}>
-  <section data-alert-demo aria-label="Persistent maintenance notice">
+  <section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
     <div class="nf-alert nf-alert-warning" data-alert>
       <span class="nf-alert-icon" aria-hidden="true">!</span>
       <div class="nf-alert-content">
@@ -194,8 +194,8 @@ CSS only; optional controller uses standard DOM APIs. Same browser floor as NetF
 |---|---|
 | `nf-alert` | Persistent surface with wrapping content |
 | `nf-alert-info` | Informational tertiary status rail |
-| `nf-alert-success` | Success primary status rail |
-| `nf-alert-warning` | Warning secondary status rail |
+| `nf-alert-success` | Success status rail (primary fallback) |
+| `nf-alert-warning` | Warning status rail (secondary fallback) |
 | `nf-alert-error` | Error status rail |
 | `nf-alert-icon` | Optional non-shrinking consumer icon |
 | `nf-alert-content` | Shrinkable content column |

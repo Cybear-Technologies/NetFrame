@@ -1,7 +1,7 @@
 ---
 layout: '../layouts/DocsLayout.astro'
 title: 'Theming'
-description: 'Override the default NetFrame palette with your own colors.'
+description: 'Choose Renaissance, Noir or another NetFrame theme; customize colors and component treatments.'
 ---
 
 import TokenTable from '../components/TokenTable.astro';
@@ -9,6 +9,24 @@ import TokenTable from '../components/TokenTable.astro';
 # Theming
 
 NetFrame emits base design tokens as CSS custom properties on `:root`. Override them to retheme without touching a Sass file or rebuilding anything. Themes can change component treatments as well as colors; component hooks below provide optional overrides without a second markup API.
+
+## Choose a theme
+
+Import `netframe/dist/netframe.css` and `netframe/dist/themes.css`, then apply one named class to `<html>`, `<body>`, a container or a component:
+
+- `nf-theme-night-city` — high-visibility yellow, cyan and red.
+- `nf-theme-chiba-city` — teal and amber.
+- `nf-theme-neon-80s` — magenta, blue and violet.
+- `nf-theme-renaissance` — Renaissance: gold, crimson and parchment; angular framing and fine double rules.
+- `nf-theme-code-rain` — monochrome green.
+- `nf-theme-iron-signal` — red, amber and steel; bold borders and immediate transitions.
+- `nf-theme-noir` — Noir: smoked surfaces, antique brass, ivory and mineral blue; rectangular panels and simple selected-tab underlines.
+
+No named class means the default palette. Replace the previous class when switching; do not combine theme classes on the same element. Both Renaissance and Noir keep display headings serif and interface controls sans-serif. Their serif stacks use installed platform fonts, not a new downloaded font.
+
+Named themes can be nested. A nested boundary restores the compiled base font families, border widths and default warning color before applying its own choices, preventing an outer serif or heavy border from leaking inward. Explicit overrides on the nested theme still win. `--nf-default-font-*`, `--nf-default-border-*` and `--nf-default-color-warning` expose those compiled defaults (including Sass configuration). A standalone theme still inherits consumer root overrides for fonts it does not replace.
+
+The docs shell quiets incidental CRT, grids and hero glitches under Renaissance and Noir. Explicit effect utilities remain demonstrable on their documentation pages and are not globally disabled by either package theme.
 
 ## Override the palette
 
@@ -78,6 +96,7 @@ These optional properties are **unset by default**. Their fallbacks resolve on t
 | `--nf-color-label` | Secondary accent | Field labels |
 | `--nf-color-input-text` | Primary accent | Input, textarea, select text |
 | `--nf-color-input-border` | Primary accent | Input, textarea, select default border; invalid/focus/readonly states retain their own indicators |
+| `--nf-input-shadow` | `none` | Input, textarea and select depth treatment; Noir uses a subtle inset shadow |
 | `--nf-color-input-placeholder` | Primary accent mixed at 40% opacity | Default field placeholder; invalid placeholders retain error styling |
 | `--nf-color-success` | Primary accent | Success alert and toast indicators |
 | `--nf-color-status-warning` | Secondary accent | Warning alert and toast indicators; separate from the existing general warning token for backward compatibility |

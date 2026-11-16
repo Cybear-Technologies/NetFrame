@@ -30,9 +30,9 @@ Docs: https://netframe.cybeartech.com/components/alert/
 | `nf-alert-error` | Error status rail |
 | `nf-alert-icon` | Optional non-shrinking consumer icon |
 | `nf-alert-info` | Informational tertiary status rail |
-| `nf-alert-success` | Success primary status rail |
+| `nf-alert-success` | Success status rail (primary fallback) |
 | `nf-alert-title` | Visible message heading |
-| `nf-alert-warning` | Warning secondary status rail |
+| `nf-alert-warning` | Warning status rail (secondary fallback) |
 | `nf-button` | Base — required on all buttons |
 
 ## Avatar (component)
@@ -51,7 +51,7 @@ Docs: https://netframe.cybeartech.com/components/avatar/
 | `nf-avatar-status-away` | Warning yellow dot |
 | `nf-avatar-status-busy` | Error red dot |
 | `nf-avatar-status-offline` | Subtle grey dot |
-| `nf-avatar-status-online` | Primary green dot |
+| `nf-avatar-status-online` | Success status dot (primary fallback) |
 | `nf-avatar-tertiary` | Tertiary border + initials color |
 | `nf-avatar-xl` | 5rem |
 | `nf-avatar-xs` | 1.5rem |
@@ -67,8 +67,8 @@ Docs: https://netframe.cybeartech.com/components/badge/
 | `nf-badge-error` | Error red fill |
 | `nf-badge-ghost` | Low-opacity primary tint, no border |
 | `nf-badge-outline` | Transparent with primary border |
-| `nf-badge-primary` | Terminal Green fill |
-| `nf-badge-secondary` | Secondary (Hot Pink) fill |
+| `nf-badge-primary` | Primary accent fill |
+| `nf-badge-secondary` | Secondary accent fill |
 | `nf-badge-tertiary` | Tertiary fill |
 
 ## Breadcrumb (component)
@@ -90,12 +90,12 @@ Docs: https://netframe.cybeartech.com/components/button/
 | --- | --- |
 | `nf-button` | Base — required on all buttons |
 | `nf-button-danger` | Error color fill |
-| `nf-button-ghost` | Transparent, green border |
+| `nf-button-ghost` | Transparent, primary accent border |
 | `nf-button-icon` | Square icon-only button |
 | `nf-button-lg` | Large size |
 | `nf-button-outline` | Transparent, muted border |
-| `nf-button-primary` | Terminal Green fill |
-| `nf-button-secondary` | Secondary (Hot Pink) fill |
+| `nf-button-primary` | Primary accent fill |
+| `nf-button-secondary` | Secondary accent fill |
 | `nf-button-sm` | Small size |
 
 ## Card (component)
@@ -106,13 +106,13 @@ Docs: https://netframe.cybeartech.com/components/card/
 | --- | --- |
 | `nf-card` | Base surface container |
 | `nf-card-body` | Main content area |
-| `nf-card-elevated` | Brighter surface with an offset shadow |
+| `nf-card-elevated` | Brighter surface with theme-defined shadow |
 | `nf-card-footer` | Footer row for actions |
 | `nf-card-header` | Header row; holds the title and subtitle |
 | `nf-card-inset` | Lowest, recessed surface |
 | `nf-card-interactive` | Hover and focus states for a clickable card |
-| `nf-card-primary` | Primary (green) accent border |
-| `nf-card-secondary` | Secondary (pink) accent border |
+| `nf-card-primary` | Primary accent border |
+| `nf-card-secondary` | Secondary accent border |
 | `nf-card-subtitle` | Muted secondary line in the header |
 | `nf-card-title` | Card title text |
 
@@ -122,12 +122,12 @@ Docs: https://netframe.cybeartech.com/components/divider/
 
 | Class | Description |
 | --- | --- |
-| `nf-divider` | Horizontal rule — 2px border-top |
+| `nf-divider` | Horizontal rule with theme-controlled border weight |
 | `nf-divider-label` | Label text inside `.nf-divider-labeled` |
 | `nf-divider-labeled` | Flex row with line on each side of a label |
-| `nf-divider-primary` | Primary green accent |
-| `nf-divider-secondary` | Secondary magenta accent |
-| `nf-divider-tertiary` | Tertiary purple accent |
+| `nf-divider-primary` | Primary accent |
+| `nf-divider-secondary` | Secondary accent |
+| `nf-divider-tertiary` | Tertiary accent |
 | `nf-divider-vertical` | Inline vertical rule — 1em tall |
 
 ## Drawer (component)
@@ -243,7 +243,7 @@ Docs: https://netframe.cybeartech.com/components/progress/
 | `nf-progress-labeled` | Flex wrapper for bar + value text |
 | `nf-progress-lg` | 8px height |
 | `nf-progress-ring` | SVG ring container — set `--nf-ring-progress` (0–100) |
-| `nf-progress-secondary` | Secondary (Hot Pink) bar |
+| `nf-progress-secondary` | Secondary accent bar |
 | `nf-progress-sm` | 2px height |
 | `nf-progress-tertiary` | Tertiary bar |
 | `nf-progress-value` | Percentage label inside `.nf-progress-labeled` |
@@ -351,11 +351,11 @@ Docs: https://netframe.cybeartech.com/components/toast/
 | `nf-toast-info` | Tertiary purple left border |
 | `nf-toast-message` | Body text |
 | `nf-toast-region` | Fixed container — stacks toasts vertically |
-| `nf-toast-success` | Primary green left border |
+| `nf-toast-success` | Success left border (primary fallback) |
 | `nf-toast-title` | Label-font heading |
 | `nf-toast-top-left` | Region position: top left |
 | `nf-toast-top-right` | Region position: top right |
-| `nf-toast-warning` | Secondary magenta left border |
+| `nf-toast-warning` | Warning left border (secondary fallback) |
 
 ## Tooltip (component)
 

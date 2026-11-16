@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="nf-theme-noir">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Operations</title>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      width: min(100%, 76rem);
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+      padding-bottom: max(var(--nf-space-6), env(safe-area-inset-bottom));
+    }
+    .page-header { margin-bottom: var(--nf-space-8); }
+    .page-header h1 { margin-block: var(--nf-space-2); }
+    .page-header p { margin-block: var(--nf-space-2); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: var(--nf-space-4);
+      margin-bottom: var(--nf-space-6);
+    }
+    .summary-grid > *, .nf-tabs, .nf-tab-panel, .nf-card,
+    .nf-card-body { min-width: 0; }
+    .metric {
+      font-family: var(--nf-font-display);
+      font-size: var(--nf-text-3xl);
+      margin: 0 0 var(--nf-space-2);
+    }
+    .nf-card-body p { overflow-wrap: anywhere; }
+    .nf-tab-panel { padding-inline: 0; }
+    .nf-table-wrap { max-width: 100%; overflow-x: auto; }
+    table { min-width: 44rem; }
+    caption {
+      text-align: left;
+      padding: var(--nf-space-4);
+      color: var(--nf-color-text-muted);
+    }
+    .activity-list {
+      margin: 0;
+      padding-left: var(--nf-space-6);
+    }
+    .activity-list li {
+      padding-block: var(--nf-space-3);
+      overflow-wrap: anywhere;
+    }
+    .section-gap { margin-top: var(--nf-space-6); }
+    @media (max-width: 400px) {
+      main { padding: var(--nf-space-4); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <p class="nf-text-muted">Workspace / Infrastructure</p>
+      <h1>Operations</h1>
+      <p class="nf-text-muted">Service availability, processing capacity, and recent operational changes.</p>
+    </header>
+
+    <section class="summary-grid" aria-label="Operational summary">
+      <article class="nf-card">
+        <div class="nf-card-header">
+          <h2 class="nf-card-title">Service health</h2>
+        </div>
+        <div class="nf-card-body">
+          <p class="metric">Healthy</p>
+          <p>12 of 13 services operating normally.</p>
+          <p class="nf-text-muted">One archive replica needs attention.</p>
+        </div>
+      </article>
+      <article class="nf-card">
+        <div class="nf-card-header">
+          <h2 class="nf-card-title">Requests processed</h2>
+        </div>
+        <div class="nf-card-body">
+          <p class="metric">248,610</p>
+          <p>Completed during the last 24 hours.</p>
+          <p class="nf-text-muted">99.98% successful requests</p>
+        </div>
+      </article>
+      <article class="nf-card">
+        <div class="nf-card-header">
+          <h2 class="nf-card-title">Archive replication</h2>
+        </div>
+        <div class="nf-card-body">
+          <p class="metric">Degraded</p>
+          <p>Primary storage is available. Replica synchronization is delayed.</p>
+          <p class="nf-text-muted">Next review at 14:30 UTC</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="nf-tabs">
+      <div class="nf-tab-list" role="tablist" aria-label="Operations views">
+        <button type="button" class="nf-tab" role="tab" id="overview-tab"
+          aria-selected="true" aria-controls="overview-panel">Overview</button>
+        <button type="button" class="nf-tab" role="tab" id="activity-tab"
+          aria-selected="false" aria-controls="activity-panel" tabindex="-1">Activity</button>
+      </div>
+
+      <section class="nf-tab-panel" role="tabpanel" id="overview-panel"
+        aria-labelledby="overview-tab" tabindex="0">
+        <article class="nf-card section-gap">
+          <div class="nf-card-header">
+            <h2 class="nf-card-title">Managed services</h2>
+            <p class="nf-card-subtitle">Current availability and replication state</p>
+          </div>
+          <div class="nf-table-wrap" role="region" tabindex="0" aria-label="Managed services table, horizontally scrollable">
+            <table class="nf-table nf-table-striped">
+              <caption>Service status · Last checked at 14:12 UTC</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Service identifier</th>
+                  <th scope="col">Region</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">gateway_operations_europe</th>
+                  <td>Europe West</td>
+                  <td>Healthy</td>
+                  <td>24 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">archive_operations_europe_west_primary_2026</th>
+                  <td>Europe West</td>
+                  <td>Degraded — replica delayed</td>
+                  <td>182 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">worker_operations_north_america</th>
+                  <td>North America</td>
+                  <td>Healthy</td>
+                  <td>38 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="nf-tab-panel" role="tabpanel" id="activity-panel"
+        aria-labelledby="activity-tab" tabindex="0" hidden>
+        <article class="nf-card section-gap">
+          <div class="nf-card-header">
+            <h2 class="nf-card-title">Recent activity</h2>
+            <p class="nf-card-subtitle">Today · All times UTC</p>
+          </div>
+          <div class="nf-card-body">
+            <ol class="activity-list">
+              <li><strong>14:12 — Health check completed.</strong> Gateway and worker services are Healthy.</li>
+              <li><strong>14:06 — Replication delay detected.</strong> archive_operations_europe_west_primary_2026 marked Degraded. Primary reads remain available.</li>
+              <li><strong>13:48 — Worker capacity increased.</strong> Two additional workers joined the processing pool.</li>
+            </ol>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.nf-tab-list').forEach((list) => {
+      const tabs = [...list.querySelectorAll('.nf-tab')];
+      const enabled = () => tabs.filter((t) => t.getAttribute('aria-disabled') !== 'true' && !t.disabled);
+
+      function select(tab, { focus = false } = {}) {
+        if (!tab || tab.getAttribute('aria-disabled') === 'true' || tab.disabled) return;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.tabIndex = active ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls'))?.toggleAttribute('hidden', !active);
+        });
+        revealSelected();
+        if (focus) tab.focus();
+      }
+
+      function revealSelected() {
+        const tab = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+        if (!tab) return;
+        const a = tab.getBoundingClientRect(), b = list.getBoundingClientRect();
+        if (a.left < b.left) list.scrollLeft -= b.left - a.left;
+        else if (a.right > b.right) list.scrollLeft += a.right - b.right;
+      }
+
+      select(enabled().find((t) => t.getAttribute('aria-selected') === 'true') ?? enabled()[0]);
+      const resize = new ResizeObserver(revealSelected);
+      resize.observe(list);
+      tabs.forEach((tab) => resize.observe(tab));
+
+      list.addEventListener('click', (e) => {
+        const tab = e.target.closest('.nf-tab');
+        if (tab) select(tab, { focus: true });
+      });
+
+      list.addEventListener('keydown', (e) => {
+        const order = enabled();
+        const i = order.indexOf(document.activeElement);
+        const next = {
+          ArrowRight: order[(i + 1) % order.length],
+          ArrowLeft: order[(i - 1 + order.length) % order.length],
+          Home: order[0],
+          End: order[order.length - 1],
+        }[e.key];
+        if (next) {
+          e.preventDefault();
+          select(next, { focus: true });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -43,6 +43,7 @@
 .nf-select,
 .nf-textarea {
   width: 100%;
+  box-shadow: var(--nf-input-shadow, none);
   background-color: var(--nf-color-surface-lowest);
   color: var(--nf-color-input-text, var(--nf-color-primary));
   border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-input-border, var(--nf-color-primary));

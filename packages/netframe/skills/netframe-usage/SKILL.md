@@ -13,7 +13,7 @@ NetFrame is plain CSS: `nf-*` classes and `--nf-*` custom properties. It has no 
 1. **Use only classes listed in `references/classes.md`.** Every class there exists in the shipped CSS. Do not invent `nf-` names or Tailwind-style utilities. If something is missing, write a small custom rule using tokens.
 2. **Base class plus modifier.** `nf-button` is required, then add `nf-button-primary`, `nf-button-lg`, and so on. A modifier alone does nothing.
 3. **Use tokens, not literals.** Colours, spacing and fonts come from `var(--nf-color-*)`, `var(--nf-space-*)`, `var(--nf-font-*)`. Never hard-code hex values that a token covers.
-4. **Keep the hard-edged look.** `border-radius: 0`, hard offset shadows, `cursor: crosshair` on interactive elements. Do not add rounded corners, soft drop shadows or `cursor: pointer`.
+4. **Respect the selected theme.** `border-radius: 0`, square controls and `cursor: crosshair` on interactive elements. Default components use hard offset shadows; Renaissance and Noir provide their own quiet depth/framing. Do not add rounded corners or replace the theme's treatments with custom shadows.
 5. **CSS only means behaviour is yours.** Dropdowns, tabs, accordions, modals, drawers, toasts, table sorting and pagination need JavaScript you provide. Load the `netframe-interactive` skill before building any of them.
 
 ## Install and import
@@ -24,13 +24,13 @@ npm install netframe
 
 ```js
 import 'netframe/dist/netframe.css';
-import 'netframe/dist/themes.css'; // optional: six alternate palettes
+import 'netframe/dist/themes.css'; // optional: seven alternate themes
 ```
 
 - Compiled CSS loads fonts from `./fonts/` next to the CSS file. A bundler copies them; for static hosting copy `node_modules/netframe/dist/fonts/` beside the stylesheet.
-- No bundler: `<link rel="stylesheet" href="https://unpkg.com/netframe/dist/netframe.min.css">`.
+- No bundler: link the local `node_modules/netframe/dist/netframe.css` and optional `themes.css`, or copy those files with their adjacent `fonts/` directory. No CDN is required.
 - Sass: `@use 'pkg:netframe/scss/netframe' with ($nf-font-path: '/assets/fonts');` requires Dart Sass's Node package importer. `$nf-font-path` defaults to `../fonts`.
-- Add `class="nf-crt"` to `<body>` for the CRT scanline overlay. It is decorative and ignores pointer events.
+- `class="nf-crt"` opts into a decorative CRT overlay. Keep it optional; Renaissance and Noir generally use quiet presentation. Explicit effects ignore pointer events.
 - Themes and token overrides: load the `netframe-theming` skill.
 
 ## Accessibility contract
@@ -50,7 +50,9 @@ NetFrame styles states; you supply the semantics.
 
 ## Phones and narrow containers
 
-- Components must work inside a narrow card or column: do not set fixed pixel widths on them; labels and identifiers already wrap and button groups wrap.
+- Test at 320px AND with 200% text size. Use `minmax(0, 1fr)` for grid tracks, `min-width: 0` for flex/grid children and `overflow-wrap: anywhere` for page headings, long identifiers and URLs. A short heading can still overflow when text is enlarged. Keep action groups wrapping and never hide page overflow.
+- Components must work inside narrow cards: avoid fixed widths and fixed text heights. Component labels wrap, but your outer layout and custom headings must allow shrinking too.
+- Let the package choose body typography. If explicitly setting it, use `var(--nf-font-interface, var(--nf-font-body))`; reserve `--nf-font-display` for display hierarchy and `--nf-font-mono` for technical content.
 - Add `viewport-fit=cover` to the viewport meta so safe-area padding works around notches.
 - On touch devices (`pointer: coarse`) primary controls are about 44px; do not shrink them with custom padding. Tooltips need a focusable trigger; essential information does not belong in them.
 - Let wide tables scroll inside a wrapper (`role="region"`, `tabindex="0"`, an accessible name); never hide page overflow to conceal a layout bug.

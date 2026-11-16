@@ -45,6 +45,7 @@ const currentPath = Astro.url.pathname;
             <option value="nf-theme-chiba-city">CHIBA CITY</option>
             <option value="nf-theme-neon-80s">NEON 80S</option>
             <option value="nf-theme-renaissance">RENAISSANCE</option>
+            <option value="nf-theme-noir">NOIR</option>
             <option value="nf-theme-code-rain">CODE RAIN</option>
             <option value="nf-theme-iron-signal">IRON SIGNAL</option>
           </select>
@@ -96,6 +97,7 @@ const currentPath = Astro.url.pathname;
     top: 0;
     z-index: var(--nf-z-sticky);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--nf-space-2);
     min-height: 3.5rem;
@@ -115,7 +117,7 @@ const currentPath = Astro.url.pathname;
     }
 
     @media (min-width: 64rem) {
-      height: 4rem;
+      min-height: 4rem;
       padding-inline: var(--nf-space-8);
     }
 
@@ -148,6 +150,8 @@ const currentPath = Astro.url.pathname;
 
   .topbar-right {
     display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     align-items: center;
     gap: var(--nf-space-2);
     flex-shrink: 0;

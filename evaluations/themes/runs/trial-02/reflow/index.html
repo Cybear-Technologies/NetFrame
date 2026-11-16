@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" class="nf-theme-renaissance">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archive delivery</title>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--nf-color-bg);
+      color: var(--nf-color-text);
+    }
+
+    main {
+      width: 100%;
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+      padding-left: max(var(--nf-space-6), env(safe-area-inset-left));
+      padding-right: max(var(--nf-space-6), env(safe-area-inset-right));
+      padding-bottom: max(var(--nf-space-6), env(safe-area-inset-bottom));
+    }
+
+    header {
+      margin-bottom: var(--nf-space-8);
+    }
+
+    h1 {
+      margin-block: var(--nf-space-2) var(--nf-space-4);
+      font-family: var(--nf-font-display);
+      font-size: var(--nf-text-4xl);
+      line-height: var(--nf-leading-tight);
+    }
+
+    h2, p {
+      margin-top: 0;
+    }
+
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+      gap: var(--nf-space-6);
+      align-items: start;
+    }
+
+    .archive-grid > *,
+    .nf-card-header > *,
+    .nf-card-body,
+    .nf-field,
+    .actions > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    main,
+    .nf-card-title,
+    .nf-card-subtitle,
+    .nf-label,
+    .nf-helper,
+    .nf-badge,
+    .nf-button {
+      overflow-wrap: anywhere;
+    }
+
+    .nf-card-header {
+      flex-wrap: wrap;
+      gap: var(--nf-space-3);
+    }
+
+    .nf-badge,
+    .nf-button {
+      white-space: normal;
+    }
+
+    .fields {
+      display: grid;
+      gap: var(--nf-space-6);
+    }
+
+    .nf-input,
+    .nf-textarea {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .nf-textarea {
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nf-space-3);
+    }
+
+    .actions .nf-button {
+      flex: 1 1 15rem;
+      height: auto;
+      text-align: center;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      margin-bottom: var(--nf-space-2);
+      color: var(--nf-color-text-muted);
+    }
+
+    dd {
+      margin: 0 0 var(--nf-space-6);
+    }
+
+    dd:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--nf-color-primary);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="nf-text-muted">Distribution / Operations archive</p>
+      <h1>Archive delivery</h1>
+      <p>Review the delivery manifest and resolve the destination before preparing your archive.</p>
+    </header>
+
+    <div class="archive-grid">
+      <section class="nf-card" aria-labelledby="delivery-title">
+        <div class="nf-card-header">
+          <div>
+            <h2 class="nf-card-title" id="delivery-title">Delivery details</h2>
+            <p class="nf-card-subtitle">Destination review required</p>
+          </div>
+          <span class="nf-badge nf-badge-secondary">Needs validation</span>
+        </div>
+
+        <form action="#" method="get">
+          <div class="nf-card-body fields">
+            <div class="nf-field">
+              <label class="nf-label" for="delivery-name">Delivery name</label>
+              <input class="nf-input" id="delivery-name" name="delivery-name"
+                value="European operations archive" aria-describedby="name-help">
+              <p class="nf-helper" id="name-help">A readable name for the distribution record.</p>
+            </div>
+
+            <div class="nf-field">
+              <label class="nf-label" for="destination">Destination</label>
+              <textarea class="nf-textarea" id="destination" name="destination" rows="4"
+                required aria-invalid="true" aria-describedby="destination-error">europe-west/operations/primary-delivery</textarea>
+              <p class="nf-helper nf-helper-error" id="destination-error">This destination cannot be validated because the regional archive storage location has not been confirmed for the selected distribution policy. Enter the complete approved destination, including its region and archive directory, and ask the distribution administrator to confirm that your account has permission to deliver every file in this manifest.</p>
+            </div>
+
+            <div class="nf-field">
+              <label class="nf-label" for="notes">Delivery notes</label>
+              <textarea class="nf-textarea" id="notes" name="notes" rows="3"
+                aria-describedby="notes-help"></textarea>
+              <p class="nf-helper" id="notes-help">Include any retention or handover instructions.</p>
+            </div>
+          </div>
+
+          <div class="nf-card-footer actions">
+            <button class="nf-button nf-button-primary" type="submit">
+              Validate destination and prepare the complete archive delivery manifest
+            </button>
+            <button class="nf-button nf-button-outline" type="reset">
+              Reset all delivery details and restore the original destination for review
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="nf-card" aria-labelledby="manifest-title">
+        <div class="nf-card-header">
+          <div>
+            <h2 class="nf-card-title" id="manifest-title">Archive manifest</h2>
+            <p class="nf-card-subtitle">Source record and delivery scope</p>
+          </div>
+        </div>
+        <div class="nf-card-body">
+          <dl>
+            <dt>Distribution identifier</dt>
+            <dd>operations_archive_distribution_identifier_without_breaks_2026_europe_west</dd>
+
+            <dt>Manifest URL</dt>
+            <dd>https://example.invalid/archive/operations/primary-delivery-manifest-2026.json</dd>
+
+            <dt>Region</dt>
+            <dd>Europe west</dd>
+
+            <dt>Delivery state</dt>
+            <dd>Awaiting destination validation. No files have been dispatched.</dd>
+          </dl>
+        </div>
+        <div class="nf-card-footer actions">
+          <a class="nf-button nf-button-ghost" href="#destination">Review destination</a>
+          <a class="nf-button nf-button-outline" href="#delivery-title">Return to delivery details</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

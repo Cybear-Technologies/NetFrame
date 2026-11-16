@@ -20,6 +20,7 @@ import { version } from 'netframe/package.json';
         <option value="nf-theme-chiba-city">CHIBA CITY</option>
         <option value="nf-theme-neon-80s">NEON 80S</option>
         <option value="nf-theme-renaissance">RENAISSANCE</option>
+        <option value="nf-theme-noir">NOIR</option>
         <option value="nf-theme-code-rain">CODE RAIN</option>
         <option value="nf-theme-iron-signal">IRON SIGNAL</option>
       </select>
@@ -108,7 +109,7 @@ import { version } from 'netframe/package.json';
               <span class="nf-card-subtitle" data-font-token="--nf-font-label" data-font-category="LABELS">VT323 // LABELS</span>
             </div>
             <div class="nf-card-body">
-              <p style="margin: 0; font-family: var(--nf-font-label); font-size: var(--nf-text-3xl); color: var(--nf-color-secondary); letter-spacing: var(--nf-tracking-display);">
+              <p style="margin: 0; font-family: var(--nf-font-interface, var(--nf-font-label)); font-size: var(--nf-text-3xl); color: var(--nf-color-secondary); letter-spacing: var(--nf-tracking-display);">
                 INITIALIZING_SYSTEM...
               </p>
             </div>
@@ -383,12 +384,16 @@ import { version } from 'netframe/package.json';
   /* Typography grid — always 3 equal columns, collapses to 1 on narrow viewports */
   .type-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--nf-space-4);
 
     @media (max-width: 56rem) {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .type-grid > :global(.nf-card) {
+    min-width: 0;
   }
 
   /* Component grid — auto-fill */
@@ -482,8 +487,20 @@ import { version } from 'netframe/package.json';
     document.querySelectorAll<HTMLElement>('[data-font-token]').forEach((el) => {
       const token = el.dataset['fontToken']!;
       const category = el.dataset['fontCategory']!;
-      const value = style.getPropertyValue(token).trim();
+      const interfaceFont = style.getPropertyValue('--nf-font-interface').trim();
+      const value = category !== 'DISPLAY' && interfaceFont && interfaceFont !== 'initial'
+        ? interfaceFont : style.getPropertyValue(token).trim();
+      el.title = value;
       if (value) {
+        // Describe a configured system stack, not an unavailable loaded font.
+        if (/(?:^|,)\s*serif\s*$/.test(value)) {
+          el.textContent = `SYSTEM_SERIF_STACK // ${category}`;
+          return;
+        }
+        if (value.startsWith('system-ui')) {
+          el.textContent = `SYSTEM_UI_STACK // ${category}`;
+          return;
+        }
         // Extract first font family name, strip quotes, normalize to UPPER_SNAKE
         const firstName = (value.split(',')[0] ?? '').trim().replace(/['"]/g, '');
         const normalized = firstName.toUpperCase().replace(/\s+/g, '_');

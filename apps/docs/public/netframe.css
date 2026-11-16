@@ -1,5 +1,6 @@
 @charset "UTF-8";
 :root {
+  --nf-default-color-warning: #fca311;
   --nf-color-bg: #000000;
   --nf-color-surface: #131313;
   --nf-color-surface-lowest: #0e0e0e;
@@ -35,6 +36,10 @@
   --nf-font-body: JetBrains Mono, Courier New, monospace;
   --nf-font-mono: JetBrains Mono, Courier New, monospace;
   --nf-font-label: VT323, Courier New, monospace;
+  --nf-default-font-display: Space Grotesk, system-ui, sans-serif;
+  --nf-default-font-body: JetBrains Mono, Courier New, monospace;
+  --nf-default-font-mono: JetBrains Mono, Courier New, monospace;
+  --nf-default-font-label: VT323, Courier New, monospace;
   --nf-text-xs: 0.75rem;
   --nf-text-sm: 0.875rem;
   --nf-text-md: 1rem;
@@ -83,9 +88,13 @@
   --nf-radius-xl: 0;
   --nf-radius-full: 0;
   --nf-border-thin: 1px;
+  --nf-default-border-thin: 1px;
   --nf-border-base: 1px;
+  --nf-default-border-base: 1px;
   --nf-border-medium: 2px;
+  --nf-default-border-medium: 2px;
   --nf-border-thick: 4px;
+  --nf-default-border-thick: 4px;
   --nf-z-below: -1;
   --nf-z-base: 0;
   --nf-z-raised: 10;
@@ -645,6 +654,7 @@ hr {
 .nf-select,
 .nf-textarea {
   width: 100%;
+  box-shadow: var(--nf-input-shadow, none);
   background-color: var(--nf-color-surface-lowest);
   color: var(--nf-color-input-text, var(--nf-color-primary));
   border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-input-border, var(--nf-color-primary));
@@ -1141,7 +1151,7 @@ hr {
 }
 
 .nf-avatar-status-online {
-  background-color: var(--nf-color-primary);
+  background-color: var(--nf-color-success, var(--nf-color-primary));
 }
 
 .nf-avatar-status-away {
@@ -1158,13 +1168,13 @@ hr {
 
 .nf-avatar-group {
   display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--nf-space-2);
+  padding-left: 0.625rem;
 }
 .nf-avatar-group .nf-avatar {
   margin-left: -0.625rem;
   border-color: var(--nf-color-bg);
-}
-.nf-avatar-group .nf-avatar:first-child {
-  margin-left: 0;
 }
 
 .nf-table-wrap {
@@ -2036,6 +2046,8 @@ hr {
 
 .nf-spinner-block {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -2043,6 +2055,9 @@ hr {
   padding: var(--nf-space-8);
 }
 .nf-spinner-block .nf-spinner-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
   font-family: var(--nf-font-interface, var(--nf-font-body));
   font-weight: var(--nf-font-weight-medium);
   font-size: var(--nf-text-base);
@@ -2407,7 +2422,9 @@ hr {
   letter-spacing: var(--nf-tracking-display);
   text-transform: uppercase;
   color: var(--nf-color-text-subtle);
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .nf-skeleton {

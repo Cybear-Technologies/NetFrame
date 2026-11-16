@@ -59,6 +59,8 @@
     letter-spacing: var(--nf-tracking-display);
     text-transform: uppercase;
     color: var(--nf-color-text-subtle);
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 }

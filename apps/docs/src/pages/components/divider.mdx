@@ -34,14 +34,14 @@ Explicit structural separators. Use sparingly — prefer tonal surface shifts fo
 
 Use inline in flex rows:
 
-<ComponentDemo title="Vertical" code={`<div style="display: flex; align-items: center; gap: var(--nf-space-3);">
+<ComponentDemo title="Vertical" code={`<div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3);">
     <span>NODE_A</span>
     <span class="nf-divider-vertical"></span>
     <span>NODE_B</span>
     <span class="nf-divider-vertical"></span>
     <span>NODE_C</span>
   </div>`}>
-  <div style="display: flex; align-items: center; gap: var(--nf-space-3);">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--nf-space-3);">
     <span>NODE_A</span>
     <span class="nf-divider-vertical"></span>
     <span>NODE_B</span>
@@ -66,10 +66,10 @@ Use inline in flex rows:
 
 | Class | Description |
 |---|---|
-| `nf-divider` | Horizontal rule — 2px border-top |
-| `nf-divider-primary` | Primary green accent |
-| `nf-divider-secondary` | Secondary magenta accent |
-| `nf-divider-tertiary` | Tertiary purple accent |
+| `nf-divider` | Horizontal rule with theme-controlled border weight |
+| `nf-divider-primary` | Primary accent |
+| `nf-divider-secondary` | Secondary accent |
+| `nf-divider-tertiary` | Tertiary accent |
 | `nf-divider-vertical` | Inline vertical rule — 1em tall |
 | `nf-divider-labeled` | Flex row with line on each side of a label |
 | `nf-divider-label` | Label text inside `.nf-divider-labeled` |

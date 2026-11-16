@@ -48,7 +48,8 @@
   // Text — warm parchment tones
   --nf-color-text:              #e8e0cc;
   --nf-color-text-muted:        #c0b080;
-  --nf-color-text-subtle:       #907040;
+  // Raised for readable small labels; original value failed 4.5:1 on black.
+  --nf-color-text-subtle:       #b09a70;
   --nf-color-text-inverse:      #000000;
 
   // Borders — warm dark gold

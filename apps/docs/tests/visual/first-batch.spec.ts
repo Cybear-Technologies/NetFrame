@@ -2,10 +2,12 @@
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { THEMES as REGISTERED_THEMES } from '../../src/scripts/theme';
+
 import { expect, test } from '@playwright/test';
 import { loadFixture, settle } from '../helpers/layout';
 
-const THEMES = ['', 'nf-theme-night-city', 'nf-theme-chiba-city', 'nf-theme-neon-80s', 'nf-theme-renaissance', 'nf-theme-code-rain', 'nf-theme-iron-signal'];
+const THEMES = ['', ...REGISTERED_THEMES];
 
 for (const theme of THEMES) {
   test(`first batch palette ${theme || 'default'}`, async ({ page }) => {

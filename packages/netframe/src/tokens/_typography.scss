@@ -86,6 +86,13 @@ $nf-letter-spacing: (
   --nf-font-mono:     #{$nf-font-mono};
   --nf-font-label:    #{$nf-font-label};
 
+  // Compiled defaults for nested theme boundaries, not snapshots of a parent
+  // theme's computed font. Sass configuration remains the source of truth.
+  --nf-default-font-display: #{$nf-font-display};
+  --nf-default-font-body: #{$nf-font-body};
+  --nf-default-font-mono: #{$nf-font-mono};
+  --nf-default-font-label: #{$nf-font-label};
+
   @each $name, $value in $nf-type-scale {
     --nf-text-#{$name}: #{$value};
   }

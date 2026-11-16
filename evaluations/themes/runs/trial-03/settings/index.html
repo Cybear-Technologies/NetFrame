@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="nf-theme-renaissance">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings</title>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--nf-color-bg);
+      color: var(--nf-color-text);
+      font-family: var(--nf-font-interface, var(--nf-font-body));
+    }
+
+    main {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 44rem;
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+      padding-bottom: max(var(--nf-space-6), env(safe-area-inset-bottom));
+    }
+
+    main, .nf-card, .nf-card-header, .nf-card-body,
+    .nf-field, .nf-input-group, .nf-switch {
+      min-width: 0;
+    }
+
+    h1, p, label, .nf-helper, .nf-input-group-addon,
+    .nf-switch-label, .nf-button {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--nf-font-display);
+      font-size: var(--nf-text-4xl);
+      line-height: var(--nf-leading-tight);
+    }
+
+    .nf-card-header {
+      display: block;
+    }
+
+    .nf-card-subtitle {
+      margin-top: var(--nf-space-3);
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--nf-space-6);
+    }
+
+    .nf-input-group > .nf-input {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .identifier-preview {
+      margin-block: var(--nf-space-2) 0;
+      font-family: var(--nf-font-mono);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nf-space-4);
+    }
+
+    .actions > button {
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    #save-status {
+      margin: 0;
+    }
+
+    @media (max-width: 24rem) {
+      main {
+        padding-inline: var(--nf-space-3);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="nf-card" aria-labelledby="settings-title">
+      <header class="nf-card-header">
+        <h1 id="settings-title">Settings</h1>
+        <p class="nf-card-subtitle">Manage your account identity and email preferences.</p>
+      </header>
+      <div class="nf-card-body">
+        <form id="settings-form" novalidate>
+          <div class="nf-field">
+            <label class="nf-label" for="account-identifier">Account identifier</label>
+            <div class="nf-input-group nf-input-group-stacked">
+              <span class="nf-input-group-addon" id="identifier-prefix">account /</span>
+              <input
+                class="nf-input"
+                type="text"
+                id="account-identifier"
+                name="account_identifier"
+                value="archive_operations_team_europe_west_2026"
+                required
+                spellcheck="false"
+                autocapitalize="none"
+                aria-invalid="true"
+                aria-describedby="identifier-prefix identifier-help identifier-preview identifier-error">
+            </div>
+            <p class="nf-helper" id="identifier-help">Use lowercase letters, numbers, and underscores, with a maximum of 32 characters. Choose an identifier your team can recognize across account records, shared workspaces, and exported archives; changing it here will not rename previously exported files.</p>
+            <p class="nf-helper identifier-preview" id="identifier-preview">Current value: <span id="identifier-value">archive_operations_team_europe_west_2026</span></p>
+            <p class="nf-helper nf-helper-error" id="identifier-error">This identifier exceeds 32 characters. Shorten it before saving.</p>
+          </div>
+
+          <label class="nf-switch" for="email-notifications">
+            <input class="nf-switch-input" type="checkbox" role="switch" id="email-notifications" name="email_notifications" checked>
+            <span class="nf-switch-track" aria-hidden="true"></span>
+            <span class="nf-switch-label">Email notifications</span>
+          </label>
+
+          <div class="actions">
+            <button class="nf-button nf-button-primary" type="submit">Save settings</button>
+            <button class="nf-button nf-button-outline" type="reset">Reset</button>
+          </div>
+          <p class="nf-helper" id="save-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const form = document.getElementById('settings-form');
+      const identifier = document.getElementById('account-identifier');
+      const preview = document.getElementById('identifier-value');
+      const error = document.getElementById('identifier-error');
+      const status = document.getElementById('save-status');
+
+      function validate() {
+        const value = identifier.value;
+        let message = '';
+        if (!value) message = 'Enter an account identifier.';
+        else if (value.length > 32) message = 'This identifier exceeds 32 characters. Shorten it before saving.';
+        else if (!/^[a-z0-9_]+$/.test(value)) message = 'Use only lowercase letters, numbers, and underscores.';
+        identifier.setAttribute('aria-invalid', String(Boolean(message)));
+        identifier.setCustomValidity(message);
+        error.textContent = message;
+        error.hidden = !message;
+        preview.textContent = value || 'Not entered';
+        return !message;
+      }
+
+      identifier.addEventListener('input', () => {
+        validate();
+        status.textContent = '';
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!validate()) {
+          status.textContent = 'Settings were not saved. Review the account identifier.';
+          identifier.focus();
+          return;
+        }
+        status.textContent = 'Settings validated. This demo does not send or persist your changes.';
+      });
+
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          validate();
+          status.textContent = 'Original settings restored.';
+        }, 0);
+      });
+    })();
+  </script>
+</body>
+</html>

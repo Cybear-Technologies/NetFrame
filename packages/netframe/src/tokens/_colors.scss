@@ -67,6 +67,7 @@ $nf-colors: (
 // ---------------------------------------------------------------------------
 
 :root {
+  --nf-default-color-warning: #{map.get($nf-colors, 'warning')};
   @each $name, $value in $nf-colors {
     --nf-color-#{$name}: #{$value};
   }

@@ -1,43 +1,64 @@
-# Theme component coverage
+# Theme component/state coverage
 
-Inventory: 23 shipped component Sass modules, discovered from `packages/netframe/src/components/_index.scss`. Inputs include multiple native controls. Not a historical component count.
+**Partial, not complete.** All 23 shipped component routes were rendered and their representative first demos reviewed for both themes in production. All-route axe/reflow also passed. This is stronger than token/source coverage, but it is **not** every variant/state.
 
-Legend: **N** not started; **S** source implemented but not rendered; **R** rendered/interaction inspected, linked evidence required; **P** required automated checks passed plus rendered inspection. Token inheritance alone never upgrades N to R/P. **R-partial** means representative rendered checks exist, but the row's complete variant/state checklist is still open.
+## Evidence notation
 
-| Component | Variants / applicable states to inspect | Renaissance | Noir |
+- `P`: source treatment + rendered first-demo review + production route sweeps; remaining variants/states not all reviewed.
+- `Done` is reserved for a row whose variants, enabled/disabled/invalid/hover/focus/active/selected states as applicable, local scope/narrow layouts and interaction evidence have been individually reconciled. No blanket promotion from a passing global sweep.
+- Existing public components inherit theme tokens; square controls, native hit areas and explicit effect utilities remain API constraints.
+
+## Inventory
+
+| Module | Renaissance | Noir | Additional evidence / review still needed |
 | --- | --- | --- | --- |
-| Button | primary, secondary, ghost, danger, outline; sm/default/lg/icon; hover, focus-visible, pressed, disabled/aria-disabled, loading composition; wrapped labels/action groups | R-partial | N |
-| Input | input/textarea/select (native, multiple); label/helper, placeholder, readonly, disabled/aria-disabled, invalid classes/ARIA, focus; checkbox/radio checked/unchecked/disabled; range pointer/keyboard; long values | R-partial | N |
-| Input group | add-ons before/after, actions, stacked, narrow, invalid/readonly/disabled/focus within | N | N |
-| Switch | square, checked/unchecked, focus-visible, disabled/aria-disabled, invalid, long labels, native form submission | N | N |
-| Card | default/elevated/primary/secondary/inset/interactive; header/subtitle/body/footer; hover/pressed/focusable contents, long headings/actions | R-partial | N |
-| Dropdown | left/right menus, open/closed, trigger caret, item hover/focus/pressed/disabled/danger, divider/label, edge flipping and stacking | N | N |
-| Tooltip | all positions, hover/focus-within, long labels, edge positioning, no label wrapping regression | N | N |
-| Modal | sizes/full, overlay/open/closed, sticky header/footer, close button, scrolling, focus trap/restore and narrow/landscape | N | N |
-| Drawer | left/right, sizes, overlay/open/closed, sticky header/footer, scrolling, focus trap/restore and narrow/landscape | N | N |
-| Tabs | primary/secondary, ARIA/class selected, hover/focus/disabled, hidden panels, long labels, scrollable keyboard-accessible strip | R-partial | N |
-| Accordion | expanded/collapsed, hover/focus, icons, long headings/content, keyboard | N | N |
-| Table | base/striped/hover/compact/bordered; sorting directions, long values, narrow labelled scroll region | N | N |
-| Pagination | active/disabled, prev/next/ellipsis, hover/focus, long/wrapped labels | N | N |
-| Breadcrumb | current/links/separators, hover/focus, long path labels | N | N |
-| Avatar | sizes/image/initials/status/group, meaningful alternatives and long initials | N | N |
-| Badge | primary/secondary/tertiary/error/outline/subtle/dot, long labels and positioning | N | N |
-| Tag | variants/sizes/closable, hover/focus/disabled, long labels, multiple-instance removal/focus restore | N | N |
-| Alert | info/success/warning/error, title/body/icon/actions/dismiss, hidden, long content, live announcements | N | N |
-| Toast | info/success/warning/error, positions, title/body/dismiss/progress, open/closed, announcements/stacking/long content | N | N |
-| Progress | linear/circular, sizes/accents/labels, determinate/indeterminate, reduced motion | N | N |
-| Spinner | sizes/accents/block labels, loading composition, reduced motion; preserve functional pseudo-elements | N | N |
-| Skeleton | text/heading/avatar/button/card/image, animation/reduced motion | N | N |
-| Divider | accents/vertical/labelled, long labels; preserve functional pseudo-elements | N | N |
+| accordion | P | P | Existing documented keyboard behavior tests; first open item reviewed. Reconcile every nested/disabled/open focus state per theme. |
+| alert | P | P | All-palette first-batch tests and reviewed semantic visual fixture; dismissal/urgent status/long-content matrix still to reconcile. |
+| avatar | P | P | Initials demo reviewed; Noir online success mapping added. Enlarged group wrap fixed without changing row-one overlap; all MDX sizes/groups pass 320/390 reflow. Reconcile full image/fallback/presence-state review. |
+| badge | P | P | All-palette contract/behavior tests; semantic/outline/ghost first demo reviewed. Reconcile dot placement and disabled-context combinations. |
+| breadcrumb | P | P | First demo/reflow reviewed. Reconcile long labels, truncation, current item and focus at enlarged text. |
+| button | P | P | Root/body/container/component fixtures, hover/focus/pressed hooks, contrast contracts, narrow buttons and visual palettes. Reconcile every size/variant/disabled/ARIA-disabled/utility combination. |
+| card | P | P | Serif/framing, body/header/footer, scope/isolation and palette snapshots reviewed; Noir real card page also opened. Check varied adjacent surfaces, interactive active/focus and decorative utility pseudo-element coexistence. |
+| divider | P | P | First horizontal divider reviewed; long-label wrap fixed and all MDX examples pass enlarged text. Vertical example wraps. Reconcile varied surfaces/semantic contrast and all states where meaningful. |
+| drawer | P | P | Static first drawer reviewed; existing docs behavior tests. Full open/close/focus/scroll/stacking/short-height theme matrix pending. |
+| dropdown | P | P | First open/static demo reviewed; existing executable snippet/edge tests. Reconcile themed keyboard/disabled/active/placement and stacking cases. |
+| input | P | P | Scope/invalid/focus/inset styles, consumer form, all-route axe. Select/textarea/native checkbox/radio/range/read-only/autofill variants still need full themed review. |
+| input group | P | P | All-palette first-batch fixtures include stacked narrow/error/readonly controls; both visual palette fixtures reviewed. Reconcile every addon/button adjacency at enlarged text. |
+| modal | P | P | First static demo reviewed; Noir consumer has two independently operable dialogs with focus/trap/Escape/restore/inert assertions. Full themed overlay/long-content/short-height/reduced-motion matrix pending. |
+| pagination | P | P | First live pagination demo + narrow palette snapshot reviewed. Reconcile page transitions, current/disabled/link focus and many pages. |
+| progress | P | P | First linear example, palette fixture and status-token references. Review all semantic fills/ring/indeterminate/size/value-label states. |
+| skeleton | P | P | First loading bars reviewed under reduced-motion screenshot capture; all shape/animation/forced-colors variants not reviewed. |
+| spinner | P | P | Pixel spinner first demo/palette snapshots reviewed; block min-width/label wrapping fixed by all-MDX 200% sweep. Reconcile every visual size/motion/forced-colors state. |
+| switch | P | P | All-palette first-batch states and snapshot; native settings consumer toggled by keyboard. Reconcile actual AT announcements and platform-native interaction (physical devices still pending). |
+| table | P | P | First demo reviewed; Noir consumer dashboard/table and local scroll reflow. Full sorted/selected/hover/disabled/long-cell matrix pending. |
+| tabs | P | P | Scoped selected surface/underline and Noir consumer Arrow/activation states; first demo reviewed. Reconcile all orientations/overflow/disabled/focus variants. |
+| tag | P | P | First tag demo reviewed, existing closable-tag tests. Reconcile themed close hover/focus/disabled/icon alignment, long content and utility interactions. |
+| toast | P | P | Four semantic first demos reviewed; Noir success/warning hooks asserted. Full live-region, stacking, dismissal/focus and long-content theme matrix pending. |
+| tooltip | P | P | All-palette label/no-clipping regression tests; first trigger reviewed. Reconcile actual bubble/focus/hover at every placement and reduced-motion/forced-colors cases. |
 
-## Evidence so far (chunk 2a)
+## Cross-cutting evidence
 
-`apps/docs/tests/renaissance.spec.ts` exercises representative buttons, cards, inputs and tabs under html/body/container/component scopes. Focus, invalid-field, same-family hover and no clip-path assertions pass on Chromium, mobile Chromium and mobile WebKit. `theme-foundation.spec.ts` exercises custom hooks and narrow representative markup across the seven existing palettes. This is not full row coverage.
+- `theme-foundation.spec.ts`, `renaissance.spec.ts`, `noir.spec.ts`: root/body/container/component attachment, native focus/invalid states, sibling isolation and nested theme comparisons including all registered palettes. Explicit font utilities/consumer overrides preserved.
+- `first-batch.spec.ts`, `badge.spec.ts`, `tooltip.spec.ts`, `component-behavior.spec.ts` and visual fixtures now enumerate shared registered themes, including Noir. Passing tests are not automatically full visual/state review.
+- `theme-layout.spec.ts`: default/Renaissance/Noir all-route 320/390/768/1440 reflow, breakpoint edges, short landscape, 200% root font, axe; mobile nav/focus. Narrow sample routes for other themes. No browser-zoom or real-device equivalence claimed.
+- `theme-code.spec.ts`: every built MDX route, every authored fence and demo displayed/copied text, clipboard and 320/390 enlarged-text checks across default/Renaissance/Noir; 18 cases passed in three required projects.
+- `theme-consumer.spec.ts`: isolated actual packed assets and original generated HTML. Current frozen selection passes Chromium/mobile Chromium/mobile WebKit; three Firefox content-process crashes remain unresolved. See `evaluations/themes/README.md` for fresh versus frozen provenance.
+- Latest required suites: 33 package, 371 Chromium, 200 mobile passes (46 deliberate desktop-only skips), 33 visual passes. 28 other existing baselines unchanged; one default docs alert-example baseline intentionally changed for the specific enlarged-text shrink fix after actual/diff review. No unrelated palette redesign.
 
-Desktop and mobile WebKit screenshots of the production button page were opened and reviewed: `.theme-evaluation/renaissance-buttons-chromium.png`, `.theme-evaluation/renaissance-buttons-mobile-webkit.png`. Button variants/sizes/disabled examples look coherent; code panels fit. These are working screenshots, not approved replacement baselines. No manual visual inspection of the remaining inventory yet. Renaissance's old two visual baselines remain intentionally unupdated/unvalidated after redesign; the other 29 visual tests pass unchanged.
+## Rendered artifacts actually opened
 
-Typography/border hooks now reach the shipped controls, statuses and panel containers. No row becomes complete because those hooks exist. Skeleton and progress animations, overlays, native choice controls, input groups, switches, alerts and all remaining variants still need theme-specific rendered review.
+- `.theme-evaluation/renaissance-component-inventory.png`
+- `.theme-evaluation/noir-component-inventory.png`
+- Renaissance buttons desktop and mobile WebKit production screenshots.
+- Noir production card page screenshot.
+- Both Renaissance palette actual/diff image pairs; both new Noir palette baselines, then the full visual suite passed.
 
-Shared cross-cuts for every applicable row: local theme on html/body/container/component itself; sibling isolation and nested switching; forced colors; reduced motion; focus ring not clipped; coarse-pointer targets; narrow containers at wide viewport; readable foreground/background and necessary non-text contrast.
+Contact sheets capture the **first** preview per component route and are scaled for overview. They do not prove hidden overlays, all tooltip bubbles, every native input or all states were visible. Next review should use full-size captures for targeted remaining rows, not just mark this table complete.
 
-Documentation shell is separate coverage: landing, desktop/mobile nav, selector, code panels (demo and MDX), tables, utility demos. Quiet defaults must not disable explicit utilities or functional pseudo-elements.
+## Required before full acceptance
+
+- [ ] Reconcile per-component variant/state evidence above; remaining overlays and native control families especially.
+- [ ] Full Renaissance/Noir forced-colors, reduced-motion, stacking and varied-surface matrix.
+- [ ] Resolve Firefox consumer crashes or document an explicitly accepted blocker; no skips/HTML repairs to hide them.
+- [ ] Full optional desktop engine suites after relevant fixes.
+- [ ] Physical iOS/Android, VoiceOver/TalkBack/NVDA and actual zoom/text scaling as required by the release plan; not performed by this agent.

@@ -60,6 +60,28 @@ test('nested unrelated themes restore their interface treatment and sibling pale
   }
 });
 
+test('nested themes restore display and code fonts without overriding explicit consumer fonts', async ({ page }) => {
+  const others = THEMES.filter((theme) => theme !== 'nf-theme-renaissance');
+  await loadFixture(page, `<section class="nf-theme-renaissance">${others.map((theme, i) => `<div class="${theme}" id="inner-${i}"><h2>Display</h2><code>technical_value</code></div>`).join('')}</section>
+    ${others.map((theme, i) => `<div class="${theme}" id="reference-${i}"><h2>Display</h2><code>technical_value</code></div>`).join('')}
+    <div class="nf-theme-renaissance"><div class="nf-theme-night-city custom-font"><h2>Custom display</h2></div></div>`,
+    '<style>:root{--nf-font-display:monospace}.custom-font{--nf-font-display:cursive}</style>');
+  for (let i = 0; i < others.length; i++) {
+    for (const selector of ['h2', 'code']) {
+      const font = (id: string) => page.locator(`${id} ${selector}`).evaluate((el) => getComputedStyle(el).fontFamily);
+      // Nested boundaries return to the compiled base font, not the outer serif.
+      // An explicit override on the nested theme remains authoritative.
+      if (selector === 'h2' && !['nf-theme-iron-signal', 'nf-theme-noir'].includes(others[i]!)) {
+        await expect(page.locator(`#inner-${i} h2`)).toHaveCSS('font-family', /Space Grotesk/);
+      } else {
+        expect(await font(`#inner-${i}`)).toBe(await font(`#reference-${i}`));
+      }
+    }
+  }
+  await expect(page.locator('.custom-font h2')).toHaveCSS('font-family', 'cursive');
+  await expect(page.locator('#reference-0 h2')).toHaveCSS('font-family', 'monospace');
+});
+
 test('production docs persist Renaissance and quiet only incidental shell effects', async ({ page }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

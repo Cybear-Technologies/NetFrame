@@ -1,0 +1,72 @@
+// NetFrame — Theme: Noir
+// Copyright (C) 2026 Cybear Technologies
+// SPDX-License-Identifier: GPL-3.0-only
+//
+// Smoked panels, antique brass, ivory and mineral blue. Square, quiet controls.
+
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-noir');
+
+.nf-theme-noir {
+  @include nf-theme-treatment-defaults;
+
+  --nf-color-bg:                #10100f;
+  --nf-color-surface:           #1b1a17;
+  --nf-color-surface-lowest:    #151412;
+  --nf-color-surface-low:       #1b1a17;
+  --nf-color-surface-container: #211f1b;
+  --nf-color-surface-high:      #27251f;
+  --nf-color-surface-highest:   #2d2a24;
+  --nf-color-surface-bright:    #363229;
+
+  // Decorative accents
+  --nf-color-primary:          #c3a46b;
+  --nf-color-on-primary:       #10100f;
+  --nf-color-primary-dim:      #ac8f5a;
+  --nf-color-primary-fixed:    #d6ba86;
+  --nf-color-secondary:        #91a9ad;
+  --nf-color-on-secondary:     #10100f;
+  --nf-color-secondary-dim:    #748e94;
+  --nf-color-tertiary:         #d8cebc;
+  --nf-color-on-tertiary:      #10100f;
+  --nf-color-tertiary-dim:     #b8b0a0;
+
+  // Semantic states
+  --nf-color-success:         #9aae91;
+  --nf-color-warning:         #d4ae69;
+  --nf-color-status-warning:  var(--nf-color-warning);
+  --nf-color-error:           #da8e80;
+  --nf-color-error-container: #482721;
+  --nf-color-on-error:        #10100f;
+
+  // Readable text and neutral framing
+  --nf-color-text:         #e8e1d2;
+  --nf-color-text-muted:   #b8b0a0;
+  --nf-color-text-subtle:  #a49b89;
+  --nf-color-text-inverse: #10100f;
+  --nf-color-border:        #48443a;
+  --nf-color-border-strong: #8b8271;
+
+  // The serif stack is platform-provided, not an additional downloaded font.
+  --nf-font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-border-control: 1px;
+  --nf-button-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --nf-panel-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-border-strong);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+  --nf-input-shadow: inset 0 1px 4px rgb(0 0 0 / 35%);
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-secondary);
+  --nf-button-secondary-hover-text: var(--nf-color-on-secondary);
+  --nf-panel-header-surface: var(--nf-color-surface-container);
+  --nf-panel-header-border: 1px solid var(--nf-color-border);
+  --nf-panel-overflow: visible;
+  --nf-tab-selected-surface: transparent;
+}
