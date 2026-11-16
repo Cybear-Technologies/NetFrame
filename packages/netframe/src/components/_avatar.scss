@@ -15,7 +15,7 @@
 
   width: 2.5rem;
   height: 2.5rem;
-  border: var(--nf-border-medium) solid var(--nf-color-primary);
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-primary);
   background-color: var(--nf-color-surface-low);
   overflow: hidden;
 
@@ -29,7 +29,7 @@
 
 // Initials fallback
 .nf-avatar-initials {
-  font-family: var(--nf-font-display);
+  font-family: var(--nf-font-interface, var(--nf-font-display));
   font-size: var(--nf-text-sm);
   font-weight: var(--nf-font-weight-bold);
   letter-spacing: var(--nf-tracking-display);

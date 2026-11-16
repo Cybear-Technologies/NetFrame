@@ -17,7 +17,7 @@
   display: flex;
   align-items: flex-end;
   gap: 0;
-  border-bottom: var(--nf-border-medium) solid var(--nf-color-border);
+  border-bottom: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border);
   overflow-x: auto;
   overscroll-behavior-x: contain;
 
@@ -37,7 +37,7 @@
   flex-shrink: 0;
 
   padding: var(--nf-space-3) var(--nf-space-5);
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
   font-weight: var(--nf-font-weight-medium);
   letter-spacing: var(--nf-tracking-display);
@@ -46,7 +46,7 @@
   color: var(--nf-color-text-muted);
   background: none;
   border: none;
-  border-bottom: var(--nf-border-medium) solid transparent;
+  border-bottom: var(--nf-border-control, var(--nf-border-medium)) solid transparent;
   margin-bottom: -2px;
   cursor: crosshair;
 
@@ -65,7 +65,7 @@
   &.nf-tab-active {
     color: var(--nf-color-primary);
     border-bottom-color: var(--nf-color-primary);
-    background-color: color-mix(in srgb, var(--nf-color-primary) 8%, transparent);
+    background-color: var(--nf-tab-selected-surface, color-mix(in srgb, var(--nf-color-primary) 8%, transparent));
   }
 
   &:disabled,

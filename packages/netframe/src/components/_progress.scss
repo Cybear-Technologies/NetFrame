@@ -51,7 +51,7 @@
   }
 
   .nf-progress-value {
-    font-family: var(--nf-font-label);
+    font-family: var(--nf-font-interface, var(--nf-font-label));
     font-size: var(--nf-text-base);
     letter-spacing: var(--nf-tracking-display);
     color: var(--nf-color-primary);
@@ -120,7 +120,7 @@
 
   .nf-ring-label {
     position: relative;
-    font-family: var(--nf-font-label);
+    font-family: var(--nf-font-interface, var(--nf-font-label));
     font-size: var(--nf-text-sm);
     color: var(--nf-color-primary);
     letter-spacing: var(--nf-tracking-wide);

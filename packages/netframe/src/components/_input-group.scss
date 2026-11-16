@@ -25,7 +25,7 @@
   }
 
   > :not(:first-child) {
-    margin-inline-start: calc(-1 * var(--nf-border-medium));
+    margin-inline-start: calc(-1 * var(--nf-border-control, var(--nf-border-medium)));
   }
 
   // Each control retains its own focus ring, drawn above adjacent borders.
@@ -41,10 +41,10 @@
   display: flex;
   align-items: center;
   padding: var(--nf-space-3) var(--nf-space-4);
-  border: var(--nf-border-medium) solid var(--nf-color-primary);
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-primary);
   background-color: var(--nf-color-surface-high);
   color: var(--nf-color-text);
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
   overflow-wrap: anywhere;
 }
@@ -63,6 +63,6 @@
   }
 
   > :not(:first-child) {
-    margin-top: calc(-1 * var(--nf-border-medium));
+    margin-top: calc(-1 * var(--nf-border-control, var(--nf-border-medium)));
   }
 }

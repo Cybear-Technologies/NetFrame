@@ -7,7 +7,12 @@
 // Secondary: Amber/Circuit  #FF8C00
 // Tertiary: Solder Gray     #9b9b9b
 
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-chiba-city');
+
 .nf-theme-chiba-city {
+  @include nf-theme-treatment-defaults;
   // Surfaces — off-black/charcoal base
   --nf-color-bg:                #0d0d0d;
   --nf-color-surface:           #141414;

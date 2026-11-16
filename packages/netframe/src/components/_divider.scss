@@ -14,7 +14,7 @@
   display: block;
   width: 100%;
   border: none;
-  border-top: var(--nf-border-medium) solid var(--nf-color-border);
+  border-top: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border);
   margin: 0;
 }
 
@@ -32,7 +32,7 @@
   width: 0;
   height: 1em;
   border: none;
-  border-left: var(--nf-border-medium) solid var(--nf-color-border);
+  border-left: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border);
   margin: 0;
   vertical-align: middle;
 }
@@ -50,11 +50,11 @@
   &::after {
     content: '';
     flex: 1;
-    border-top: var(--nf-border-medium) solid var(--nf-color-border);
+    border-top: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border);
   }
 
   .nf-divider-label {
-    font-family: var(--nf-font-label);
+    font-family: var(--nf-font-interface, var(--nf-font-label));
     font-size: var(--nf-text-base);
     letter-spacing: var(--nf-tracking-display);
     text-transform: uppercase;

@@ -70,7 +70,7 @@
   padding: var(--nf-space-8);
 
   .nf-spinner-label {
-    font-family: var(--nf-font-body);
+    font-family: var(--nf-font-interface, var(--nf-font-body));
     font-weight: var(--nf-font-weight-medium);
     font-size: var(--nf-text-base);
     letter-spacing: var(--nf-tracking-display);

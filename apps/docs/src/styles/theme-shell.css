@@ -1,0 +1,31 @@
+/* NetFrame — quiet documentation presentation
+ * Copyright (C) 2026 Cybear Technologies
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * Only incidental shell effects are quieted. Explicit effect demos and their
+ * functional pseudo-elements remain untouched. These are docs recipes, not
+ * additional package classes or theme requirements.
+ */
+
+:where(html.nf-theme-renaissance) body.nf-crt::before {
+  content: none;
+}
+
+:where(html.nf-theme-renaissance) .landing-main.nf-pixel-grid,
+:where(html.nf-theme-renaissance) .demo-preview.nf-pixel-grid-subtle {
+  background-image: none;
+}
+
+:where(html.nf-theme-renaissance) .hero-title.nf-glitch-hover::before,
+:where(html.nf-theme-renaissance) .hero-title.nf-glitch-hover::after {
+  content: none;
+}
+
+:where(html.nf-theme-renaissance) .hero-title.nf-glitch-hover:hover {
+  animation: none;
+  text-shadow: none;
+}
+
+html.nf-theme-renaissance .theme-select {
+  box-shadow: none;
+}

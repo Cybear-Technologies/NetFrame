@@ -23,7 +23,7 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 4329;
 const VISUAL = '**/visual/**';
 // Focused mobile coverage: navigation, touch behaviour, and first-batch native components.
-const MOBILE = /(docs-nav|mobile-smoke|first-batch|tag|tooltip)\.spec\.ts$/;
+const MOBILE = /(docs-nav|mobile-smoke|first-batch|tag|tooltip|theme-foundation|renaissance)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: './tests',

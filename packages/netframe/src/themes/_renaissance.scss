@@ -2,13 +2,18 @@
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
 //
-// Cyber-Renaissance. Gold and black. Inky, architectural, opulent.
+// Gold and black. Precise angular framing and quiet serif display hierarchy.
 // Primary: Augmented Gold   #E5B100
 // Secondary: Renaissance Crimson  #E17676
 // Tertiary: Warm Parchment  #E0D8B8
-// Display font overrides to system serif for the mixed-tech aesthetic.
+// System serif display with system sans-serif interface text.
+
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-renaissance');
 
 .nf-theme-renaissance {
+  @include nf-theme-treatment-defaults;
   // Surfaces — inky black with warm brown undertone
   --nf-color-bg:                #050505;
   --nf-color-surface:           #0e0e0c;
@@ -53,4 +58,26 @@
   // Typography — serif display font for the Renaissance aesthetic
   // Falls back through high-quality system serifs
   --nf-font-display: 'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Fine rules and quiet depth; code keeps the self-hosted monospace family.
+  --nf-border-control: 1px;
+  --nf-button-shadow: none;
+  --nf-panel-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-text-subtle);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+
+  // Keep hover within its accent family; preserve matching dark foregrounds.
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-secondary);
+  --nf-button-secondary-hover-text: var(--nf-color-on-secondary);
+  --nf-panel-header-surface: var(--nf-color-surface-container);
+  --nf-panel-header-border: 3px double var(--nf-color-border-strong);
+  --nf-panel-overflow: visible;
+  --nf-corner-content: '';
 }

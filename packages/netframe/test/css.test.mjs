@@ -55,8 +55,8 @@ function stateColors(selector, palette) {
 }
 
 test('button hover states switch foreground with background', () => {
-  assert.equal(rules.get('.nf-button-primary:hover').color, 'var(--nf-color-on-secondary)');
-  assert.equal(rules.get('.nf-button-secondary:hover').color, 'var(--nf-color-on-tertiary)');
+  assert.equal(rules.get('.nf-button-primary:hover').color, 'var(--nf-button-primary-hover-text, var(--nf-color-on-secondary))');
+  assert.equal(rules.get('.nf-button-secondary:hover').color, 'var(--nf-button-secondary-hover-text, var(--nf-color-on-tertiary))');
   assert.equal(rules.get('.nf-button-danger:hover').color, 'var(--nf-color-text)');
 });
 
@@ -110,7 +110,10 @@ test('alerts use opaque surfaces with readable text and links in all seven palet
     }
   }
   for (const [variant, token] of Object.entries({ info: 'tertiary', success: 'primary', warning: 'secondary', error: 'error' })) {
-    assert.equal(rules.get(`.nf-alert-${variant}`)['border-inline-start-color'], `var(--nf-color-${token})`);
+    const expected = variant === 'success' ? 'var(--nf-color-success, var(--nf-color-primary))'
+      : variant === 'warning' ? 'var(--nf-color-status-warning, var(--nf-color-secondary))'
+      : `var(--nf-color-${token})`;
+    assert.equal(rules.get(`.nf-alert-${variant}`)['border-inline-start-color'], expected);
   }
 });
 

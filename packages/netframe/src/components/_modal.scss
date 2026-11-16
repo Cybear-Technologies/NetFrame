@@ -42,8 +42,8 @@
   overflow-y: auto;
 
   background-color: var(--nf-color-surface-low);
-  border: var(--nf-border-medium) solid var(--nf-color-primary);
-  box-shadow: 6px 6px 0px 0px var(--nf-color-primary);
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-primary);
+  box-shadow: var(--nf-panel-shadow, 6px 6px 0px 0px var(--nf-color-primary));
 
   display: flex;
   flex-direction: column;
@@ -73,13 +73,13 @@
   justify-content: space-between;
   gap: var(--nf-space-4);
   padding: var(--nf-space-4) var(--nf-space-6);
-  border-bottom: var(--nf-border-medium) solid var(--nf-color-primary);
+  border-bottom: var(--nf-panel-header-border, var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-primary));
   flex-shrink: 0;
   // If the dialog itself scrolls (no .nf-modal-body), the close button stays in view.
   position: sticky;
   top: 0;
   z-index: 1;
-  background-color: var(--nf-color-surface-low);
+  background-color: var(--nf-panel-header-surface, var(--nf-color-surface-low));
 
   .nf-modal-title {
     min-width: 0;
@@ -134,7 +134,7 @@
   justify-content: flex-end;
   gap: var(--nf-space-3);
   padding: var(--nf-space-4) var(--nf-space-6);
-  border-top: var(--nf-border-medium) solid var(--nf-color-border);
+  border-top: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border);
   flex-shrink: 0;
 }
 

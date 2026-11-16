@@ -1,4 +1,29 @@
+:where(.nf-theme-night-city) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
 .nf-theme-night-city {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #000000;
   --nf-color-surface: #0f0f0f;
   --nf-color-surface-lowest: #0a0a0a;
@@ -28,7 +53,32 @@
   --nf-color-border-strong: #4a4a4a;
 }
 
+:where(.nf-theme-chiba-city) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
 .nf-theme-chiba-city {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #0d0d0d;
   --nf-color-surface: #141414;
   --nf-color-surface-lowest: #0f0f0f;
@@ -58,7 +108,32 @@
   --nf-color-border-strong: #5c5c5c;
 }
 
+:where(.nf-theme-neon-80s) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
 .nf-theme-neon-80s {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #1a0b2e;
   --nf-color-surface: #221340;
   --nf-color-surface-lowest: #160930;
@@ -92,7 +167,32 @@
   --nf-crt-rgb-b: rgba(112, 0, 255, 0.04);
 }
 
+:where(.nf-theme-renaissance) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
 .nf-theme-renaissance {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #050505;
   --nf-color-surface: #0e0e0c;
   --nf-color-surface-lowest: #090908;
@@ -121,9 +221,52 @@
   --nf-color-border: #2c2618;
   --nf-color-border-strong: #5a4820;
   --nf-font-display: 'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-border-control: 1px;
+  --nf-button-shadow: none;
+  --nf-panel-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-text-subtle);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-secondary);
+  --nf-button-secondary-hover-text: var(--nf-color-on-secondary);
+  --nf-panel-header-surface: var(--nf-color-surface-container);
+  --nf-panel-header-border: 3px double var(--nf-color-border-strong);
+  --nf-panel-overflow: visible;
+  --nf-corner-content: '';
+}
+
+:where(.nf-theme-code-rain) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
 }
 
 .nf-theme-code-rain {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #000b00;
   --nf-color-surface: #001200;
   --nf-color-surface-lowest: #000a00;
@@ -157,7 +300,32 @@
   --nf-crt-rgb-b: rgba(0, 255, 65, 0.00);
 }
 
+:where(.nf-theme-iron-signal) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
 .nf-theme-iron-signal {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
   --nf-color-bg: #0d0d0d;
   --nf-color-surface: #141414;
   --nf-color-surface-lowest: #0a0a0a;

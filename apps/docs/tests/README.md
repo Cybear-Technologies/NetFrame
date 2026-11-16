@@ -8,7 +8,7 @@ Playwright runs against the built site (`astro preview`). Build first: `pnpm run
 | --- | --- | --- |
 | `chromium` | every spec except `visual/`; the required PR check | `pnpm run test:browser` |
 | `firefox`, `webkit` | same specs, opt-in; nightly workflow | `playwright test --project=firefox --project=webkit` |
-| `mobile-chromium`, `mobile-webkit` | `docs-nav`, `mobile-smoke`, `first-batch`, `tag`, and `tooltip`, Pixel 7 / iPhone 14 emulation; PR check | `pnpm run test:mobile` |
+| `mobile-chromium`, `mobile-webkit` | `docs-nav`, `mobile-smoke`, `first-batch`, `tag`, `tooltip`, `theme-foundation`, and `renaissance`, Pixel 7 / iPhone 14 emulation; PR check | `pnpm run test:mobile` |
 | `visual` | screenshot baselines in `visual/`; opt-in | `pnpm run test:visual` |
 
 Mobile projects are **emulation**: viewport, device pixel ratio, user agent, touch events and `pointer: coarse`. They catch layout and input-model regressions. They do not reproduce real keyboards, OS text scaling, rubber-band scrolling, browser chrome resizing or safe-area insets. Do the manual checks below before a release that changes layout.
@@ -20,6 +20,8 @@ Mobile projects are **emulation**: viewport, device pixel ratio, user agent, tou
 | `responsive.spec.ts` | page-level overflow, clipped content, top-bar collisions, gutters, landing page, 404, safe areas, short landscape; every route at 320/390 and key routes at 320/390/768/1024/1440 |
 | `docs-nav.spec.ts` | drawer open/close, Escape, focus trap and restore, inert and hidden tab stops, scroll lock, skip link, resize and breakpoint transitions |
 | `narrow-components.spec.ts` | library components in a 280px column on a desktop window, modal/drawer/toast on small screens, dropdown edge flipping, many-label tabs, tooltip, focus indicators |
+| `renaissance.spec.ts` | initial Renaissance treatments in html/body/container/component scopes, unclipped focus/decorations, invalid fields, nested unrelated interface isolation, production docs persistence and explicit effects; selected for mobile |
+| `theme-foundation.spec.ts` | representative buttons/cards/inputs/tabs, component-only hooks, local scopes and sibling isolation, semantic fallbacks, square controls; explicitly selected for mobile |
 | `touch-targets.spec.ts` | 44px targets under `pointer: coarse`; desktop sizes unchanged |
 | `mobile-smoke.spec.ts` | touch activation on real pages |
 | `tag.spec.ts` | real-page closable tag alignment, pointer/keyboard removal, focus restoration, disabled/multiple-instance behavior, narrow labels, and no-JavaScript fallback; also selected for mobile |

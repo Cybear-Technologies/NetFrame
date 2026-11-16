@@ -8,7 +8,12 @@
 // Tertiary: Ultraviolet      #C497FF
 // CRT scanlines at 3x default opacity.
 
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-neon-80s');
+
 .nf-theme-neon-80s {
+  @include nf-theme-treatment-defaults;
   // Surfaces — deep midnight purple base
   --nf-color-bg:                #1a0b2e;
   --nf-color-surface:           #221340;

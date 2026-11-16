@@ -1,0 +1,40 @@
+// NetFrame — local theme treatment reset
+// Copyright (C) 2026 Cybear Technologies
+// SPDX-License-Identifier: GPL-3.0-only
+
+// `initial` makes an optional custom property use its component fallback.
+// Reset at every theme boundary: a nested unrelated theme must not inherit
+// Renaissance's treatment merely because the outer container uses it.
+// This module emits no CSS and does not alter public shadow/effect mixins.
+@mixin nf-theme-treatment-defaults {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+
+}
+
+// Zero specificity preserves explicit typography utilities on the boundary.
+// Plain text inside a local panel still inherits its interface family.
+@mixin nf-theme-interface($nf-theme) {
+  :where(.#{$nf-theme}) {
+    font-family: var(--nf-font-interface, var(--nf-font-body));
+  }
+}

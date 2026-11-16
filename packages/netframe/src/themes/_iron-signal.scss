@@ -12,7 +12,12 @@
 // Contrast: brand colours are tuned to reach 4.5:1 as text on every surface
 // and against their on-* colours (checked by test/css.test.mjs).
 
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-iron-signal');
+
 .nf-theme-iron-signal {
+  @include nf-theme-treatment-defaults;
   // ---------------------------------------------------------------------------
   // Surfaces — industrial charcoal, near-flat tonal stack
   // ---------------------------------------------------------------------------

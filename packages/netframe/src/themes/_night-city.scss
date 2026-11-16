@@ -7,7 +7,12 @@
 // Secondary: Cyan         #00F0FF
 // Tertiary/Danger: Red    #FF547C
 
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-night-city');
+
 .nf-theme-night-city {
+  @include nf-theme-treatment-defaults;
   // Surfaces — pure black base, neutral dark gray stack
   --nf-color-bg:                #000000;
   --nf-color-surface:           #0f0f0f;

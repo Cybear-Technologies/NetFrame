@@ -33,6 +33,9 @@ Thumbs.db
 .claude/
 AGENT.md
 
+# Theme evaluation logs, screenshots and local packed fixtures
+.theme-evaluation/
+
 # Playwright output
 test-results/
 playwright-report/

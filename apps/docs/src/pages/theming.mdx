@@ -8,7 +8,7 @@ import TokenTable from '../components/TokenTable.astro';
 
 # Theming
 
-NetFrame emits every design value as a CSS custom property on `:root`. Override any token to retheme without touching a Sass file or rebuilding anything.
+NetFrame emits base design tokens as CSS custom properties on `:root`. Override them to retheme without touching a Sass file or rebuilding anything. Themes can change component treatments as well as colors; component hooks below provide optional overrides without a second markup API.
 
 ## Override the palette
 
@@ -54,6 +54,38 @@ Scope overrides to a class to support multiple themes on one page:
     { name: '--nf-color-border-strong',     value: '#84967c',  description: 'Emphasis border.' },
   ]}
 />
+
+---
+
+## Component treatment hooks
+
+These optional properties are **unset by default**. Their fallbacks resolve on the component, so a theme on a container or on the component itself can use its own palette. Removing an override restores the existing treatment. Do not define root aliases for these fallbacks: inherited aliases can capture the wrong palette in a local theme.
+
+| Property | Default when unset | Applies to |
+| --- | --- | --- |
+| `--nf-font-interface` | Body or label font appropriate to each component | Interface controls, status labels, avatar initials and base body; display headings and code retain their own fonts |
+| `--nf-border-control` | Existing medium border width | Component control/panel borders; keeps base border tokens configurable |
+| `--nf-button-primary-hover` / `--nf-button-primary-hover-text` | Secondary accent / on-secondary | Primary-button hover fill, border and foreground |
+| `--nf-button-secondary-hover` / `--nf-button-secondary-hover-text` | Tertiary accent / on-tertiary | Secondary-button hover fill, border and foreground |
+| `--nf-panel-header-surface` | Existing component header surface | Card, modal and drawer headers |
+| `--nf-panel-header-border` | Existing component header border | Card, modal and drawer section dividers |
+| `--nf-panel-overflow` | `hidden` | Card; `visible` allows internal focus outlines and overlays to extend beyond its frame |
+| `--nf-corner-content` | `none` | Optional decorative primary-button/card corner; an empty string enables it without clipping the interactive element |
+| `--nf-button-shadow` | Existing accent-colored 4px offset | Filled buttons, including hover |
+| `--nf-panel-shadow` | Existing component-specific offset | Elevated cards, dropdown menus, modals, drawers |
+| `--nf-pressed-offset` | `4px` on each axis | Filled-button active movement; set `0px` for no movement |
+| `--nf-font-control-heading` | Display font | Table column headings; display headings elsewhere keep their display font |
+| `--nf-color-label` | Secondary accent | Field labels |
+| `--nf-color-input-text` | Primary accent | Input, textarea, select text |
+| `--nf-color-input-border` | Primary accent | Input, textarea, select default border; invalid/focus/readonly states retain their own indicators |
+| `--nf-color-input-placeholder` | Primary accent mixed at 40% opacity | Default field placeholder; invalid placeholders retain error styling |
+| `--nf-color-success` | Primary accent | Success alert and toast indicators |
+| `--nf-color-status-warning` | Secondary accent | Warning alert and toast indicators; separate from the existing general warning token for backward compatibility |
+| `--nf-tab-selected-surface` | Primary accent mixed at 8% opacity | Selected tab background |
+
+Existing font, border-width, surface and motion tokens remain available. Set a calm interface family through `--nf-font-body` and `--nf-font-label`; reserve `--nf-font-display` for display hierarchy and keep `--nf-font-mono` for code. System font stacks use fonts available on the reader's platform, not a downloaded serif or sans-serif.
+
+Explicit effect utilities such as `.nf-shadow-primary`, `.nf-glow-primary`, `.nf-glitch`, and `.nf-scanlines` are opt-in. Component shadow hooks do not disable those utilities or change the public Sass shadow mixins. Native select popups remain platform-controlled; keep the native control rather than replacing it for cosmetic consistency.
 
 ---
 
