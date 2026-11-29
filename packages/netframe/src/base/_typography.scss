@@ -10,7 +10,7 @@
 // ---------------------------------------------------------------------------
 
 body {
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);       // 16px — UI default
   font-weight: var(--nf-font-weight-medium);
   color: var(--nf-color-text);

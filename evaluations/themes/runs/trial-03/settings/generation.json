@@ -1,0 +1,32 @@
+{
+  "taskVersion": 2,
+  "task": "settings",
+  "prompt": "Generate one complete static HTML document using only the installed NetFrame package and the supplied packaged consumer skills/references. No framework, runtime dependency, external resource, CDN, docs-only CSS, or invented nf-* class/token/API. Use ./node_modules/netframe/dist/netframe.css and ./node_modules/netframe/dist/themes.css. Self-contained optional JavaScript is allowed. Use component classes instead of recreating their visual treatments. Add only practical page-layout CSS. Keep all controls square. Ensure labels, states, focus, long content, 320px reflow and 200% text enlargement work, including headings inside narrow cards. Return only the HTML source, with no markdown fences or explanation. Do not include inspiration captions or franchise references.\n\nTask 2/settings: Create a Renaissance account settings form headed Settings. Use an input group with a prefix addon and a labelled Account identifier text field, an associated validation message with aria-invalid=true initially, a native switch labelled Email notifications, and Save settings and Reset actions. Include a long helper message and account identifier archive_operations_team_europe_west_2026. Layout must fit a narrow phone and a desktop column. No submission backend is needed.",
+  "suppliedReferences": [
+    "netframe/skills/netframe-usage/SKILL.md",
+    "netframe/skills/netframe-usage/references/classes.md",
+    "netframe/skills/netframe-theming/SKILL.md",
+    "netframe/skills/netframe-theming/references/tokens.md",
+    "netframe/skills/netframe-interactive/SKILL.md",
+    "netframe/skills/netframe-interactive/references/patterns.md"
+  ],
+  "packageVersion": "0.2.4",
+  "packageSha256": "2f797eba70b3ef0baec638eb0e85fb90768bdd5f5f720b86cb0460d08ae4d8de",
+  "packageIntegrity": "sha512-L8I4kypNArUpu5UdiV3xy2V8W5k7fijZV2lcEutAEEAuL1/IZCZ9h0zcbOtvL6oKS0GZ2H/FMj3wWA4Fc1Erww==",
+  "skillsSha256": {
+    "netframe-usage": "4ec466c72019ea55f772a4d463891150f24fdb945830e2dccc87833484bac8a6",
+    "netframe-theming": "0e9c3435e9869850c211b47050c6fdb27f8d7b85b8a57b735252ae186a411b26",
+    "netframe-interactive": "ab5524fb80af2c8947553c8377d157d3453f5c12ef5e7edc66b4e3991dea11b0"
+  },
+  "requestedModel": "openai/gpt-6.1-sol",
+  "actualModel": "gpt-6.1-sol",
+  "provider": "openai",
+  "exitStatus": 0,
+  "stopReason": "stop",
+  "error": null,
+  "generationStatus": "produced-output",
+  "generatedAt": "2026-11-16T00:54:07.551Z",
+  "outputBytes": 6163,
+  "evaluation": "not-run",
+  "note": "Fresh isolated generation; no project context, tool access or human repairs. Existing files are never overwritten."
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" class="nf-theme-noir">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connection and archive</title>
+  <link rel="stylesheet" href="./node_modules/netframe/dist/netframe.css">
+  <link rel="stylesheet" href="./node_modules/netframe/dist/themes.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--nf-color-bg);
+      color: var(--nf-color-text);
+    }
+
+    main {
+      max-width: 52rem;
+      margin-inline: auto;
+      padding: var(--nf-space-6);
+      padding-bottom: max(var(--nf-space-6), env(safe-area-inset-bottom));
+    }
+
+    h1 {
+      font-family: var(--nf-font-display);
+      overflow-wrap: anywhere;
+    }
+
+    .page-intro {
+      margin-bottom: var(--nf-space-8);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--nf-space-4);
+    }
+
+    .nf-card,
+    .nf-card-body,
+    .nf-field,
+    .nf-modal-title {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .nf-modal-overlay {
+      padding: var(--nf-space-3);
+      overflow-y: auto;
+    }
+
+    .nf-modal {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 32rem;
+      width: 100%;
+      max-height: calc(100dvh - var(--nf-space-6));
+    }
+
+    .nf-modal-header,
+    .nf-modal-footer {
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: var(--nf-space-3);
+    }
+
+    .nf-modal-title {
+      flex: 1;
+    }
+
+    .nf-modal-body {
+      min-height: 0;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+    }
+
+    .nf-input {
+      box-sizing: border-box;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .nf-button {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    @media (max-width: 360px) {
+      main {
+        padding: var(--nf-space-4);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="page">
+    <header class="page-intro">
+      <p class="nf-text-primary nf-uppercase">Workspace</p>
+      <h1>Connection and archive</h1>
+      <p class="nf-text-muted">Review a connection or find an archive. Each dialog keeps your place here when you close it.</p>
+    </header>
+
+    <section class="nf-card" aria-labelledby="workspace-title">
+      <div class="nf-card-header">
+        <h2 class="nf-card-title" id="workspace-title">Workspace tools</h2>
+      </div>
+      <div class="nf-card-body">
+        <p>Choose a tool to enter its details.</p>
+        <div class="actions">
+          <button class="nf-button nf-button-primary" type="button"
+            id="open-connection" aria-haspopup="dialog" aria-controls="connection-dialog">
+            Open connection
+          </button>
+          <button class="nf-button nf-button-outline" type="button"
+            id="open-archive" aria-haspopup="dialog" aria-controls="archive-dialog">
+            Open archive
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nf-modal-overlay nf-hidden" id="connection-overlay" aria-hidden="true">
+    <div class="nf-modal" id="connection-dialog" role="dialog"
+      aria-modal="true" aria-labelledby="connection-title" tabindex="-1">
+      <div class="nf-modal-header">
+        <h2 class="nf-modal-title" id="connection-title">Connection details</h2>
+        <button class="nf-modal-close" type="button" aria-label="Close connection dialog">×</button>
+      </div>
+      <div class="nf-modal-body">
+        <p>Enter the name of the connection you want to review.</p>
+        <div class="nf-field">
+          <label class="nf-label" for="connection-name">Connection name</label>
+          <input class="nf-input" id="connection-name" name="connection-name"
+            type="text" aria-describedby="connection-help">
+          <p class="nf-helper" id="connection-help">Use a recognizable name. These details stay on this page and are not submitted.</p>
+        </div>
+      </div>
+      <div class="nf-modal-footer">
+        <button class="nf-button nf-button-ghost" type="button" data-cancel>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="nf-modal-overlay nf-hidden" id="archive-overlay" aria-hidden="true">
+    <div class="nf-modal" id="archive-dialog" role="dialog"
+      aria-modal="true" aria-labelledby="archive-title" tabindex="-1">
+      <div class="nf-modal-header">
+        <h2 class="nf-modal-title" id="archive-title">Archive details</h2>
+        <button class="nf-modal-close" type="button" aria-label="Close archive dialog">×</button>
+      </div>
+      <div class="nf-modal-body">
+        <p>Enter an archive name or reference.</p>
+        <div class="nf-field">
+          <label class="nf-label" for="archive-reference">Archive reference</label>
+          <input class="nf-input" id="archive-reference" name="archive-reference"
+            type="text" aria-describedby="archive-help">
+          <p class="nf-helper" id="archive-help">You can enter a long identifier; the field scrolls horizontally as you type. Nothing is submitted.</p>
+        </div>
+      </div>
+      <div class="nf-modal-footer">
+        <button class="nf-button nf-button-ghost" type="button" data-cancel>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      let activeOverlay = null;
+
+      [
+        { overlay: 'connection-overlay', trigger: 'open-connection' },
+        { overlay: 'archive-overlay', trigger: 'open-archive' }
+      ].forEach((ids) => {
+        const overlay = document.getElementById(ids.overlay);
+        const modal = overlay.querySelector('.nf-modal');
+        const trigger = document.getElementById(ids.trigger);
+        const close = modal.querySelector('.nf-modal-close');
+        let isOpen = false;
+        let previousInert = new Map();
+
+        function openModal() {
+          if (isOpen || activeOverlay) return;
+          isOpen = true;
+          activeOverlay = overlay;
+          overlay.classList.remove('nf-hidden');
+          overlay.removeAttribute('aria-hidden');
+
+          previousInert = new Map();
+          [...overlay.parentElement.children].forEach((element) => {
+            if (element === overlay) return;
+            previousInert.set(element, element.inert);
+            element.inert = true;
+          });
+          modal.focus();
+        }
+
+        function closeModal() {
+          if (!isOpen) return;
+          isOpen = false;
+          activeOverlay = null;
+          overlay.classList.add('nf-hidden');
+          overlay.setAttribute('aria-hidden', 'true');
+          previousInert.forEach((wasInert, element) => {
+            element.inert = wasInert;
+          });
+          previousInert.clear();
+          trigger.focus();
+        }
+
+        trigger.addEventListener('click', openModal);
+        close.addEventListener('click', closeModal);
+        modal.querySelector('[data-cancel]').addEventListener('click', closeModal);
+        overlay.addEventListener('click', (event) => {
+          if (event.target === overlay) closeModal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (!isOpen) return;
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            closeModal();
+            return;
+          }
+          if (event.key !== 'Tab') return;
+
+          const items = [...modal.querySelectorAll(FOCUSABLE)].filter(
+            (element) => element.tabIndex >= 0 &&
+              !element.closest('[hidden], [inert]') &&
+              element.getClientRects().length > 0
+          );
+          const first = items[0];
+          const last = items[items.length - 1];
+          const current = document.activeElement;
+
+          if (!first) {
+            event.preventDefault();
+            modal.focus();
+          } else if (!items.includes(current)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          } else if (event.shiftKey && current === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && current === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

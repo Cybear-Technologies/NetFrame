@@ -1,7 +1,7 @@
 # netframe
 
 Framework-independent cyberpunk CSS components: terminal green, neon accents,
-hard edges, CRT effects and seven palettes. No JavaScript runtime dependencies.
+hard edges, CRT effects and eight palettes. No JavaScript runtime dependencies.
 
 ## Install
 
@@ -17,7 +17,7 @@ Import once in your application's stylesheet entry or JavaScript bundler entry:
 
 ```js
 import 'netframe/dist/netframe.css';
-// Optional: six alternate palettes, in addition to the default palette.
+// Optional: seven alternate themes, in addition to the default palette.
 import 'netframe/dist/themes.css';
 ```
 
@@ -33,7 +33,20 @@ Apply a theme class to a container or the document element:
 
 Available alternate classes: `nf-theme-night-city`, `nf-theme-chiba-city`,
 `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`,
-`nf-theme-iron-signal`. Remove the class to restore the default palette.
+`nf-theme-iron-signal`, `nf-theme-noir`. Remove the class to restore the default palette.
+
+Themes change component treatments as well as colors. Renaissance uses amber
+selection, bronze control edges and parchment text with serif display headings and
+angular framing.
+Noir pairs smoked surfaces with antique brass, ivory and mineral blue, square
+controls and selected-tab underlines. Both use system sans-serif interface text
+and platform serif display stacks; no additional serif font is downloaded.
+Explicit effect utilities remain opt-in. Native select popups follow the platform.
+
+Nested named themes restore compiled base fonts and border widths before applying
+their own choices. Customize a nested theme directly, or set the additive
+`--nf-default-font-*` / `--nf-default-border-*` tokens to change those defaults;
+standalone themes still honor inherited root font overrides where not replaced.
 
 Short imports (`netframe`, `netframe/themes`) and minified entries
 (`netframe/min`, `netframe/themes/min`) are also available.

@@ -1,0 +1,32 @@
+{
+  "taskVersion": 1,
+  "task": "dashboard",
+  "prompt": "Generate one complete static HTML document using only the installed NetFrame package and the supplied packaged consumer skills/references. No framework, runtime dependency, external resource, CDN, docs-only CSS, or invented nf-* class/token/API. Use ./node_modules/netframe/dist/netframe.css and ./node_modules/netframe/dist/themes.css. Self-contained optional JavaScript is allowed. Use component classes instead of recreating their visual treatments. Add only practical page-layout CSS. Keep all controls square. Ensure labels, states, focus, long content and 320px reflow work. Return only the HTML source, with no markdown fences or explanation. Do not include inspiration captions or franchise references.\n\nTask 1/dashboard: Create a Noir dashboard headed Operations. Use multiple cards, interactive Overview and Activity tabs, Healthy and Degraded textual status indicators, and a table with a caption or accessible label. Table contains at least three rows and a long identifier archive_operations_europe_west_primary_2026. Tabs must update aria-selected, panel visibility and keyboard focus using the documented optional controller. Make wide table content locally scrollable without widening the page.",
+  "suppliedReferences": [
+    "netframe/skills/netframe-usage/SKILL.md",
+    "netframe/skills/netframe-usage/references/classes.md",
+    "netframe/skills/netframe-theming/SKILL.md",
+    "netframe/skills/netframe-theming/references/tokens.md",
+    "netframe/skills/netframe-interactive/SKILL.md",
+    "netframe/skills/netframe-interactive/references/patterns.md"
+  ],
+  "packageVersion": "0.2.4",
+  "packageSha256": "87110dbe729e4555cdbeac28f0814a74bef29ede2ac30d88170e8b854efb37fe",
+  "packageIntegrity": "sha512-7uW3r4cRvhyy98FY2tXGu/bw5zHScLwVu39dyNJ4owGOxg+7fg1/Fw7J75rcTpUbKq6MTcfxh+G/0dMy60zlxQ==",
+  "skillsSha256": {
+    "netframe-usage": "e1f876ad23f46a689cdd337e647f0f13df842c3de2e0cf3552006e001bd62fe0",
+    "netframe-theming": "0e9c3435e9869850c211b47050c6fdb27f8d7b85b8a57b735252ae186a411b26",
+    "netframe-interactive": "ab5524fb80af2c8947553c8377d157d3453f5c12ef5e7edc66b4e3991dea11b0"
+  },
+  "requestedModel": "openai/gpt-6.1-sol",
+  "actualModel": "gpt-6.1-sol",
+  "provider": "openai",
+  "exitStatus": 0,
+  "stopReason": "stop",
+  "error": null,
+  "generationStatus": "produced-output",
+  "generatedAt": "2026-11-16T00:45:56.064Z",
+  "outputBytes": 8443,
+  "evaluation": "not-run",
+  "note": "Fresh isolated generation; no project context, tool access or human repairs. Existing files are never overwritten."
+}

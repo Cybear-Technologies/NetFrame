@@ -36,21 +36,21 @@ Side-positioned demos use full-width previews and token-based side spacing so th
   </span>
 </ComponentDemo>
 
-<ComponentDemo stacked title="Left" code={`<span class="nf-tooltip-wrap" style="margin-inline-start:var(--nf-space-20)">
+<ComponentDemo stacked title="Left" code={`<span class="nf-tooltip-wrap" style="margin-inline-start:min(var(--nf-space-20),calc(50vw - var(--nf-space-1)))">
     <button class="nf-button nf-button-ghost">HOVER_ME</button>
     <span class="nf-tooltip nf-tooltip-left">LEFT</span>
   </span>`}>
-  <span class="nf-tooltip-wrap" style="margin-inline-start:var(--nf-space-20)">
+  <span class="nf-tooltip-wrap" style="margin-inline-start:min(var(--nf-space-20),calc(50vw - var(--nf-space-1)))">
     <button class="nf-button nf-button-ghost">HOVER_ME</button>
     <span class="nf-tooltip nf-tooltip-left">LEFT</span>
   </span>
 </ComponentDemo>
 
-<ComponentDemo stacked title="Right" code={`<span class="nf-tooltip-wrap" style="margin-inline-end:var(--nf-space-20)">
+<ComponentDemo stacked title="Right" code={`<span class="nf-tooltip-wrap" style="margin-inline-end:min(var(--nf-space-20),calc(50vw - var(--nf-space-1)))">
     <button class="nf-button nf-button-ghost">HOVER_ME</button>
     <span class="nf-tooltip nf-tooltip-right">RIGHT</span>
   </span>`}>
-  <span class="nf-tooltip-wrap" style="margin-inline-end:var(--nf-space-20)">
+  <span class="nf-tooltip-wrap" style="margin-inline-end:min(var(--nf-space-20),calc(50vw - var(--nf-space-1)))">
     <button class="nf-button nf-button-ghost">HOVER_ME</button>
     <span class="nf-tooltip nf-tooltip-right">RIGHT</span>
   </span>

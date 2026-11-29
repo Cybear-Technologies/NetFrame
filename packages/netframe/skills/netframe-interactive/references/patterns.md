@@ -47,7 +47,7 @@ Docs: https://netframe.cybeartech.com/components/alert/
 Reference markup:
 
 ```html
-<section data-alert-demo aria-label="Persistent maintenance notice">
+<section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
   <div class="nf-alert nf-alert-warning" data-alert>
     <span class="nf-alert-icon" aria-hidden="true">!</span>
     <div class="nf-alert-content">

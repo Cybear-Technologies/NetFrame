@@ -14,7 +14,7 @@
   gap: var(--nf-space-2);
 
   padding: var(--nf-space-1) var(--nf-space-3);
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-sm);
   letter-spacing: var(--nf-tracking-wide);
   color: var(--nf-color-text);

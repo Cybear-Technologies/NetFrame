@@ -51,7 +51,7 @@ After wiring a pattern, test: mouse, keyboard only, repeated open and close, Esc
 
 # Theming NetFrame
 
-Every design value is a CSS custom property on `:root`. Override a token with plain CSS; no rebuild. The full default list and every theme's overrides are in `references/tokens.md`.
+Base design tokens are CSS custom properties on `:root`; optional component treatment hooks use local fallbacks. Override a token with plain CSS; no rebuild. The full default list and every theme's overrides are in `references/tokens.md`.
 
 ## Override tokens
 
@@ -68,7 +68,7 @@ Only override token names that appear in `references/tokens.md`.
 
 ## Alternate themes
 
-Import `netframe/dist/themes.css`, then add one class to `<html>` or any container: `nf-theme-night-city`, `nf-theme-chiba-city`, `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`, `nf-theme-iron-signal`. No class means the default palette.
+Import `netframe/dist/themes.css`, then add one class to `<html>` or any container: `nf-theme-night-city`, `nf-theme-chiba-city`, `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`, `nf-theme-iron-signal`, `nf-theme-noir`. No class means the default palette.
 
 ```js
 // Validate before applying; the docs site stores the choice under "nf-theme".
@@ -98,7 +98,10 @@ Typography tokens are `--nf-font-display`, `--nf-font-body`, `--nf-font-mono`, `
 
 ## Gotchas
 
-- Themes override tokens only. Component rules still read tokens, so a theme change recolours everything.
+- Themes change component styling as well as colors. Renaissance uses angular gold framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
+- Optional hooks include `--nf-font-interface`, `--nf-panel-shadow`, `--nf-button-shadow`, `--nf-pressed-offset`, `--nf-color-success` and `--nf-color-status-warning`. Keep semantic states distinct from decorative accents. Explicit effect utilities remain opt-in.
+- Nested named themes restore compiled base fonts/borders before applying their own overrides. Set custom fonts on the nested theme or change `--nf-default-font-display`; standalone root font overrides remain supported. System serif stacks use installed platform fonts, not a bundled serif.
+- Keep native select accessibility; platform popups cannot be completely themed.
 - Iron Signal removes transition durations on purpose; do not "fix" that.
 - Keep `border-radius: 0` tokens at zero; the hard edge is the design.
 
@@ -115,7 +118,7 @@ NetFrame is plain CSS: `nf-*` classes and `--nf-*` custom properties. It has no 
 1. **Use only classes listed in `references/classes.md`.** Every class there exists in the shipped CSS. Do not invent `nf-` names or Tailwind-style utilities. If something is missing, write a small custom rule using tokens.
 2. **Base class plus modifier.** `nf-button` is required, then add `nf-button-primary`, `nf-button-lg`, and so on. A modifier alone does nothing.
 3. **Use tokens, not literals.** Colours, spacing and fonts come from `var(--nf-color-*)`, `var(--nf-space-*)`, `var(--nf-font-*)`. Never hard-code hex values that a token covers.
-4. **Keep the hard-edged look.** `border-radius: 0`, hard offset shadows, `cursor: crosshair` on interactive elements. Do not add rounded corners, soft drop shadows or `cursor: pointer`.
+4. **Respect the selected theme.** `border-radius: 0`, square controls and `cursor: crosshair` on interactive elements. Default components use hard offset shadows; Renaissance and Noir provide their own quiet depth/framing. Do not add rounded corners or replace the theme's treatments with custom shadows.
 5. **CSS only means behaviour is yours.** Dropdowns, tabs, accordions, modals, drawers, toasts, table sorting and pagination need JavaScript you provide. Load the `netframe-interactive` skill before building any of them.
 
 ## Install and import
@@ -126,13 +129,13 @@ npm install netframe
 
 ```js
 import 'netframe/dist/netframe.css';
-import 'netframe/dist/themes.css'; // optional: six alternate palettes
+import 'netframe/dist/themes.css'; // optional: seven alternate themes
 ```
 
 - Compiled CSS loads fonts from `./fonts/` next to the CSS file. A bundler copies them; for static hosting copy `node_modules/netframe/dist/fonts/` beside the stylesheet.
-- No bundler: `<link rel="stylesheet" href="https://unpkg.com/netframe/dist/netframe.min.css">`.
+- No bundler: link the local `node_modules/netframe/dist/netframe.css` and optional `themes.css`, or copy those files with their adjacent `fonts/` directory. No CDN is required.
 - Sass: `@use 'pkg:netframe/scss/netframe' with ($nf-font-path: '/assets/fonts');` requires Dart Sass's Node package importer. `$nf-font-path` defaults to `../fonts`.
-- Add `class="nf-crt"` to `<body>` for the CRT scanline overlay. It is decorative and ignores pointer events.
+- `class="nf-crt"` opts into a decorative CRT overlay. Keep it optional; Renaissance and Noir generally use quiet presentation. Explicit effects ignore pointer events.
 - Themes and token overrides: load the `netframe-theming` skill.
 
 ## Accessibility contract
@@ -152,7 +155,9 @@ NetFrame styles states; you supply the semantics.
 
 ## Phones and narrow containers
 
-- Components must work inside a narrow card or column: do not set fixed pixel widths on them; labels and identifiers already wrap and button groups wrap.
+- Test at 320px AND with 200% text size. Use `minmax(0, 1fr)` for grid tracks, `min-width: 0` for flex/grid children and `overflow-wrap: anywhere` for page headings, long identifiers and URLs. A short heading can still overflow when text is enlarged. Keep action groups wrapping and never hide page overflow.
+- Components must work inside narrow cards: avoid fixed widths and fixed text heights. Component labels wrap, but your outer layout and custom headings must allow shrinking too.
+- Let the package choose body typography. If explicitly setting it, use `var(--nf-font-interface, var(--nf-font-body))`; reserve `--nf-font-display` for display hierarchy and `--nf-font-mono` for technical content.
 - Add `viewport-fit=cover` to the viewport meta so safe-area padding works around notches.
 - On touch devices (`pointer: coarse`) primary controls are about 44px; do not shrink them with custom padding. Tooltips need a focusable trigger; essential information does not belong in them.
 - Let wide tables scroll inside a wrapper (`role="region"`, `tabindex="0"`, an accessible name); never hide page overflow to conceal a layout bug.
@@ -200,9 +205,9 @@ Docs: https://netframe.cybeartech.com/components/alert/
 | `nf-alert-error` | Error status rail |
 | `nf-alert-icon` | Optional non-shrinking consumer icon |
 | `nf-alert-info` | Informational tertiary status rail |
-| `nf-alert-success` | Success primary status rail |
+| `nf-alert-success` | Success status rail (primary fallback) |
 | `nf-alert-title` | Visible message heading |
-| `nf-alert-warning` | Warning secondary status rail |
+| `nf-alert-warning` | Warning status rail (secondary fallback) |
 | `nf-button` | Base — required on all buttons |
 
 ## Avatar (component)
@@ -221,7 +226,7 @@ Docs: https://netframe.cybeartech.com/components/avatar/
 | `nf-avatar-status-away` | Warning yellow dot |
 | `nf-avatar-status-busy` | Error red dot |
 | `nf-avatar-status-offline` | Subtle grey dot |
-| `nf-avatar-status-online` | Primary green dot |
+| `nf-avatar-status-online` | Success status dot (primary fallback) |
 | `nf-avatar-tertiary` | Tertiary border + initials color |
 | `nf-avatar-xl` | 5rem |
 | `nf-avatar-xs` | 1.5rem |
@@ -237,8 +242,8 @@ Docs: https://netframe.cybeartech.com/components/badge/
 | `nf-badge-error` | Error red fill |
 | `nf-badge-ghost` | Low-opacity primary tint, no border |
 | `nf-badge-outline` | Transparent with primary border |
-| `nf-badge-primary` | Terminal Green fill |
-| `nf-badge-secondary` | Secondary (Hot Pink) fill |
+| `nf-badge-primary` | Primary accent fill |
+| `nf-badge-secondary` | Secondary accent fill |
 | `nf-badge-tertiary` | Tertiary fill |
 
 ## Breadcrumb (component)
@@ -260,12 +265,12 @@ Docs: https://netframe.cybeartech.com/components/button/
 | --- | --- |
 | `nf-button` | Base — required on all buttons |
 | `nf-button-danger` | Error color fill |
-| `nf-button-ghost` | Transparent, green border |
+| `nf-button-ghost` | Transparent, primary accent border |
 | `nf-button-icon` | Square icon-only button |
 | `nf-button-lg` | Large size |
 | `nf-button-outline` | Transparent, muted border |
-| `nf-button-primary` | Terminal Green fill |
-| `nf-button-secondary` | Secondary (Hot Pink) fill |
+| `nf-button-primary` | Primary accent fill |
+| `nf-button-secondary` | Secondary accent fill |
 | `nf-button-sm` | Small size |
 
 ## Card (component)
@@ -276,13 +281,13 @@ Docs: https://netframe.cybeartech.com/components/card/
 | --- | --- |
 | `nf-card` | Base surface container |
 | `nf-card-body` | Main content area |
-| `nf-card-elevated` | Brighter surface with an offset shadow |
+| `nf-card-elevated` | Brighter surface with theme-defined shadow |
 | `nf-card-footer` | Footer row for actions |
 | `nf-card-header` | Header row; holds the title and subtitle |
 | `nf-card-inset` | Lowest, recessed surface |
 | `nf-card-interactive` | Hover and focus states for a clickable card |
-| `nf-card-primary` | Primary (green) accent border |
-| `nf-card-secondary` | Secondary (pink) accent border |
+| `nf-card-primary` | Primary accent border |
+| `nf-card-secondary` | Secondary accent border |
 | `nf-card-subtitle` | Muted secondary line in the header |
 | `nf-card-title` | Card title text |
 
@@ -292,12 +297,12 @@ Docs: https://netframe.cybeartech.com/components/divider/
 
 | Class | Description |
 | --- | --- |
-| `nf-divider` | Horizontal rule — 2px border-top |
+| `nf-divider` | Horizontal rule with theme-controlled border weight |
 | `nf-divider-label` | Label text inside `.nf-divider-labeled` |
 | `nf-divider-labeled` | Flex row with line on each side of a label |
-| `nf-divider-primary` | Primary green accent |
-| `nf-divider-secondary` | Secondary magenta accent |
-| `nf-divider-tertiary` | Tertiary purple accent |
+| `nf-divider-primary` | Primary accent |
+| `nf-divider-secondary` | Secondary accent |
+| `nf-divider-tertiary` | Tertiary accent |
 | `nf-divider-vertical` | Inline vertical rule — 1em tall |
 
 ## Drawer (component)
@@ -349,7 +354,7 @@ Docs: https://netframe.cybeartech.com/components/input/
 | `nf-label` | Field label; associate it with `for`/`id` |
 | `nf-radio` | Styled radio button |
 | `nf-range` | Range slider |
-| `nf-select` | Native select with a platform arrow |
+| `nf-select` | Native select with a themed chevron |
 | `nf-select-error` | Error state for a select |
 | `nf-textarea` | Multi-line text input |
 | `nf-textarea-error` | Error state for a textarea |
@@ -365,7 +370,7 @@ Docs: https://netframe.cybeartech.com/components/input-group/
 | `nf-input-group` | Joined row of direct input, select, addon, or button children |
 | `nf-input-group-addon` | Bounded, wrapping prefix or suffix; associate meaningful content |
 | `nf-input-group-stacked` | Explicit full-width vertical composition with shared borders |
-| `nf-select` | Native select with a platform arrow |
+| `nf-select` | Native select with a themed chevron |
 
 ## Modal (component)
 
@@ -413,7 +418,7 @@ Docs: https://netframe.cybeartech.com/components/progress/
 | `nf-progress-labeled` | Flex wrapper for bar + value text |
 | `nf-progress-lg` | 8px height |
 | `nf-progress-ring` | SVG ring container — set `--nf-ring-progress` (0–100) |
-| `nf-progress-secondary` | Secondary (Hot Pink) bar |
+| `nf-progress-secondary` | Secondary accent bar |
 | `nf-progress-sm` | 2px height |
 | `nf-progress-tertiary` | Tertiary bar |
 | `nf-progress-value` | Percentage label inside `.nf-progress-labeled` |
@@ -521,11 +526,11 @@ Docs: https://netframe.cybeartech.com/components/toast/
 | `nf-toast-info` | Tertiary purple left border |
 | `nf-toast-message` | Body text |
 | `nf-toast-region` | Fixed container — stacks toasts vertically |
-| `nf-toast-success` | Primary green left border |
+| `nf-toast-success` | Success left border (primary fallback) |
 | `nf-toast-title` | Label-font heading |
 | `nf-toast-top-left` | Region position: top left |
 | `nf-toast-top-right` | Region position: top right |
-| `nf-toast-warning` | Secondary magenta left border |
+| `nf-toast-warning` | Warning left border (secondary fallback) |
 
 ## Tooltip (component)
 
@@ -641,6 +646,20 @@ Docs: https://netframe.cybeartech.com/utilities/scanlines/
 # NetFrame tokens
 
 Default values on `:root`. Override any token with plain CSS; no rebuild.
+
+## default
+
+| Token | Default |
+| --- | --- |
+| `--nf-default-color-warning` | `#fca311` |
+| `--nf-default-font-display` | `Space Grotesk, system-ui, sans-serif` |
+| `--nf-default-font-body` | `JetBrains Mono, Courier New, monospace` |
+| `--nf-default-font-mono` | `JetBrains Mono, Courier New, monospace` |
+| `--nf-default-font-label` | `VT323, Courier New, monospace` |
+| `--nf-default-border-thin` | `1px` |
+| `--nf-default-border-base` | `1px` |
+| `--nf-default-border-medium` | `2px` |
+| `--nf-default-border-thick` | `4px` |
 
 ## color
 
@@ -914,26 +933,117 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-color-surface-high` | `#282618` |
 | `--nf-color-surface-highest` | `#332f1e` |
 | `--nf-color-surface-bright` | `#3e3928` |
-| `--nf-color-primary` | `#e5b100` |
-| `--nf-color-on-primary` | `#000000` |
+| `--nf-color-primary` | `#f2ab32` |
+| `--nf-color-on-primary` | `#100d09` |
 | `--nf-color-primary-dim` | `#c89800` |
-| `--nf-color-primary-fixed` | `#ffe082` |
-| `--nf-color-secondary` | `#e17676` |
-| `--nf-color-on-secondary` | `#000000` |
+| `--nf-color-primary-fixed` | `#ffd383` |
+| `--nf-color-secondary` | `#d3a875` |
+| `--nf-color-on-secondary` | `#100d09` |
 | `--nf-color-secondary-dim` | `#7a1a1a` |
 | `--nf-color-tertiary` | `#e0d8b8` |
-| `--nf-color-on-tertiary` | `#000000` |
+| `--nf-color-on-tertiary` | `#100d09` |
 | `--nf-color-tertiary-dim` | `#c8c098` |
-| `--nf-color-error` | `#ff6417` |
+| `--nf-color-error` | `#f8897c` |
 | `--nf-color-error-container` | `#5a1400` |
-| `--nf-color-on-error` | `#000000` |
+| `--nf-color-on-error` | `#100d09` |
+| `--nf-color-warning` | `#ff9641` |
+| `--nf-color-status-warning` | `var(--nf-color-warning)` |
+| `--nf-color-success` | `#b9ce70` |
+| `--nf-color-info` | `#76c9c1` |
 | `--nf-color-text` | `#e8e0cc` |
-| `--nf-color-text-muted` | `#c0b080` |
-| `--nf-color-text-subtle` | `#907040` |
-| `--nf-color-text-inverse` | `#000000` |
+| `--nf-color-text-muted` | `#c5b89a` |
+| `--nf-color-text-subtle` | `#b6a788` |
+| `--nf-color-text-inverse` | `#100d09` |
 | `--nf-color-border` | `#2c2618` |
-| `--nf-color-border-strong` | `#5a4820` |
+| `--nf-color-border-strong` | `#a18a5b` |
 | `--nf-font-display` | `'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif` |
+| `--nf-font-interface` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-font-control-heading` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-border-control` | `1px` |
+| `--nf-button-shadow` | `none` |
+| `--nf-panel-shadow` | `0 2px 8px rgb(0 0 0 / 30%)` |
+| `--nf-pressed-offset` | `1px` |
+| `--nf-color-label` | `var(--nf-color-text-muted)` |
+| `--nf-color-input-text` | `var(--nf-color-text)` |
+| `--nf-color-input-border` | `var(--nf-color-border-strong)` |
+| `--nf-color-input-placeholder` | `var(--nf-color-text-muted)` |
+| `--nf-tab-selected-surface` | `color-mix(in srgb, var(--nf-color-primary) 12%, transparent)` |
+| `--nf-button-primary-hover` | `var(--nf-color-primary-fixed)` |
+| `--nf-button-primary-hover-text` | `var(--nf-color-on-primary)` |
+| `--nf-button-secondary-hover` | `var(--nf-color-surface-high)` |
+| `--nf-button-secondary-hover-text` | `var(--nf-color-primary-fixed)` |
+| `--nf-panel-header-surface` | `var(--nf-color-surface-lowest)` |
+| `--nf-panel-header-border` | `1px solid var(--nf-color-border-strong)` |
+| `--nf-panel-overflow` | `visible` |
+| `--nf-corner-content` | `''` |
+| `--nf-button-primary-bg` | `#403419` |
+| `--nf-button-primary-text` | `var(--nf-color-primary-fixed)` |
+| `--nf-button-primary-border` | `var(--nf-color-primary)` |
+| `--nf-button-secondary-bg` | `var(--nf-color-surface-container)` |
+| `--nf-button-secondary-text` | `var(--nf-color-text)` |
+| `--nf-button-secondary-border` | `var(--nf-color-border-strong)` |
+| `--nf-button-secondary-hover-border` | `var(--nf-color-secondary)` |
+| `--nf-tab-selected-shadow` | `inset 0 0 0 1px var(--nf-color-primary)` |
+| `--nf-focus-ring-color` | `var(--nf-color-tertiary)` |
+
+### `nf-theme-renaissance`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `Canvas` |
+| `--nf-color-surface` | `Canvas` |
+| `--nf-color-surface-lowest` | `Canvas` |
+| `--nf-color-surface-low` | `Canvas` |
+| `--nf-color-surface-container` | `Canvas` |
+| `--nf-color-surface-high` | `Canvas` |
+| `--nf-color-surface-highest` | `Canvas` |
+| `--nf-color-surface-bright` | `Canvas` |
+| `--nf-color-primary` | `LinkText` |
+| `--nf-color-on-primary` | `Canvas` |
+| `--nf-color-primary-dim` | `LinkText` |
+| `--nf-color-primary-fixed` | `LinkText` |
+| `--nf-color-secondary` | `LinkText` |
+| `--nf-color-on-secondary` | `Canvas` |
+| `--nf-color-secondary-dim` | `LinkText` |
+| `--nf-color-tertiary` | `LinkText` |
+| `--nf-color-on-tertiary` | `Canvas` |
+| `--nf-color-tertiary-dim` | `LinkText` |
+| `--nf-color-success` | `CanvasText` |
+| `--nf-color-warning` | `CanvasText` |
+| `--nf-color-status-warning` | `CanvasText` |
+| `--nf-color-error` | `CanvasText` |
+| `--nf-color-error-container` | `Canvas` |
+| `--nf-color-on-error` | `CanvasText` |
+| `--nf-color-text` | `CanvasText` |
+| `--nf-color-text-muted` | `CanvasText` |
+| `--nf-color-text-subtle` | `CanvasText` |
+| `--nf-color-text-inverse` | `Canvas` |
+| `--nf-color-border` | `CanvasText` |
+| `--nf-color-border-strong` | `CanvasText` |
+| `--nf-color-label` | `CanvasText` |
+| `--nf-color-input-text` | `CanvasText` |
+| `--nf-color-input-border` | `CanvasText` |
+| `--nf-color-input-placeholder` | `GrayText` |
+| `--nf-button-primary-hover` | `Highlight` |
+| `--nf-button-primary-hover-text` | `HighlightText` |
+| `--nf-button-secondary-hover` | `Highlight` |
+| `--nf-button-secondary-hover-text` | `HighlightText` |
+| `--nf-panel-header-surface` | `Canvas` |
+| `--nf-panel-header-border` | `1px solid CanvasText` |
+
+### `nf-theme-renaissance`
+
+| Token | Value |
+| --- | --- |
+| `--nf-button-primary-bg` | `Canvas` |
+| `--nf-button-primary-text` | `CanvasText` |
+| `--nf-button-primary-border` | `CanvasText` |
+| `--nf-button-secondary-bg` | `Canvas` |
+| `--nf-button-secondary-text` | `CanvasText` |
+| `--nf-button-secondary-border` | `CanvasText` |
+| `--nf-button-secondary-hover-border` | `CanvasText` |
+| `--nf-tab-selected-shadow` | `none` |
+| `--nf-focus-ring-color` | `Highlight` |
 
 ### `nf-theme-code-rain`
 
@@ -1020,6 +1130,106 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-crt-rgb-g` | `rgba(0, 0, 0, 0.00)` |
 | `--nf-crt-rgb-b` | `rgba(0, 0, 0, 0.00)` |
 
+### `nf-theme-noir`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `#10100f` |
+| `--nf-color-surface` | `#1b1a17` |
+| `--nf-color-surface-lowest` | `#151412` |
+| `--nf-color-surface-low` | `#1b1a17` |
+| `--nf-color-surface-container` | `#211f1b` |
+| `--nf-color-surface-high` | `#27251f` |
+| `--nf-color-surface-highest` | `#2d2a24` |
+| `--nf-color-surface-bright` | `#363229` |
+| `--nf-color-primary` | `#c3a46b` |
+| `--nf-color-on-primary` | `#10100f` |
+| `--nf-color-primary-dim` | `#ac8f5a` |
+| `--nf-color-primary-fixed` | `#d6ba86` |
+| `--nf-color-secondary` | `#91a9ad` |
+| `--nf-color-on-secondary` | `#10100f` |
+| `--nf-color-secondary-dim` | `#748e94` |
+| `--nf-color-tertiary` | `#d8cebc` |
+| `--nf-color-on-tertiary` | `#10100f` |
+| `--nf-color-tertiary-dim` | `#b8b0a0` |
+| `--nf-color-success` | `#9aae91` |
+| `--nf-color-warning` | `#d4ae69` |
+| `--nf-color-status-warning` | `var(--nf-color-warning)` |
+| `--nf-color-error` | `#da8e80` |
+| `--nf-color-error-container` | `#482721` |
+| `--nf-color-on-error` | `#10100f` |
+| `--nf-color-text` | `#e8e1d2` |
+| `--nf-color-text-muted` | `#b8b0a0` |
+| `--nf-color-text-subtle` | `#a49b89` |
+| `--nf-color-text-inverse` | `#10100f` |
+| `--nf-color-border` | `#48443a` |
+| `--nf-color-border-strong` | `#8b8271` |
+| `--nf-font-display` | `'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif` |
+| `--nf-font-interface` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-font-control-heading` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--nf-border-control` | `1px` |
+| `--nf-button-shadow` | `0 1px 2px rgb(0 0 0 / 30%)` |
+| `--nf-panel-shadow` | `0 6px 20px rgb(0 0 0 / 30%)` |
+| `--nf-pressed-offset` | `1px` |
+| `--nf-color-label` | `var(--nf-color-text-muted)` |
+| `--nf-color-input-text` | `var(--nf-color-text)` |
+| `--nf-color-input-border` | `var(--nf-color-border-strong)` |
+| `--nf-color-input-placeholder` | `var(--nf-color-text-muted)` |
+| `--nf-input-shadow` | `inset 0 1px 4px rgb(0 0 0 / 35%)` |
+| `--nf-button-primary-hover` | `var(--nf-color-primary-fixed)` |
+| `--nf-button-primary-hover-text` | `var(--nf-color-on-primary)` |
+| `--nf-button-secondary-hover` | `var(--nf-color-secondary)` |
+| `--nf-button-secondary-hover-text` | `var(--nf-color-on-secondary)` |
+| `--nf-panel-header-surface` | `var(--nf-color-surface-container)` |
+| `--nf-panel-header-border` | `1px solid var(--nf-color-border)` |
+| `--nf-panel-overflow` | `visible` |
+| `--nf-tab-selected-surface` | `transparent` |
+
+### `nf-theme-noir`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `Canvas` |
+| `--nf-color-surface` | `Canvas` |
+| `--nf-color-surface-lowest` | `Canvas` |
+| `--nf-color-surface-low` | `Canvas` |
+| `--nf-color-surface-container` | `Canvas` |
+| `--nf-color-surface-high` | `Canvas` |
+| `--nf-color-surface-highest` | `Canvas` |
+| `--nf-color-surface-bright` | `Canvas` |
+| `--nf-color-primary` | `LinkText` |
+| `--nf-color-on-primary` | `Canvas` |
+| `--nf-color-primary-dim` | `LinkText` |
+| `--nf-color-primary-fixed` | `LinkText` |
+| `--nf-color-secondary` | `LinkText` |
+| `--nf-color-on-secondary` | `Canvas` |
+| `--nf-color-secondary-dim` | `LinkText` |
+| `--nf-color-tertiary` | `LinkText` |
+| `--nf-color-on-tertiary` | `Canvas` |
+| `--nf-color-tertiary-dim` | `LinkText` |
+| `--nf-color-success` | `CanvasText` |
+| `--nf-color-warning` | `CanvasText` |
+| `--nf-color-status-warning` | `CanvasText` |
+| `--nf-color-error` | `CanvasText` |
+| `--nf-color-error-container` | `Canvas` |
+| `--nf-color-on-error` | `CanvasText` |
+| `--nf-color-text` | `CanvasText` |
+| `--nf-color-text-muted` | `CanvasText` |
+| `--nf-color-text-subtle` | `CanvasText` |
+| `--nf-color-text-inverse` | `Canvas` |
+| `--nf-color-border` | `CanvasText` |
+| `--nf-color-border-strong` | `CanvasText` |
+| `--nf-color-label` | `CanvasText` |
+| `--nf-color-input-text` | `CanvasText` |
+| `--nf-color-input-border` | `CanvasText` |
+| `--nf-color-input-placeholder` | `GrayText` |
+| `--nf-button-primary-hover` | `Highlight` |
+| `--nf-button-primary-hover-text` | `HighlightText` |
+| `--nf-button-secondary-hover` | `Highlight` |
+| `--nf-button-secondary-hover-text` | `HighlightText` |
+| `--nf-panel-header-surface` | `Canvas` |
+| `--nf-panel-header-border` | `1px solid CanvasText` |
+
 ---
 
 # NetFrame interactive patterns
@@ -1069,7 +1279,7 @@ Docs: https://netframe.cybeartech.com/components/alert/
 Reference markup:
 
 ```html
-<section data-alert-demo aria-label="Persistent maintenance notice">
+<section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
   <div class="nf-alert nf-alert-warning" data-alert>
     <span class="nf-alert-icon" aria-hidden="true">!</span>
     <div class="nf-alert-content">

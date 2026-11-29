@@ -78,6 +78,7 @@ $nf-z: (
 
   @each $name, $value in $nf-border-width {
     --nf-border-#{$name}: #{$value};
+    --nf-default-border-#{$name}: #{$value};
   }
 
   @each $name, $value in $nf-z {

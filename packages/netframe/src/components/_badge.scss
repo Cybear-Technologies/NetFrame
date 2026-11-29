@@ -12,7 +12,7 @@
   gap: var(--nf-space-1);
 
   padding: 0.15em var(--nf-space-2);
-  font-family: var(--nf-font-label);
+  font-family: var(--nf-font-interface, var(--nf-font-label));
   font-size: var(--nf-text-base);
   letter-spacing: var(--nf-tracking-display);
   text-transform: uppercase;

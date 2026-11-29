@@ -8,7 +8,12 @@
 // Tertiary: Mid Green       #00CC33
 // Text rendered in green — full immersion.
 
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-code-rain');
+
 .nf-theme-code-rain {
+  @include nf-theme-treatment-defaults;
   // Surfaces — deep moss black, green-tinted dark stack
   --nf-color-bg:                #000b00;
   --nf-color-surface:           #001200;

@@ -4,7 +4,7 @@ Instructions for coding agents (and humans) working in this repository.
 
 ## What this is
 
-NetFrame is a framework-agnostic **cyberpunk CSS component library**: Sass source compiled to plain CSS, CSS custom-property tokens, six alternate themes plus the default palette, self-hosted fonts. It has **no runtime dependencies** and no JavaScript API. The Astro site in `apps/docs` is documentation only.
+NetFrame is a framework-agnostic **cyberpunk CSS component library**: Sass source compiled to plain CSS, CSS custom-property tokens, seven alternate themes plus the default palette, self-hosted fonts. It has **no runtime dependencies** and no JavaScript API. The Astro site in `apps/docs` is documentation only.
 
 Preserve: class names (`nf-*`), custom properties (`--nf-*`), Sass entry points and mixin names, the `exports` map, the hard-edged neon/CRT look. Treat all of these as public API, even pre-1.0. Don't add a JS framework, runtime dependencies or new components unless asked.
 
@@ -59,9 +59,9 @@ Notes:
 - Use tokens only: `var(--nf-color-*)`, `--nf-space-*`, `--nf-font-*`, `--nf-duration-*`/`--nf-ease-*`. Pixel constants are fine for intentional effects (borders, scanlines, carets).
 - `border-radius: 0`. Shadows are hard offsets (`nf-offset-shadow`). Glows and CRT effects in `utilities/` are intentional.
 - Interactive elements: `cursor: crosshair`, `@include nf-focus-ring` (or `nf-focus-ring-inset`), and both `:disabled` and `[aria-disabled='true']` states.
-- Whenever a state changes `background-color`, also set the matching foreground (`on-primary`, `on-secondary`, `on-tertiary`, …). `test/css.test.mjs` checks filled-button contrast across all seven palettes.
+- Whenever a state changes `background-color`, also set the matching foreground (`on-primary`, `on-secondary`, `on-tertiary`, …). `test/css.test.mjs` checks filled-button contrast across all eight palettes.
 - Helper mixins `nf-visually-hidden`, `nf-flex-center`, `nf-truncate` and `nf-line-clamp` live in `mixins/_truncate.scss`.
-- A new token in `tokens/_colors.scss` may need overrides in the six `themes/_*.scss` files.
+- A new token in `tokens/_colors.scss` may need overrides in the seven theme palette files under `themes/`.
 - New component: add `src/components/_name.scss`, `@forward` it in `components/_index.scss` (don't reorder existing lines; cascade order matters), add a docs page in `apps/docs/src/pages/components/`, and add a link in `apps/docs/src/components/Sidebar.astro`.
 - New SCSS files start with the GPL-3.0-only header used by existing files.
 

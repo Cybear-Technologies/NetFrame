@@ -103,7 +103,10 @@ function themes() {
     const m = /^\.(nf-theme-[a-z0-9-]+)$/.exec(rule.selector.trim());
     if (!m) return;
     const decls = [];
-    rule.walkDecls(/^--nf-/, (d) => decls.push([d.prop, d.value]));
+    rule.walkDecls(/^--nf-/, (d) => {
+      // Reset-only declarations are implementation boundaries, not theme choices.
+      if (d.value !== 'initial') decls.push([d.prop, d.value]);
+    });
     out.push([m[1], decls]);
   });
   return out;
@@ -237,7 +240,7 @@ function buildLlms() {
   }
   return `# NetFrame
 
-> Cyberpunk CSS component library by Cybear Technologies. Plain CSS with \`nf-\` classes and \`--nf-*\` tokens, seven palettes, self-hosted fonts, no JavaScript runtime. npm package: \`netframe\`.
+> Cyberpunk CSS component library by Cybear Technologies. Plain CSS with \`nf-\` classes and \`--nf-*\` tokens, eight palettes, self-hosted fonts, no JavaScript runtime. npm package: \`netframe\`.
 
 Install: \`npm install netframe\`, then \`import 'netframe/dist/netframe.css'\` (optional: \`netframe/dist/themes.css\`).
 

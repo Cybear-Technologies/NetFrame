@@ -2,13 +2,21 @@
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
 //
-// Cyber-Renaissance. Gold and black. Inky, architectural, opulent.
-// Primary: Augmented Gold   #E5B100
-// Secondary: Renaissance Crimson  #E17676
+// Warm near-black surfaces, parchment text and a quiet serif display face.
+// Amber marks selection and primary action; bronze carries structure.
+// Controls follow the restrained hierarchy of the Deus Ex: Human Revolution
+// menus: dark fills, thin bronze edges, amber selection, ivory keyboard focus.
+// Primary: Amber   #F2AB32
+// Secondary: Bronze  #D3A875
 // Tertiary: Warm Parchment  #E0D8B8
-// Display font overrides to system serif for the mixed-tech aesthetic.
+// System serif display with system sans-serif interface text.
+
+@use 'treatment' as *;
+
+@include nf-theme-interface('nf-theme-renaissance');
 
 .nf-theme-renaissance {
+  @include nf-theme-treatment-defaults;
   // Surfaces — inky black with warm brown undertone
   --nf-color-bg:                #050505;
   --nf-color-surface:           #0e0e0c;
@@ -19,38 +27,101 @@
   --nf-color-surface-highest:   #332f1e;
   --nf-color-surface-bright:    #3e3928;
 
-  // Primary — Augmented Gold
-  --nf-color-primary:           #e5b100;
-  --nf-color-on-primary:        #000000;
+  // Primary — Amber selection and main action
+  --nf-color-primary:           #f2ab32;
+  --nf-color-on-primary:        #100d09;
   --nf-color-primary-dim:       #c89800;
-  --nf-color-primary-fixed:     #ffe082;
+  --nf-color-primary-fixed:     #ffd383;
 
-  // Secondary — Renaissance Crimson (distinct from gold)
-  --nf-color-secondary:         #e17676;
-  --nf-color-on-secondary:      #000000;
+  // Secondary — Bronze outline and supporting controls
+  --nf-color-secondary:         #d3a875;
+  --nf-color-on-secondary:      #100d09;
   --nf-color-secondary-dim:     #7a1a1a;
 
   // Tertiary — Warm Parchment White
   --nf-color-tertiary:          #e0d8b8;
-  --nf-color-on-tertiary:       #000000;
+  --nf-color-on-tertiary:       #100d09;
   --nf-color-tertiary-dim:      #c8c098;
 
-  // Semantic
-  --nf-color-error:             #ff6417;
+  // Semantic — each status has its own role; warning is not the secondary accent
+  --nf-color-error:             #f8897c;
   --nf-color-error-container:   #5a1400;
-  --nf-color-on-error:          #000000;
+  --nf-color-on-error:          #100d09;
+  --nf-color-warning:           #ff9641;
+  --nf-color-status-warning:    var(--nf-color-warning);
+  --nf-color-success:           #b9ce70;
+  --nf-color-info:              #76c9c1;
 
   // Text — warm parchment tones
   --nf-color-text:              #e8e0cc;
-  --nf-color-text-muted:        #c0b080;
-  --nf-color-text-subtle:       #907040;
-  --nf-color-text-inverse:      #000000;
+  --nf-color-text-muted:        #c5b89a;
+  --nf-color-text-subtle:       #b6a788;
+  --nf-color-text-inverse:      #100d09;
 
-  // Borders — warm dark gold
+  // Borders — fine bronze for control boundaries, dark divider for structure
   --nf-color-border:            #2c2618;
-  --nf-color-border-strong:     #5a4820;
+  --nf-color-border-strong:     #a18a5b;
 
   // Typography — serif display font for the Renaissance aesthetic
   // Falls back through high-quality system serifs
   --nf-font-display: 'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  // Thin rules and quiet depth; code keeps the self-hosted monospace family.
+  --nf-border-control: 1px;
+  --nf-button-shadow: none;
+  --nf-panel-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-border-strong);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+
+  // Selected tabs: amber tint with an amber perimeter (see rules below).
+  --nf-tab-selected-surface: color-mix(in srgb, var(--nf-color-primary) 12%, transparent);
+
+  // Hover brightens within the amber family; dark foreground keeps contrast.
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-surface-high);
+  --nf-button-secondary-hover-text: var(--nf-color-primary-fixed);
+  // Dark inset title rail for cards, modals and drawers; a single fine rule.
+  --nf-panel-header-surface: var(--nf-color-surface-lowest);
+  --nf-panel-header-border: 1px solid var(--nf-color-border-strong);
+  --nf-panel-overflow: visible;
+  --nf-corner-content: '';
+
+  // Component treatments resolve through hooks, so they reset at nested theme
+  // boundaries exactly like the tokens above. Direct selectors would leak into
+  // unrelated themes placed inside Renaissance.
+  --nf-button-primary-bg: #403419; // 16% amber over surface-container
+  --nf-button-primary-text: var(--nf-color-primary-fixed);
+  --nf-button-primary-border: var(--nf-color-primary);
+  --nf-button-secondary-bg: var(--nf-color-surface-container);
+  --nf-button-secondary-text: var(--nf-color-text);
+  --nf-button-secondary-border: var(--nf-color-border-strong);
+  --nf-button-secondary-hover-border: var(--nf-color-secondary);
+
+  // Selected tab: amber perimeter on top of the tint token.
+  --nf-tab-selected-shadow: inset 0 0 0 1px var(--nf-color-primary);
+
+  // Keyboard focus is ivory so it never reads as selection (amber).
+  --nf-focus-ring-color: var(--nf-color-tertiary);
+
+  @include nf-theme-forced-colors;
+
+  // Hook values above are literal colours; forced palettes must replace them too,
+  // or system text colours land on the amber-tinted fill.
+  @media (forced-colors: active) {
+    --nf-button-primary-bg: Canvas;
+    --nf-button-primary-text: CanvasText;
+    --nf-button-primary-border: CanvasText;
+    --nf-button-secondary-bg: Canvas;
+    --nf-button-secondary-text: CanvasText;
+    --nf-button-secondary-border: CanvasText;
+    --nf-button-secondary-hover-border: CanvasText;
+    --nf-tab-selected-shadow: none;
+    --nf-focus-ring-color: Highlight;
+  }
 }

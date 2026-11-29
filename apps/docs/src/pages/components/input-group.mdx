@@ -60,7 +60,7 @@ Connect meaningful suffixes with `aria-describedby`; do not hide units needed to
 
 ## Multiple controls and select
 
-Give **every** control its own label. This stacked example preserves the native select picker and arrow. Submit and reset use normal browser behavior. Inputs, single-row selects, addons, and buttons must be direct children of the group; listbox selects (`multiple`/`size`), wrappers, textarea, nested groups, and arbitrary child elements are not supported.
+Give **every** control its own label. This stacked example keeps the native select picker and draws its chevron in the current text colour. Submit and reset use normal browser behavior. Inputs, single-row selects, addons, and buttons must be direct children of the group; listbox selects (`multiple`/`size`), wrappers, textarea, nested groups, and arbitrary child elements are not supported.
 
 <ComponentDemo stacked title="Select and text control" code={`<form action="/components/input-group/" method="get" style="width:100%">
     <div class="nf-field">
@@ -156,7 +156,7 @@ Readonly text controls remain focusable and submitted, but cannot be edited. Dis
 
 ## Compatibility
 
-Same browser floor as NetFrame: Chrome/Edge 111+, Firefox 113+, Safari 16.2+. Selects deliberately keep their native arrow rather than a hard-coded green SVG. Native pickers and option truncation remain platform-owned; use stacked markup and suitable labels rather than promising arbitrary strings fit one row. No new runtime dependencies or exports.
+Same browser floor as NetFrame: Chrome/Edge 111+, Firefox 113+, Safari 16.2+. Selects draw their chevron with `currentColor` rather than a hard-coded green SVG. Native pickers and option truncation remain platform-owned; use stacked markup and suitable labels rather than promising arbitrary strings fit one row. No new runtime dependencies or exports.
 
 ## Class reference
 

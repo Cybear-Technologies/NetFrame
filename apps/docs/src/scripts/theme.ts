@@ -12,6 +12,7 @@ export const THEMES = [
   'nf-theme-renaissance',
   'nf-theme-code-rain',
   'nf-theme-iron-signal',
+  'nf-theme-noir',
 ] as const;
 
 const STORAGE_KEY = 'nf-theme';

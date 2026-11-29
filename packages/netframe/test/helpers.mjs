@@ -48,7 +48,10 @@ export function resolveColor(value, palette, depth = 0) {
   const v = value.trim();
   const m = /^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$/.exec(v);
   if (!m) return v;
-  const next = palette[m[1]] ?? m[2];
+  // CSS-wide initial makes an unregistered custom property unset. Theme
+  // boundary resets therefore select the component's var() fallback.
+  const token = palette[m[1]];
+  const next = token === 'initial' && m[2] !== undefined ? m[2] : token ?? m[2];
   if (next === undefined) throw new Error(`undefined token ${m[1]}`);
   return resolveColor(next, palette, depth + 1);
 }

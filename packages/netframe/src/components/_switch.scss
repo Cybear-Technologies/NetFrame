@@ -53,7 +53,7 @@
   flex: none;
   width: 3rem;
   height: 1.75rem;
-  border: var(--nf-border-medium) solid var(--nf-color-text-muted);
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-text-muted);
   background-color: var(--nf-color-surface-lowest);
   color: var(--nf-color-text);
   border-radius: 0;
@@ -73,7 +73,7 @@
 .nf-switch-label {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
   color: var(--nf-color-text);
 }

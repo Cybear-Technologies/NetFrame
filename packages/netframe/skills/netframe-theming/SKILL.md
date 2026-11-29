@@ -6,7 +6,7 @@ license: GPL-3.0-only
 
 # Theming NetFrame
 
-Every design value is a CSS custom property on `:root`. Override a token with plain CSS; no rebuild. The full default list and every theme's overrides are in `references/tokens.md`.
+Base design tokens are CSS custom properties on `:root`; optional component treatment hooks use local fallbacks. Override a token with plain CSS; no rebuild. The full default list and every theme's overrides are in `references/tokens.md`.
 
 ## Override tokens
 
@@ -23,7 +23,7 @@ Only override token names that appear in `references/tokens.md`.
 
 ## Alternate themes
 
-Import `netframe/dist/themes.css`, then add one class to `<html>` or any container: `nf-theme-night-city`, `nf-theme-chiba-city`, `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`, `nf-theme-iron-signal`. No class means the default palette.
+Import `netframe/dist/themes.css`, then add one class to `<html>` or any container: `nf-theme-night-city`, `nf-theme-chiba-city`, `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`, `nf-theme-iron-signal`, `nf-theme-noir`. No class means the default palette.
 
 ```js
 // Validate before applying; the docs site stores the choice under "nf-theme".
@@ -53,6 +53,9 @@ Typography tokens are `--nf-font-display`, `--nf-font-body`, `--nf-font-mono`, `
 
 ## Gotchas
 
-- Themes override tokens only. Component rules still read tokens, so a theme change recolours everything.
+- Themes change component styling as well as colors. Renaissance uses angular gold framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
+- Optional hooks include `--nf-font-interface`, `--nf-panel-shadow`, `--nf-button-shadow`, `--nf-pressed-offset`, `--nf-color-success` and `--nf-color-status-warning`. Keep semantic states distinct from decorative accents. Explicit effect utilities remain opt-in.
+- Nested named themes restore compiled base fonts/borders before applying their own overrides. Set custom fonts on the nested theme or change `--nf-default-font-display`; standalone root font overrides remain supported. System serif stacks use installed platform fonts, not a bundled serif.
+- Keep native select accessibility; platform popups cannot be completely themed.
 - Iron Signal removes transition durations on purpose; do not "fix" that.
 - Keep `border-radius: 0` tokens at zero; the hard edge is the design.

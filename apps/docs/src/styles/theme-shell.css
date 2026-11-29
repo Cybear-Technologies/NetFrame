@@ -1,0 +1,55 @@
+/* NetFrame — quiet documentation presentation
+ * Copyright (C) 2026 Cybear Technologies
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * Only incidental shell effects are quieted. Explicit effect demos and their
+ * functional pseudo-elements remain untouched. These are docs recipes, not
+ * additional package classes or theme requirements.
+ */
+
+:where(html.nf-theme-renaissance, html.nf-theme-noir) body.nf-crt::before {
+  content: none;
+}
+
+:where(html.nf-theme-renaissance, html.nf-theme-noir) .landing-main.nf-pixel-grid,
+:where(html.nf-theme-renaissance, html.nf-theme-noir) .demo-preview.nf-pixel-grid-subtle {
+  background-image: none;
+}
+
+:where(html.nf-theme-renaissance, html.nf-theme-noir) .hero-title.nf-glitch-hover::before,
+:where(html.nf-theme-renaissance, html.nf-theme-noir) .hero-title.nf-glitch-hover::after {
+  content: none;
+}
+
+:where(html.nf-theme-renaissance, html.nf-theme-noir) .hero-title.nf-glitch-hover:hover {
+  animation: none;
+  text-shadow: none;
+}
+
+html:is(.nf-theme-renaissance, .nf-theme-noir) :is(.theme-select, .nav-toggle) {
+  box-shadow: none;
+}
+
+/* Match scoped Astro shell rules without affecting explicitly styled demos. */
+html:is(.nf-theme-renaissance, .nf-theme-noir) :is(
+  .sidebar-close, .sidebar-logo-sub, .sidebar-section-label, .sidebar-link,
+  .docs-topbar, .theme-select, .nav-toggle, .docs-footer, .demo-label, .demo-copy,
+  .hero-sub, .landing-sidebar-label
+) {
+  font-family: var(--nf-font-interface);
+}
+
+html:is(.nf-theme-renaissance, .nf-theme-noir) .sidebar-logo-sub {
+  color: var(--nf-color-text-muted);
+}
+
+/* Sans-serif recipes have different min-content widths. Let their plain
+   wrappers shrink without changing the existing palettes' demo sizing. */
+html:is(.nf-theme-renaissance, .nf-theme-noir) .demo-preview > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+html:is(.nf-theme-renaissance, .nf-theme-noir) .demo-wrap {
+  border-width: var(--nf-border-control);
+}

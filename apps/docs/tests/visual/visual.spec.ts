@@ -1,6 +1,8 @@
 // NetFrame Docs — small, stable screenshot suite
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
+
+import { THEMES as REGISTERED_THEMES } from '../../src/scripts/theme';
 //
 // Opt-in (`pnpm run test:visual`, project "visual"). Baselines are per platform
 // (`-darwin`, `-linux` suffixes) because font rasterisation differs. Review a
@@ -14,7 +16,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { loadFixture, settle } from '../helpers/layout';
 import { docsSnippet } from '../helpers/snippets';
 
-const THEMES = ['', 'nf-theme-night-city', 'nf-theme-chiba-city', 'nf-theme-neon-80s', 'nf-theme-renaissance', 'nf-theme-code-rain', 'nf-theme-iron-signal'];
+const THEMES = ['', ...REGISTERED_THEMES];
 const LONG = 'SUPERCALIFRAGILISTIC_NODE_IDENTIFIER_0123456789 and a long sentence that wraps';
 
 /** Release-dependent text must not make baselines churn on every version bump. */
@@ -111,7 +113,7 @@ test.describe('component fixtures on a phone', () => {
   });
 });
 
-test.describe('one fixture across all seven palettes', () => {
+test.describe('one fixture across all palettes', () => {
   test.use({ viewport: { width: 390, height: 560 } });
 
   for (const name of THEMES) {

@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { THEMES as REGISTERED_THEMES } from '../src/scripts/theme';
+
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { documentOverflow, isReachable, loadFixture, rect, settle, tabKeys } from './helpers/layout';
@@ -10,7 +12,7 @@ import { docsSnippet } from './helpers/snippets';
 const TOKEN = 'VERY_LONG_UNBROKEN_IDENTIFIER_ABCDEFGHIJKLMNOPQRSTUVWXYZ_0123456789';
 const switchMarkup = `<form id="settings"><label class="nf-switch"><input class="nf-switch-input" type="checkbox" role="switch" name="power" value="on" checked /><span class="nf-switch-track" aria-hidden="true"></span><span class="nf-switch-label">POWER_${TOKEN}</span></label><label class="nf-switch"><input class="nf-switch-input" type="checkbox" role="switch" name="locked" checked disabled /><span class="nf-switch-track" aria-hidden="true"></span><span class="nf-switch-label">Locked</span></label><button type="reset">Reset</button></form>`;
 const groups = `<form id="groups"><label class="nf-label" for="search">Search</label><div class="nf-input-group"><span class="nf-input-group-addon" aria-hidden="true">&gt;_</span><input class="nf-input" id="search" name="q" value="node" required /><button class="nf-button nf-button-primary" type="submit">Search</button></div><label class="nf-label" for="units">Limit</label><div class="nf-input-group"><input class="nf-input" id="units" name="limit" value="25" aria-describedby="unit" /><span class="nf-input-group-addon" id="unit">MiB</span></div><label class="nf-label" for="kind">Kind</label><div class="nf-input-group"><select class="nf-select" id="kind" name="kind"><option>Node</option><option>Archive</option></select><button class="nf-button" type="submit">Find</button></div><label class="nf-label" for="invalid">Endpoint (required)</label><div class="nf-input-group nf-input-group-stacked"><span class="nf-input-group-addon">${TOKEN}</span><input class="nf-input" id="invalid" name="endpoint" value="INVALID" aria-invalid="true" aria-describedby="err" /><button class="nf-button" type="submit">SAVE_${TOKEN}</button></div><span class="nf-helper nf-helper-error" id="err">Error: enter a valid endpoint.</span><label class="nf-label" for="readonly">Readonly</label><div class="nf-input-group"><input class="nf-input" id="readonly" name="readonly" value="locked" readonly /><span class="nf-input-group-addon">ID</span></div><label class="nf-label" for="disabled">Disabled</label><div class="nf-input-group"><input class="nf-input" id="disabled" name="disabled" value="managed" disabled /><button class="nf-button" type="reset">Reset</button></div></form>`;
-const THEMES = ['', 'nf-theme-night-city', 'nf-theme-chiba-city', 'nf-theme-renaissance', 'nf-theme-neon-80s', 'nf-theme-code-rain', 'nf-theme-iron-signal'];
+const THEMES = ['', ...REGISTERED_THEMES];
 const alerts = ['info', 'success', 'warning', 'error'].map((variant) => `<div class="nf-alert nf-alert-${variant}"><span class="nf-alert-icon" aria-hidden="true">!</span><div class="nf-alert-content"><p class="nf-alert-title">${variant.toUpperCase()}</p><p>Review <a href="#target">connection details</a> before continuing. ${TOKEN} <a href="#target">https://example.test/${TOKEN}</a></p><div class="nf-alert-actions"><button class="nf-button">RETRY_${TOKEN}</button><a class="nf-button nf-button-ghost" href="#target">REVIEW_DETAILS</a></div></div><button class="nf-alert-close" aria-label="Dismiss ${variant}" type="button">×</button></div>`).join('');
 
 for (const width of [320, 1440]) {
@@ -37,6 +39,9 @@ for (const theme of THEMES) {
     await loadFixture(page, `<main><h1>Messages</h1>${alerts}<p id="target">Destination</p>${switchMarkup}${groups}</main>`);
     await page.locator('html').evaluate((el, name) => { el.setAttribute('class', name); }, theme);
     await settle(page);
+    // Theme switches transition colours; scan only after they finish, or axe
+    // measures a blend of the previous theme's colours.
+    await page.waitForFunction(() => document.getAnimations().length === 0);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations).toEqual([]);
     // Borders convey category decoratively; the text conveys its meaning.
@@ -191,7 +196,7 @@ test('input-group native form validation, reset, readonly, disabled and separate
   expect(await page.locator('#groups').evaluate((el: HTMLFormElement) => el.checkValidity())).toBe(true);
   await action.click();
   await expect(page.locator('#groups')).toHaveAttribute('data-submitted', 'true');
-  expect(await page.locator('#kind').evaluate((el) => getComputedStyle(el).appearance)).toBe('auto');
+  expect(await page.locator('#kind').evaluate((el) => getComputedStyle(el).appearance)).toBe('none');
   // Structural group rules must not leak into standalone controls.
   expect(await page.locator('#standalone').evaluate((el) => getComputedStyle(el).padding)).toBe(await page.locator('#search').evaluate((el) => getComputedStyle(el).padding));
   await page.locator('#standalone').focus();

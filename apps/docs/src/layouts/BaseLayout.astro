@@ -10,6 +10,8 @@ interface Props {
 
 // Phosphor Icons (thin weight), bundled locally instead of executing a CDN script.
 import '@phosphor-icons/web/thin';
+import '../styles/theme-shell.css';
+import { THEMES } from '../scripts/theme';
 
 const { title, description = 'NetFrame — Cyberpunk CSS component library by Cybear Technologies' } = Astro.props;
 ---
@@ -29,12 +31,12 @@ const { title, description = 'NetFrame — Cyberpunk CSS component library by Cy
     <!-- Marks JS-capable browsers so the mobile nav can start closed without a flash,
          and applies the saved theme before first paint. Inline scripts cannot import
          modules: this is a copy of readTheme() from src/scripts/theme.ts. -->
-    <script is:inline>
+    <script is:inline define:vars={{ allowedThemes: THEMES }}>
       (function () {
         document.documentElement.classList.add('js');
         try {
           var t = localStorage.getItem('nf-theme');
-          if (t && /^nf-theme-[a-z0-9-]+$/.test(t)) document.documentElement.classList.add(t);
+          if (allowedThemes.includes(t)) document.documentElement.classList.add(t);
         } catch (e) {
           // Storage blocked: fall back to the default palette.
         }

@@ -1,14 +1,32 @@
 ---
 layout: '../layouts/DocsLayout.astro'
 title: 'Theming'
-description: 'Override the default NetFrame palette with your own colors.'
+description: 'Choose Renaissance, Noir or another NetFrame theme; customize colors and component treatments.'
 ---
 
 import TokenTable from '../components/TokenTable.astro';
 
 # Theming
 
-NetFrame emits every design value as a CSS custom property on `:root`. Override any token to retheme without touching a Sass file or rebuilding anything.
+NetFrame emits base design tokens as CSS custom properties on `:root`. Override them to retheme without touching a Sass file or rebuilding anything. Themes can change component treatments as well as colors; component hooks below provide optional overrides without a second markup API.
+
+## Choose a theme
+
+Import `netframe/dist/netframe.css` and `netframe/dist/themes.css`, then apply one named class to `<html>`, `<body>`, a container or a component:
+
+- `nf-theme-night-city` — high-visibility yellow, cyan and red.
+- `nf-theme-chiba-city` — teal and amber.
+- `nf-theme-neon-80s` — magenta, blue and violet.
+- `nf-theme-renaissance` — Renaissance: amber, bronze and parchment; angular framing and fine rules.
+- `nf-theme-code-rain` — monochrome green.
+- `nf-theme-iron-signal` — red, amber and steel; bold borders and immediate transitions.
+- `nf-theme-noir` — Noir: smoked surfaces, antique brass, ivory and mineral blue; rectangular panels and simple selected-tab underlines.
+
+No named class means the default palette. Replace the previous class when switching; do not combine theme classes on the same element. Both Renaissance and Noir keep display headings serif and interface controls sans-serif. Their serif stacks use installed platform fonts, not a new downloaded font.
+
+Named themes can be nested. A nested boundary restores the compiled base font families, border widths and default warning color before applying its own choices, preventing an outer serif or heavy border from leaking inward. Explicit overrides on the nested theme still win. `--nf-default-font-*`, `--nf-default-border-*` and `--nf-default-color-warning` expose those compiled defaults (including Sass configuration). A standalone theme still inherits consumer root overrides for fonts it does not replace.
+
+The docs shell quiets incidental CRT, grids and hero glitches under Renaissance and Noir. Explicit effect utilities remain demonstrable on their documentation pages and are not globally disabled by either package theme.
 
 ## Override the palette
 
@@ -54,6 +72,39 @@ Scope overrides to a class to support multiple themes on one page:
     { name: '--nf-color-border-strong',     value: '#84967c',  description: 'Emphasis border.' },
   ]}
 />
+
+---
+
+## Component treatment hooks
+
+These optional properties are **unset by default**. Their fallbacks resolve on the component, so a theme on a container or on the component itself can use its own palette. Removing an override restores the existing treatment. Do not define root aliases for these fallbacks: inherited aliases can capture the wrong palette in a local theme.
+
+| Property | Default when unset | Applies to |
+| --- | --- | --- |
+| `--nf-font-interface` | Body or label font appropriate to each component | Interface controls, status labels, avatar initials and base body; display headings and code retain their own fonts |
+| `--nf-border-control` | Existing medium border width | Component control/panel borders; keeps base border tokens configurable |
+| `--nf-button-primary-hover` / `--nf-button-primary-hover-text` | Secondary accent / on-secondary | Primary-button hover fill, border and foreground |
+| `--nf-button-secondary-hover` / `--nf-button-secondary-hover-text` | Tertiary accent / on-tertiary | Secondary-button hover fill, border and foreground |
+| `--nf-panel-header-surface` | Existing component header surface | Card, modal and drawer headers |
+| `--nf-panel-header-border` | Existing component header border | Card, modal and drawer section dividers |
+| `--nf-panel-overflow` | `hidden` | Card; `visible` allows internal focus outlines and overlays to extend beyond its frame |
+| `--nf-corner-content` | `none` | Optional decorative primary-button/card corner; an empty string enables it without clipping the interactive element |
+| `--nf-button-shadow` | Existing accent-colored 4px offset | Filled buttons, including hover |
+| `--nf-panel-shadow` | Existing component-specific offset | Elevated cards, dropdown menus, modals, drawers |
+| `--nf-pressed-offset` | `4px` on each axis | Filled-button active movement; set `0px` for no movement |
+| `--nf-font-control-heading` | Display font | Table column headings; display headings elsewhere keep their display font |
+| `--nf-color-label` | Secondary accent | Field labels |
+| `--nf-color-input-text` | Primary accent | Input, textarea, select text |
+| `--nf-color-input-border` | Primary accent | Input, textarea, select default border; invalid/focus/readonly states retain their own indicators |
+| `--nf-input-shadow` | `none` | Input, textarea and select depth treatment; Noir uses a subtle inset shadow |
+| `--nf-color-input-placeholder` | Primary accent mixed at 40% opacity | Default field placeholder; invalid placeholders retain error styling |
+| `--nf-color-success` | Primary accent | Success alert and toast indicators |
+| `--nf-color-status-warning` | Secondary accent | Warning alert and toast indicators; separate from the existing general warning token for backward compatibility |
+| `--nf-tab-selected-surface` | Primary accent mixed at 8% opacity | Selected tab background |
+
+Existing font, border-width, surface and motion tokens remain available. Set a calm interface family through `--nf-font-body` and `--nf-font-label`; reserve `--nf-font-display` for display hierarchy and keep `--nf-font-mono` for code. System font stacks use fonts available on the reader's platform, not a downloaded serif or sans-serif.
+
+Explicit effect utilities such as `.nf-shadow-primary`, `.nf-glow-primary`, `.nf-glitch`, and `.nf-scanlines` are opt-in. Component shadow hooks do not disable those utilities or change the public Sass shadow mixins. Native select popups remain platform-controlled; keep the native control rather than replacing it for cosmetic consistency.
 
 ---
 

@@ -8,7 +8,7 @@
   flex-wrap: wrap;
   gap: 0;
 
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-weight: var(--nf-font-weight-medium);
   font-size: var(--nf-text-base);
   letter-spacing: var(--nf-tracking-display);

@@ -3,19 +3,19 @@
 // SPDX-License-Identifier: GPL-3.0-only
 
 @use '../mixins/focus-ring' as *;
-@use '../mixins/neon-glow' as *;
 
 // ---------------------------------------------------------------------------
 // Base
 // ---------------------------------------------------------------------------
 
 .nf-button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--nf-space-2);
 
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
   font-weight: var(--nf-font-weight-bold);
   letter-spacing: var(--nf-tracking-display);
@@ -27,7 +27,7 @@
   text-align: center;
   text-decoration: none;
 
-  border: var(--nf-border-medium) solid transparent;
+  border: var(--nf-border-control, var(--nf-border-medium)) solid transparent;
   padding: var(--nf-space-3) var(--nf-space-6);
   cursor: crosshair;
 
@@ -45,45 +45,65 @@
   }
 }
 
+// Component-only hooks preserve explicit shadow utilities and public mixins.
+// Fallbacks resolve here, so local theme containers keep their own palette.
+@mixin nf-button-press {
+  box-shadow: none;
+  transform: translate(var(--nf-pressed-offset, 4px), var(--nf-pressed-offset, 4px));
+}
+
 // ---------------------------------------------------------------------------
 // Variants
 // ---------------------------------------------------------------------------
 
 // Primary — green bg, black text, green offset shadow
 .nf-button-primary {
-  background-color: var(--nf-color-primary);
-  color: var(--nf-color-on-primary);
-  border-color: var(--nf-color-primary);
-  @include nf-offset-shadow(var(--nf-color-primary));
+  background-color: var(--nf-button-primary-bg, var(--nf-color-primary));
+  color: var(--nf-button-primary-text, var(--nf-color-on-primary));
+  border-color: var(--nf-button-primary-border, var(--nf-color-primary));
+  box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-primary));
 
   &:hover {
-    background-color: var(--nf-color-secondary);
-    color: var(--nf-color-on-secondary);
-    border-color: var(--nf-color-secondary);
-    @include nf-offset-shadow(var(--nf-color-secondary));
+    background-color: var(--nf-button-primary-hover, var(--nf-color-secondary));
+    color: var(--nf-button-primary-hover-text, var(--nf-color-on-secondary));
+    border-color: var(--nf-button-primary-hover, var(--nf-color-secondary));
+    box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-secondary));
   }
 
   &:active {
-    @include nf-offset-shadow-press;
+    @include nf-button-press;
   }
+}
+
+// An optional decorative cut is painted above the face, not applied as a
+// clip-path to the button. Focus, hit area and child content stay rectangular.
+.nf-button-primary::after {
+  content: var(--nf-corner-content, none);
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: linear-gradient(45deg, transparent 46%, var(--nf-color-bg) 48%);
+  pointer-events: none;
 }
 
 // Secondary — magenta bg, black text
 .nf-button-secondary {
-  background-color: var(--nf-color-secondary);
-  color: var(--nf-color-on-secondary);
-  border-color: var(--nf-color-secondary);
-  @include nf-offset-shadow(var(--nf-color-secondary));
+  background-color: var(--nf-button-secondary-bg, var(--nf-color-secondary));
+  color: var(--nf-button-secondary-text, var(--nf-color-on-secondary));
+  border-color: var(--nf-button-secondary-border, var(--nf-color-secondary));
+  box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-secondary));
 
   &:hover {
-    background-color: var(--nf-color-tertiary);
-    color: var(--nf-color-on-tertiary);
-    border-color: var(--nf-color-tertiary);
-    @include nf-offset-shadow(var(--nf-color-tertiary));
+    background-color: var(--nf-button-secondary-hover, var(--nf-color-tertiary));
+    color: var(--nf-button-secondary-hover-text, var(--nf-color-on-tertiary));
+    border-color: var(--nf-button-secondary-hover-border, var(--nf-button-secondary-hover, var(--nf-color-tertiary)));
+    box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-tertiary));
   }
 
   &:active {
-    @include nf-offset-shadow-press;
+    @include nf-button-press;
   }
 }
 
@@ -108,7 +128,7 @@
   background-color: var(--nf-color-error);
   color: var(--nf-color-on-primary);
   border-color: var(--nf-color-error);
-  @include nf-offset-shadow(var(--nf-color-error));
+  box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-error));
 
   // Hover swaps to the dark error container; switch to light text so the
   // label stays readable (error-container is dark in every palette).
@@ -119,7 +139,7 @@
   }
 
   &:active {
-    @include nf-offset-shadow-press;
+    @include nf-button-press;
   }
 }
 

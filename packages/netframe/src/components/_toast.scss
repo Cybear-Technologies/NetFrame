@@ -39,10 +39,10 @@
   padding: var(--nf-space-3) var(--nf-space-4);
 
   background-color: var(--nf-color-surface-high);
-  border: var(--nf-border-medium) solid var(--nf-color-border-strong);
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-border-strong);
   border-left-width: 4px;
 
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
   color: var(--nf-color-text);
 
@@ -57,9 +57,9 @@
 // Variants — border-left accent color signals type
 // ---------------------------------------------------------------------------
 
-.nf-toast-success { border-left-color: var(--nf-color-primary); }
+.nf-toast-success { border-left-color: var(--nf-color-success, var(--nf-color-primary)); }
 .nf-toast-error   { border-left-color: var(--nf-color-error); }
-.nf-toast-warning { border-left-color: var(--nf-color-secondary); }
+.nf-toast-warning { border-left-color: var(--nf-color-status-warning, var(--nf-color-secondary)); }
 .nf-toast-info    { border-left-color: var(--nf-color-tertiary); }
 
 // ---------------------------------------------------------------------------
@@ -78,7 +78,7 @@
 }
 
 .nf-toast-title {
-  font-family: var(--nf-font-label);
+  font-family: var(--nf-font-interface, var(--nf-font-label));
   font-size: var(--nf-text-lg);
   letter-spacing: var(--nf-tracking-display);
   text-transform: uppercase;

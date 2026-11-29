@@ -15,17 +15,17 @@
 }
 
 .nf-label {
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-xs);
   font-weight: var(--nf-font-weight-medium);
   letter-spacing: var(--nf-tracking-display);
   text-transform: uppercase;
-  color: var(--nf-color-secondary);
+  color: var(--nf-color-label, var(--nf-color-secondary));
   overflow-wrap: anywhere;
 }
 
 .nf-helper {
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-xs);
   color: var(--nf-color-text-muted);
   overflow-wrap: anywhere;
@@ -43,18 +43,19 @@
 .nf-select,
 .nf-textarea {
   width: 100%;
+  box-shadow: var(--nf-input-shadow, none);
   background-color: var(--nf-color-surface-lowest);
-  color: var(--nf-color-primary);
-  border: var(--nf-border-medium) solid var(--nf-color-primary);
+  color: var(--nf-color-input-text, var(--nf-color-primary));
+  border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-input-border, var(--nf-color-primary));
   padding: var(--nf-space-3) var(--nf-space-4);
 
-  font-family: var(--nf-font-body);
+  font-family: var(--nf-font-interface, var(--nf-font-body));
   font-size: var(--nf-text-md);
 
   transition: border-color var(--nf-duration-base) var(--nf-ease-sharp);
 
   &::placeholder {
-    color: color-mix(in srgb, var(--nf-color-primary) 40%, transparent);
+    color: var(--nf-color-input-placeholder, color-mix(in srgb, var(--nf-color-primary) 40%, transparent));
   }
 
   &:focus {
@@ -76,16 +77,26 @@
   }
 }
 
-// Keep the native arrow: follows platform themes and forced colors rather
-// than embedding the default palette's green in a data URI.
+// Custom arrow via currentColor gradients (see below): follows the palette and
+// forced colors without embedding a colour in a data URI.
 .nf-select {
-  appearance: auto;
+  // Keep the native popup and keyboard behaviour, but not WebKit's rounded
+  // native border or native arrow. The arrow is drawn with currentColor so it
+  // follows the palette and forced colors (no data URI).
+  appearance: none;
+  // Two diagonal strokes meeting at a V apex: left arm ( \ ) and right arm ( / ).
+  background-image:
+    linear-gradient(to bottom left, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%),
+    linear-gradient(to bottom right, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 0.5rem 0.5rem;
+  background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.6rem) 50%;
   cursor: crosshair;
   // WebKit's native select otherwise ignores vertical padding and collapses
   // to a platform-small control. Retain the original text-control geometry.
-  height: calc(var(--nf-text-md) * var(--nf-leading-normal) + 2 * var(--nf-space-3) + 2 * var(--nf-border-medium));
+  height: calc(var(--nf-text-md) * var(--nf-leading-normal) + 2 * var(--nf-space-3) + 2 * var(--nf-border-control, var(--nf-border-medium)));
   border-radius: 0;
-  padding-right: var(--nf-space-4);
+  padding-right: var(--nf-space-10);
 
   // Preserve native listbox sizing for multiple/size variants.
   &[multiple],
@@ -155,7 +166,7 @@
     height: 1.25rem;
     flex-shrink: 0;
     background-color: var(--nf-color-surface-lowest);
-    border: var(--nf-border-medium) solid var(--nf-color-secondary);
+    border: var(--nf-border-control, var(--nf-border-medium)) solid var(--nf-color-secondary);
     cursor: crosshair;
     transition: background-color var(--nf-duration-fast) var(--nf-ease-sharp);
 
@@ -172,13 +183,32 @@
   span {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-family: var(--nf-font-body);
+    font-family: var(--nf-font-interface, var(--nf-font-body));
     font-size: var(--nf-text-md);
     color: var(--nf-color-text);
   }
 
   &:hover span {
     color: var(--nf-color-secondary);
+  }
+}
+
+// Keep custom check/radio state visible when author palette colors are forced
+// to Canvas. Explicit system colors honor the user's high-contrast palette.
+@media (forced-colors: active) {
+  .nf-checkbox input[type='checkbox'],
+  .nf-radio input[type='radio'] {
+    background-color: Canvas;
+    border-color: ButtonText;
+
+    &:checked { background-color: Highlight; }
+    &:focus-visible { outline-color: Highlight; }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      border-color: GrayText;
+      &:checked { background-color: GrayText; }
+    }
   }
 }
 

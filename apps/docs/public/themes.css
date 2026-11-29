@@ -1,4 +1,51 @@
+:where(.nf-theme-night-city) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-night-city) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
 .nf-theme-night-city {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #000000;
   --nf-color-surface: #0f0f0f;
   --nf-color-surface-lowest: #0a0a0a;
@@ -28,7 +75,54 @@
   --nf-color-border-strong: #4a4a4a;
 }
 
+:where(.nf-theme-chiba-city) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-chiba-city) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
 .nf-theme-chiba-city {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #0d0d0d;
   --nf-color-surface: #141414;
   --nf-color-surface-lowest: #0f0f0f;
@@ -58,7 +152,54 @@
   --nf-color-border-strong: #5c5c5c;
 }
 
+:where(.nf-theme-neon-80s) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-neon-80s) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
 .nf-theme-neon-80s {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #1a0b2e;
   --nf-color-surface: #221340;
   --nf-color-surface-lowest: #160930;
@@ -92,7 +233,54 @@
   --nf-crt-rgb-b: rgba(112, 0, 255, 0.04);
 }
 
+:where(.nf-theme-renaissance) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-renaissance) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
 .nf-theme-renaissance {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #050505;
   --nf-color-surface: #0e0e0c;
   --nf-color-surface-lowest: #090908;
@@ -101,29 +289,165 @@
   --nf-color-surface-high: #282618;
   --nf-color-surface-highest: #332f1e;
   --nf-color-surface-bright: #3e3928;
-  --nf-color-primary: #e5b100;
-  --nf-color-on-primary: #000000;
+  --nf-color-primary: #f2ab32;
+  --nf-color-on-primary: #100d09;
   --nf-color-primary-dim: #c89800;
-  --nf-color-primary-fixed: #ffe082;
-  --nf-color-secondary: #e17676;
-  --nf-color-on-secondary: #000000;
+  --nf-color-primary-fixed: #ffd383;
+  --nf-color-secondary: #d3a875;
+  --nf-color-on-secondary: #100d09;
   --nf-color-secondary-dim: #7a1a1a;
   --nf-color-tertiary: #e0d8b8;
-  --nf-color-on-tertiary: #000000;
+  --nf-color-on-tertiary: #100d09;
   --nf-color-tertiary-dim: #c8c098;
-  --nf-color-error: #ff6417;
+  --nf-color-error: #f8897c;
   --nf-color-error-container: #5a1400;
-  --nf-color-on-error: #000000;
+  --nf-color-on-error: #100d09;
+  --nf-color-warning: #ff9641;
+  --nf-color-status-warning: var(--nf-color-warning);
+  --nf-color-success: #b9ce70;
+  --nf-color-info: #76c9c1;
   --nf-color-text: #e8e0cc;
-  --nf-color-text-muted: #c0b080;
-  --nf-color-text-subtle: #907040;
-  --nf-color-text-inverse: #000000;
+  --nf-color-text-muted: #c5b89a;
+  --nf-color-text-subtle: #b6a788;
+  --nf-color-text-inverse: #100d09;
   --nf-color-border: #2c2618;
-  --nf-color-border-strong: #5a4820;
+  --nf-color-border-strong: #a18a5b;
   --nf-font-display: 'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-border-control: 1px;
+  --nf-button-shadow: none;
+  --nf-panel-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-border-strong);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+  --nf-tab-selected-surface: color-mix(in srgb, var(--nf-color-primary) 12%, transparent);
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-surface-high);
+  --nf-button-secondary-hover-text: var(--nf-color-primary-fixed);
+  --nf-panel-header-surface: var(--nf-color-surface-lowest);
+  --nf-panel-header-border: 1px solid var(--nf-color-border-strong);
+  --nf-panel-overflow: visible;
+  --nf-corner-content: '';
+  --nf-button-primary-bg: #403419;
+  --nf-button-primary-text: var(--nf-color-primary-fixed);
+  --nf-button-primary-border: var(--nf-color-primary);
+  --nf-button-secondary-bg: var(--nf-color-surface-container);
+  --nf-button-secondary-text: var(--nf-color-text);
+  --nf-button-secondary-border: var(--nf-color-border-strong);
+  --nf-button-secondary-hover-border: var(--nf-color-secondary);
+  --nf-tab-selected-shadow: inset 0 0 0 1px var(--nf-color-primary);
+  --nf-focus-ring-color: var(--nf-color-tertiary);
+}
+@media (forced-colors: active) {
+  .nf-theme-renaissance {
+    --nf-color-bg: Canvas;
+    --nf-color-surface: Canvas;
+    --nf-color-surface-lowest: Canvas;
+    --nf-color-surface-low: Canvas;
+    --nf-color-surface-container: Canvas;
+    --nf-color-surface-high: Canvas;
+    --nf-color-surface-highest: Canvas;
+    --nf-color-surface-bright: Canvas;
+    --nf-color-primary: LinkText;
+    --nf-color-on-primary: Canvas;
+    --nf-color-primary-dim: LinkText;
+    --nf-color-primary-fixed: LinkText;
+    --nf-color-secondary: LinkText;
+    --nf-color-on-secondary: Canvas;
+    --nf-color-secondary-dim: LinkText;
+    --nf-color-tertiary: LinkText;
+    --nf-color-on-tertiary: Canvas;
+    --nf-color-tertiary-dim: LinkText;
+    --nf-color-success: CanvasText;
+    --nf-color-warning: CanvasText;
+    --nf-color-status-warning: CanvasText;
+    --nf-color-error: CanvasText;
+    --nf-color-error-container: Canvas;
+    --nf-color-on-error: CanvasText;
+    --nf-color-text: CanvasText;
+    --nf-color-text-muted: CanvasText;
+    --nf-color-text-subtle: CanvasText;
+    --nf-color-text-inverse: Canvas;
+    --nf-color-border: CanvasText;
+    --nf-color-border-strong: CanvasText;
+    --nf-color-label: CanvasText;
+    --nf-color-input-text: CanvasText;
+    --nf-color-input-border: CanvasText;
+    --nf-color-input-placeholder: GrayText;
+    --nf-button-primary-hover: Highlight;
+    --nf-button-primary-hover-text: HighlightText;
+    --nf-button-secondary-hover: Highlight;
+    --nf-button-secondary-hover-text: HighlightText;
+    --nf-panel-header-surface: Canvas;
+    --nf-panel-header-border: 1px solid CanvasText;
+  }
+}
+@media (forced-colors: active) {
+  .nf-theme-renaissance {
+    --nf-button-primary-bg: Canvas;
+    --nf-button-primary-text: CanvasText;
+    --nf-button-primary-border: CanvasText;
+    --nf-button-secondary-bg: Canvas;
+    --nf-button-secondary-text: CanvasText;
+    --nf-button-secondary-border: CanvasText;
+    --nf-button-secondary-hover-border: CanvasText;
+    --nf-tab-selected-shadow: none;
+    --nf-focus-ring-color: Highlight;
+  }
+}
+
+:where(.nf-theme-code-rain) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-code-rain) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
 }
 
 .nf-theme-code-rain {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #000b00;
   --nf-color-surface: #001200;
   --nf-color-surface-lowest: #000a00;
@@ -157,7 +481,54 @@
   --nf-crt-rgb-b: rgba(0, 255, 65, 0.00);
 }
 
+:where(.nf-theme-iron-signal) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-iron-signal) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
 .nf-theme-iron-signal {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
   --nf-color-bg: #0d0d0d;
   --nf-color-surface: #141414;
   --nf-color-surface-lowest: #0a0a0a;
@@ -202,5 +573,149 @@
   --nf-crt-rgb-r: rgba(255, 0, 0, 0.04);
   --nf-crt-rgb-g: rgba(0, 0, 0, 0.00);
   --nf-crt-rgb-b: rgba(0, 0, 0, 0.00);
+}
+
+:where(.nf-theme-noir) {
+  font-family: var(--nf-font-interface, var(--nf-font-body));
+}
+
+:where(.nf-theme-night-city, .nf-theme-chiba-city, .nf-theme-neon-80s, .nf-theme-renaissance, .nf-theme-code-rain, .nf-theme-iron-signal, .nf-theme-noir) :where(.nf-theme-noir) {
+  --nf-font-display: var(--nf-default-font-display);
+  --nf-font-body: var(--nf-default-font-body);
+  --nf-font-mono: var(--nf-default-font-mono);
+  --nf-font-label: var(--nf-default-font-label);
+  --nf-border-thin: var(--nf-default-border-thin);
+  --nf-border-base: var(--nf-default-border-base);
+  --nf-border-medium: var(--nf-default-border-medium);
+  --nf-border-thick: var(--nf-default-border-thick);
+  --nf-color-warning: var(--nf-default-color-warning);
+}
+
+.nf-theme-noir {
+  --nf-font-interface: initial;
+  --nf-border-control: initial;
+  --nf-button-shadow: initial;
+  --nf-panel-shadow: initial;
+  --nf-pressed-offset: initial;
+  --nf-font-control-heading: initial;
+  --nf-color-label: initial;
+  --nf-color-input-text: initial;
+  --nf-color-input-border: initial;
+  --nf-color-input-placeholder: initial;
+  --nf-input-shadow: initial;
+  --nf-color-success: initial;
+  --nf-color-status-warning: initial;
+  --nf-tab-selected-surface: initial;
+  --nf-button-primary-hover: initial;
+  --nf-button-primary-hover-text: initial;
+  --nf-button-secondary-hover: initial;
+  --nf-button-secondary-hover-text: initial;
+  --nf-panel-header-surface: initial;
+  --nf-panel-header-border: initial;
+  --nf-panel-overflow: initial;
+  --nf-corner-content: initial;
+  --nf-button-primary-bg: initial;
+  --nf-button-primary-text: initial;
+  --nf-button-primary-border: initial;
+  --nf-button-secondary-bg: initial;
+  --nf-button-secondary-text: initial;
+  --nf-button-secondary-border: initial;
+  --nf-button-secondary-hover-border: initial;
+  --nf-tab-selected-shadow: initial;
+  --nf-focus-ring-color: initial;
+  --nf-color-bg: #10100f;
+  --nf-color-surface: #1b1a17;
+  --nf-color-surface-lowest: #151412;
+  --nf-color-surface-low: #1b1a17;
+  --nf-color-surface-container: #211f1b;
+  --nf-color-surface-high: #27251f;
+  --nf-color-surface-highest: #2d2a24;
+  --nf-color-surface-bright: #363229;
+  --nf-color-primary: #c3a46b;
+  --nf-color-on-primary: #10100f;
+  --nf-color-primary-dim: #ac8f5a;
+  --nf-color-primary-fixed: #d6ba86;
+  --nf-color-secondary: #91a9ad;
+  --nf-color-on-secondary: #10100f;
+  --nf-color-secondary-dim: #748e94;
+  --nf-color-tertiary: #d8cebc;
+  --nf-color-on-tertiary: #10100f;
+  --nf-color-tertiary-dim: #b8b0a0;
+  --nf-color-success: #9aae91;
+  --nf-color-warning: #d4ae69;
+  --nf-color-status-warning: var(--nf-color-warning);
+  --nf-color-error: #da8e80;
+  --nf-color-error-container: #482721;
+  --nf-color-on-error: #10100f;
+  --nf-color-text: #e8e1d2;
+  --nf-color-text-muted: #b8b0a0;
+  --nf-color-text-subtle: #a49b89;
+  --nf-color-text-inverse: #10100f;
+  --nf-color-border: #48443a;
+  --nf-color-border-strong: #8b8271;
+  --nf-font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --nf-font-interface: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-font-control-heading: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nf-border-control: 1px;
+  --nf-button-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --nf-panel-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+  --nf-pressed-offset: 1px;
+  --nf-color-label: var(--nf-color-text-muted);
+  --nf-color-input-text: var(--nf-color-text);
+  --nf-color-input-border: var(--nf-color-border-strong);
+  --nf-color-input-placeholder: var(--nf-color-text-muted);
+  --nf-input-shadow: inset 0 1px 4px rgb(0 0 0 / 35%);
+  --nf-button-primary-hover: var(--nf-color-primary-fixed);
+  --nf-button-primary-hover-text: var(--nf-color-on-primary);
+  --nf-button-secondary-hover: var(--nf-color-secondary);
+  --nf-button-secondary-hover-text: var(--nf-color-on-secondary);
+  --nf-panel-header-surface: var(--nf-color-surface-container);
+  --nf-panel-header-border: 1px solid var(--nf-color-border);
+  --nf-panel-overflow: visible;
+  --nf-tab-selected-surface: transparent;
+}
+@media (forced-colors: active) {
+  .nf-theme-noir {
+    --nf-color-bg: Canvas;
+    --nf-color-surface: Canvas;
+    --nf-color-surface-lowest: Canvas;
+    --nf-color-surface-low: Canvas;
+    --nf-color-surface-container: Canvas;
+    --nf-color-surface-high: Canvas;
+    --nf-color-surface-highest: Canvas;
+    --nf-color-surface-bright: Canvas;
+    --nf-color-primary: LinkText;
+    --nf-color-on-primary: Canvas;
+    --nf-color-primary-dim: LinkText;
+    --nf-color-primary-fixed: LinkText;
+    --nf-color-secondary: LinkText;
+    --nf-color-on-secondary: Canvas;
+    --nf-color-secondary-dim: LinkText;
+    --nf-color-tertiary: LinkText;
+    --nf-color-on-tertiary: Canvas;
+    --nf-color-tertiary-dim: LinkText;
+    --nf-color-success: CanvasText;
+    --nf-color-warning: CanvasText;
+    --nf-color-status-warning: CanvasText;
+    --nf-color-error: CanvasText;
+    --nf-color-error-container: Canvas;
+    --nf-color-on-error: CanvasText;
+    --nf-color-text: CanvasText;
+    --nf-color-text-muted: CanvasText;
+    --nf-color-text-subtle: CanvasText;
+    --nf-color-text-inverse: Canvas;
+    --nf-color-border: CanvasText;
+    --nf-color-border-strong: CanvasText;
+    --nf-color-label: CanvasText;
+    --nf-color-input-text: CanvasText;
+    --nf-color-input-border: CanvasText;
+    --nf-color-input-placeholder: GrayText;
+    --nf-button-primary-hover: Highlight;
+    --nf-button-primary-hover-text: HighlightText;
+    --nf-button-secondary-hover: Highlight;
+    --nf-button-secondary-hover-text: HighlightText;
+    --nf-panel-header-surface: Canvas;
+    --nf-panel-header-border: 1px solid CanvasText;
+  }
 }
 /*# sourceMappingURL=themes.css.map */

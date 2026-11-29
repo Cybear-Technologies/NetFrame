@@ -1,6 +1,6 @@
 # NetFrame
 
-> Cyberpunk CSS component library by Cybear Technologies. Plain CSS with `nf-` classes and `--nf-*` tokens, seven palettes, self-hosted fonts, no JavaScript runtime. npm package: `netframe`.
+> Cyberpunk CSS component library by Cybear Technologies. Plain CSS with `nf-` classes and `--nf-*` tokens, eight palettes, self-hosted fonts, no JavaScript runtime. npm package: `netframe`.
 
 Install: `npm install netframe`, then `import 'netframe/dist/netframe.css'` (optional: `netframe/dist/themes.css`).
 

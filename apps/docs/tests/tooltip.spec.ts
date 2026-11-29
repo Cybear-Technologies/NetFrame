@@ -2,6 +2,8 @@
 // Copyright (C) 2026 Cybear Technologies
 // SPDX-License-Identifier: GPL-3.0-only
 
+import { THEMES as REGISTERED_THEMES } from '../src/scripts/theme';
+
 import { expect, test } from '@playwright/test';
 import { documentOverflow, finishAnimations, rect, settle } from './helpers/layout';
 
@@ -10,7 +12,7 @@ for (const width of [320, 390, 1024, 1153, 1200, 1280, 1366, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/components/tooltip/');
     await settle(page);
-    for (const theme of ['', 'nf-theme-night-city', 'nf-theme-chiba-city', 'nf-theme-neon-80s', 'nf-theme-renaissance', 'nf-theme-code-rain', 'nf-theme-iron-signal']) {
+    for (const theme of ['', ...REGISTERED_THEMES]) {
       await page.locator('#theme-switcher').selectOption(theme);
       await settle(page);
       const triggers = page.getByRole('button', { name: 'HOVER_ME', exact: true });

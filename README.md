@@ -143,7 +143,7 @@ The baseline. True black void. Neon triad — green/pink/violet. Hard pixel-offs
 
 > Hazard Yellow `#FCEE09` · Neon Cyan `#00F0FF` · Blood Red `#FF547C`
 
-Blade Runner rain-soaked streets. Yellow primary cuts through the smog. High-contrast danger aesthetic.
+Rain-dark surfaces with high-visibility yellow, cyan and red accents.
 
 ---
 
@@ -151,7 +151,7 @@ Blade Runner rain-soaked streets. Yellow primary cuts through the smog. High-con
 
 > Electric Teal `#3AFFE5` · Burn Amber `#FF8C00`
 
-Neuromancer's cyberspace. Two-color terminal. Teal data streams on dark urban substrate.
+A two-color terminal palette. Teal data streams and amber accents on dark urban surfaces.
 
 ---
 
@@ -165,15 +165,15 @@ RetroWave synthpop. Heavier scanlines. Grid-burst aesthetic. The decade that inv
 
 ### `nf-theme-renaissance`
 
-> Augmented Gold `#E5B100` · Renaissance Crimson `#E17676` · Warm Parchment `#E0D8B8`
+> Amber `#F2AB32` · Bronze `#D3A875` · Warm Parchment `#E0D8B8`
 
-Cyber-Renaissance. Palatino/Didot serif display font. Gold and ink. Opulent, architectural, inky black surfaces.
+Renaissance pairs warm ink with amber selection, bronze control edges and thin chamfered framing. Platform serif display headings, compact sans-serif controls and quiet shadows keep its parchment text and dark title rails.
 
 ---
 
 ### `nf-theme-code-rain`
 
-> Matrix Green `#00FF41`
+> Signal Green `#00FF41`
 
 Single-color. All text, all borders, all accents — one shade of green. Maximum monochrome immersion.
 
@@ -188,6 +188,14 @@ Cyber-Soviet. Tactical Monolith. Russo One display headers. Orbitron body text. 
 ```html
 <html class="nf-theme-iron-signal">
 ```
+
+---
+
+### `nf-theme-noir`
+
+> Antique Brass `#C3A46B` · Mineral Blue `#91A9AD` · Ivory `#E8E1D2`
+
+Noir uses smoked panels, fine neutral borders, subtle dark depth and recessed ivory-text fields. Platform serif display headings and sans-serif controls keep its atmospheric palette readable. Selected tabs use simple underlines; success, warning and error retain distinct semantic colors.
 
 ---
 
@@ -216,7 +224,7 @@ packages/
       base/           reset, typography, fonts (@font-face)
       components/     23 component SCSS partials
       mixins/         focus-ring, glitch, neon-glow, scanlines, truncate
-      themes/         6 alternate theme class overrides
+      themes/         7 alternate theme class overrides
       tokens/         colors, typography, spacing, motion
       utilities/      glow, scanlines, glitch, layout
       fonts/          woff2 files and their OFL licences
