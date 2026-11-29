@@ -69,4 +69,6 @@
   --nf-panel-header-border: 1px solid var(--nf-color-border);
   --nf-panel-overflow: visible;
   --nf-tab-selected-surface: transparent;
+
+  @include nf-theme-forced-colors;
 }

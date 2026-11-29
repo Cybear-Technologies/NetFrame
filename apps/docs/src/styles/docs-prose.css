@@ -61,6 +61,15 @@
   max-width: 100%;
 }
 
+/* Syntax highlighting is decorative in the user's high-contrast palette. */
+@media (forced-colors: active) {
+  .docs-content pre,
+  .docs-content pre span {
+    color: CanvasText !important;
+    background: Canvas !important;
+  }
+}
+
 .docs-content hr {
   margin: var(--nf-space-8) 0;
 }

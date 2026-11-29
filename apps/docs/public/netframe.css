@@ -705,13 +705,17 @@ hr {
 }
 
 .nf-select {
-  -webkit-appearance: auto;
-     -moz-appearance: auto;
-          appearance: auto;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  background-image: linear-gradient(to bottom left, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%), linear-gradient(to bottom right, transparent 42%, currentColor 42%, currentColor 58%, transparent 58%);
+  background-repeat: no-repeat;
+  background-size: 0.5rem 0.5rem;
+  background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.6rem) 50%;
   cursor: crosshair;
   height: calc(var(--nf-text-md) * var(--nf-leading-normal) + 2 * var(--nf-space-3) + 2 * var(--nf-border-control, var(--nf-border-medium)));
   border-radius: 0;
-  padding-right: var(--nf-space-4);
+  padding-right: var(--nf-space-10);
 }
 .nf-select[multiple], .nf-select[size]:not([size="1"]) {
   height: auto;
@@ -819,6 +823,31 @@ hr {
   color: var(--nf-color-secondary);
 }
 
+@media (forced-colors: active) {
+  .nf-checkbox input[type=checkbox],
+  .nf-radio input[type=radio] {
+    background-color: Canvas;
+    border-color: ButtonText;
+  }
+  .nf-checkbox input[type=checkbox]:checked,
+  .nf-radio input[type=radio]:checked {
+    background-color: Highlight;
+  }
+  .nf-checkbox input[type=checkbox]:focus-visible,
+  .nf-radio input[type=radio]:focus-visible {
+    outline-color: Highlight;
+  }
+  .nf-checkbox input[type=checkbox]:disabled, .nf-checkbox input[type=checkbox][aria-disabled=true],
+  .nf-radio input[type=radio]:disabled,
+  .nf-radio input[type=radio][aria-disabled=true] {
+    border-color: GrayText;
+  }
+  .nf-checkbox input[type=checkbox]:disabled:checked, .nf-checkbox input[type=checkbox][aria-disabled=true]:checked,
+  .nf-radio input[type=radio]:disabled:checked,
+  .nf-radio input[type=radio][aria-disabled=true]:checked {
+    background-color: GrayText;
+  }
+}
 .nf-range {
   width: 100%;
   height: 2px;

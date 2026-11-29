@@ -139,8 +139,10 @@ test('switch state indicators and readonly boundaries meet non-text contrast in 
     }
   }
   assert.equal(rules.get('.nf-input[readonly]')['border-color'], 'var(--nf-color-text-muted)');
-  assert.equal(rules.get('.nf-select').appearance, 'auto');
-  assert.equal(rules.get('.nf-select')['background-image'], undefined);
+  assert.equal(rules.get('.nf-select').appearance, 'none');
+  const selectArrow = rules.get('.nf-select')['background-image'];
+  assert.ok(selectArrow && selectArrow.includes('currentColor'), 'select arrow must follow currentColor');
+  assert.ok(!selectArrow.includes('url('), 'select arrow must not embed a data URI colour');
   assert.equal(rules.get('.nf-input:focus-visible')['outline-offset'], '2px');
 });
 

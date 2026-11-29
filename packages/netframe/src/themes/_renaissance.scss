@@ -81,4 +81,6 @@
   --nf-panel-header-border: 3px double var(--nf-color-border-strong);
   --nf-panel-overflow: visible;
   --nf-corner-content: '';
+
+  @include nf-theme-forced-colors;
 }

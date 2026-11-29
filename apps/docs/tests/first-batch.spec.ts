@@ -193,7 +193,7 @@ test('input-group native form validation, reset, readonly, disabled and separate
   expect(await page.locator('#groups').evaluate((el: HTMLFormElement) => el.checkValidity())).toBe(true);
   await action.click();
   await expect(page.locator('#groups')).toHaveAttribute('data-submitted', 'true');
-  expect(await page.locator('#kind').evaluate((el) => getComputedStyle(el).appearance)).toBe('auto');
+  expect(await page.locator('#kind').evaluate((el) => getComputedStyle(el).appearance)).toBe('none');
   // Structural group rules must not leak into standalone controls.
   expect(await page.locator('#standalone').evaluate((el) => getComputedStyle(el).padding)).toBe(await page.locator('#search').evaluate((el) => getComputedStyle(el).padding));
   await page.locator('#standalone').focus();

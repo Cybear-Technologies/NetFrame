@@ -329,6 +329,51 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-panel-overflow` | `visible` |
 | `--nf-corner-content` | `''` |
 
+### `nf-theme-renaissance`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `Canvas` |
+| `--nf-color-surface` | `Canvas` |
+| `--nf-color-surface-lowest` | `Canvas` |
+| `--nf-color-surface-low` | `Canvas` |
+| `--nf-color-surface-container` | `Canvas` |
+| `--nf-color-surface-high` | `Canvas` |
+| `--nf-color-surface-highest` | `Canvas` |
+| `--nf-color-surface-bright` | `Canvas` |
+| `--nf-color-primary` | `LinkText` |
+| `--nf-color-on-primary` | `Canvas` |
+| `--nf-color-primary-dim` | `LinkText` |
+| `--nf-color-primary-fixed` | `LinkText` |
+| `--nf-color-secondary` | `LinkText` |
+| `--nf-color-on-secondary` | `Canvas` |
+| `--nf-color-secondary-dim` | `LinkText` |
+| `--nf-color-tertiary` | `LinkText` |
+| `--nf-color-on-tertiary` | `Canvas` |
+| `--nf-color-tertiary-dim` | `LinkText` |
+| `--nf-color-success` | `CanvasText` |
+| `--nf-color-warning` | `CanvasText` |
+| `--nf-color-status-warning` | `CanvasText` |
+| `--nf-color-error` | `CanvasText` |
+| `--nf-color-error-container` | `Canvas` |
+| `--nf-color-on-error` | `CanvasText` |
+| `--nf-color-text` | `CanvasText` |
+| `--nf-color-text-muted` | `CanvasText` |
+| `--nf-color-text-subtle` | `CanvasText` |
+| `--nf-color-text-inverse` | `Canvas` |
+| `--nf-color-border` | `CanvasText` |
+| `--nf-color-border-strong` | `CanvasText` |
+| `--nf-color-label` | `CanvasText` |
+| `--nf-color-input-text` | `CanvasText` |
+| `--nf-color-input-border` | `CanvasText` |
+| `--nf-color-input-placeholder` | `GrayText` |
+| `--nf-button-primary-hover` | `Highlight` |
+| `--nf-button-primary-hover-text` | `HighlightText` |
+| `--nf-button-secondary-hover` | `Highlight` |
+| `--nf-button-secondary-hover-text` | `HighlightText` |
+| `--nf-panel-header-surface` | `Canvas` |
+| `--nf-panel-header-border` | `1px solid CanvasText` |
+
 ### `nf-theme-code-rain`
 
 | Token | Value |
@@ -468,3 +513,48 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-panel-header-border` | `1px solid var(--nf-color-border)` |
 | `--nf-panel-overflow` | `visible` |
 | `--nf-tab-selected-surface` | `transparent` |
+
+### `nf-theme-noir`
+
+| Token | Value |
+| --- | --- |
+| `--nf-color-bg` | `Canvas` |
+| `--nf-color-surface` | `Canvas` |
+| `--nf-color-surface-lowest` | `Canvas` |
+| `--nf-color-surface-low` | `Canvas` |
+| `--nf-color-surface-container` | `Canvas` |
+| `--nf-color-surface-high` | `Canvas` |
+| `--nf-color-surface-highest` | `Canvas` |
+| `--nf-color-surface-bright` | `Canvas` |
+| `--nf-color-primary` | `LinkText` |
+| `--nf-color-on-primary` | `Canvas` |
+| `--nf-color-primary-dim` | `LinkText` |
+| `--nf-color-primary-fixed` | `LinkText` |
+| `--nf-color-secondary` | `LinkText` |
+| `--nf-color-on-secondary` | `Canvas` |
+| `--nf-color-secondary-dim` | `LinkText` |
+| `--nf-color-tertiary` | `LinkText` |
+| `--nf-color-on-tertiary` | `Canvas` |
+| `--nf-color-tertiary-dim` | `LinkText` |
+| `--nf-color-success` | `CanvasText` |
+| `--nf-color-warning` | `CanvasText` |
+| `--nf-color-status-warning` | `CanvasText` |
+| `--nf-color-error` | `CanvasText` |
+| `--nf-color-error-container` | `Canvas` |
+| `--nf-color-on-error` | `CanvasText` |
+| `--nf-color-text` | `CanvasText` |
+| `--nf-color-text-muted` | `CanvasText` |
+| `--nf-color-text-subtle` | `CanvasText` |
+| `--nf-color-text-inverse` | `Canvas` |
+| `--nf-color-border` | `CanvasText` |
+| `--nf-color-border-strong` | `CanvasText` |
+| `--nf-color-label` | `CanvasText` |
+| `--nf-color-input-text` | `CanvasText` |
+| `--nf-color-input-border` | `CanvasText` |
+| `--nf-color-input-placeholder` | `GrayText` |
+| `--nf-button-primary-hover` | `Highlight` |
+| `--nf-button-primary-hover-text` | `HighlightText` |
+| `--nf-button-secondary-hover` | `Highlight` |
+| `--nf-button-secondary-hover-text` | `HighlightText` |
+| `--nf-panel-header-surface` | `Canvas` |
+| `--nf-panel-header-border` | `1px solid CanvasText` |

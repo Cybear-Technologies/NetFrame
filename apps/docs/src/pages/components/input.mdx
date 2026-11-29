@@ -77,7 +77,7 @@ Readonly text controls remain focusable and included in submission. Disabled con
 
 Required instructions belong in the label or associated helper text; `required` retains native browser validation. `aria-invalid="true"` and a linked error message describe application errors, but do not replace validation. [Alert error summaries](/components/alert/#form-error-summary) link back to invalid controls.
 
-Keyboard focus uses an explicit outline independently of the control border, including inside attached groups. Selects now retain the native arrow, which adapts to platform themes and forced colors rather than embedding a green SVG.
+Keyboard focus uses an explicit outline independently of the control border, including inside attached groups. Selects keep the native popup and keyboard behaviour, with a square border and a chevron drawn in the current text colour, so the arrow follows the palette and forced colors rather than an embedded SVG.
 
 ## Checkbox & Radio
 
@@ -112,7 +112,7 @@ Keyboard focus uses an explicit outline independently of the control border, inc
 | `nf-helper` | Helper text; link it with `aria-describedby` |
 | `nf-helper-error` | Error helper text |
 | `nf-input` | Text input |
-| `nf-select` | Native select with a platform arrow |
+| `nf-select` | Native select with a themed chevron |
 | `nf-textarea` | Multi-line text input |
 | `nf-input-error` | Error state for an input (same look as `aria-invalid="true"`) |
 | `nf-select-error` | Error state for a select |

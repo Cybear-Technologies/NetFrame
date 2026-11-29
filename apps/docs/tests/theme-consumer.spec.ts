@@ -65,6 +65,12 @@ for (const task of tasks) {
     if (['dashboard', 'reflow', 'themes'].includes(task.id)) await expect(page.locator('.nf-card').first()).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))).toEqual([]);
+    // Audit and interaction phases use independent documents of the identical
+    // original output. Firefox 1572 can crash on native label lookup after axe
+    // has instrumented this document; trace settings do not affect the crash.
+    // Do not skip either phase, change selectors to bypass labels, or repair HTML.
+    await page.reload();
+    await settle(page);
     for (const viewport of [{ width: 320, height: 800 }, { width: 390, height: 800 }, { width: 1440, height: 900 }, { width: 667, height: 320 }]) {
       await page.setViewportSize(viewport);
       expect(await documentOverflow(page), JSON.stringify(viewport)).toBeLessThanOrEqual(1);

@@ -179,7 +179,7 @@ Docs: https://netframe.cybeartech.com/components/input/
 | `nf-label` | Field label; associate it with `for`/`id` |
 | `nf-radio` | Styled radio button |
 | `nf-range` | Range slider |
-| `nf-select` | Native select with a platform arrow |
+| `nf-select` | Native select with a themed chevron |
 | `nf-select-error` | Error state for a select |
 | `nf-textarea` | Multi-line text input |
 | `nf-textarea-error` | Error state for a textarea |
@@ -195,7 +195,7 @@ Docs: https://netframe.cybeartech.com/components/input-group/
 | `nf-input-group` | Joined row of direct input, select, addon, or button children |
 | `nf-input-group-addon` | Bounded, wrapping prefix or suffix; associate meaningful content |
 | `nf-input-group-stacked` | Explicit full-width vertical composition with shared borders |
-| `nf-select` | Native select with a platform arrow |
+| `nf-select` | Native select with a themed chevron |
 
 ## Modal (component)
 

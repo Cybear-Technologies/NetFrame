@@ -110,3 +110,26 @@ Logs: `resume-cross-browser.log`, `firefox-consumer-serial.log`, `firefox-consum
 - [ ] Representative longest-code visual review at actual zoom/on devices.
 - [ ] Physical mobile, native AT, actual zoom/OS scaling and manual text-spacing gates, or explicit maintainer disposition of unavailable manual checks.
 - [ ] Refresh all checks and these records after future fixes; no publishing/pushing/tagging without explicit authorization.
+
+## Resume verification (2026-11-17)
+
+Fixes made in this segment, each with the evidence below:
+
+- **Select arrow regression.** `appearance: none` (needed for WebKit's rounded native border) had also removed the native chevron, while docs and the changelog claimed it was kept. Replaced with a square-border select plus a `currentColor` V chevron drawn by two gradients (no data URI). Docs in `input.mdx`, `input-group.mdx`, the docs class table, and the pending changeset now describe the themed chevron. The released 0.2.4 changelog text is historical and left unchanged.
+- **Stale assertions.** `packages/netframe/test/css.test.mjs` and `apps/docs/tests/first-batch.spec.ts` still expected `appearance: auto` and no select `background-image`. Updated to the intended `none` and the `currentColor` arrow.
+- **Visual baselines.** The 8 `first batch palette` snapshots (default, the six other non-Noir palettes, Noir and Renaissance) differed only inside the select, by 190–270 px each, after the appearance change. Actual and diff images were opened before accepting. The baselines were updated only for that test. Because the select is global, unrelated palettes (default, chiba-city, code-rain, iron-signal, neon-80s, night-city) changed too. Full visual suite: 33 passed.
+
+Verification (all exit codes checked):
+
+| Command | Result | Log |
+| --- | --- | --- |
+| `pnpm --filter netframe run build`, `skills:build`, `@netframe/docs run build` | exit 0 | `/tmp/b*.log` |
+| `pnpm run check` (final) | exit 0; package tests 33/33, Chromium 395 passed | `.theme-evaluation/final-check-resume5.log` |
+| `pnpm --filter @netframe/docs run test:mobile` | 200 passed, 46 desktop-only skipped, exit 0 | `.theme-evaluation/final-mobile-resume5.log` |
+| visual project | 33 passed, exit 0 | `.theme-evaluation/final-visual-resume5.log` |
+| `theme-media` + `theme-consumer`, chromium/firefox/webkit/mobile-chromium/mobile-webkit | 97 passed, exit 0 | `.theme-evaluation/final-media-consumer-5proj-b.log` |
+| full firefox + webkit suites (desktop) | 776 passed, 14 skipped, exit 0 | `.theme-evaluation/final-ff-webkit-full.log` |
+
+Byte checks: `packages/netframe/dist/netframe.css` and `themes.css` match `apps/docs/public/`; `llms-full.txt` matches the built docs output. `git diff --check` is clean.
+
+Still open (not performed here, not claimed): physical iOS/Android devices, VoiceOver/TalkBack/NVDA, actual browser zoom and OS text scaling, manual text-spacing bookmarklet, representative longest-code visual review at real zoom, complete per-variant/state review for each component (`THEME_COMPONENT_COVERAGE.md` rows stay `P`), and cross-model consumer reliability. Automated axe is not complete accessibility certification.
