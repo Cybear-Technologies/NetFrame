@@ -39,6 +39,9 @@ for (const theme of THEMES) {
     await loadFixture(page, `<main><h1>Messages</h1>${alerts}<p id="target">Destination</p>${switchMarkup}${groups}</main>`);
     await page.locator('html').evaluate((el, name) => { el.setAttribute('class', name); }, theme);
     await settle(page);
+    // Theme switches transition colours; scan only after they finish, or axe
+    // measures a blend of the previous theme's colours.
+    await page.waitForFunction(() => document.getAnimations().length === 0);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations).toEqual([]);
     // Borders convey category decoratively; the text conveys its meaning.

@@ -66,6 +66,7 @@
     color: var(--nf-color-primary);
     border-bottom-color: var(--nf-color-primary);
     background-color: var(--nf-tab-selected-surface, color-mix(in srgb, var(--nf-color-primary) 8%, transparent));
+    box-shadow: var(--nf-tab-selected-shadow, none);
   }
 
   &:disabled,

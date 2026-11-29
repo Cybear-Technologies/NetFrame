@@ -23,7 +23,8 @@ for (const scope of ['html', 'body', 'container', 'component']) {
     await expect(input).toHaveCSS('font-family', /system-ui/);
     await expect(page.locator('.nf-card-body')).toHaveCSS('font-family', /system-ui/);
     await expect(page.locator('.nf-card-title')).toHaveCSS('font-family', /Didot/);
-    await expect(primary).toHaveCSS('background-color', 'rgb(229, 177, 0)');
+    await expect(primary).toHaveCSS('background-color', 'rgb(64, 52, 25)');
+    await expect(primary).toHaveCSS('border-top-color', 'rgb(242, 171, 50)');
     await expect(primary).toHaveCSS('box-shadow', 'none');
     await expect(primary).toHaveCSS('clip-path', 'none');
     await expect(page.locator('.nf-card')).toHaveCSS('clip-path', 'none');
@@ -35,10 +36,10 @@ for (const scope of ['html', 'body', 'container', 'component']) {
     await expect(input).toHaveCSS('outline-offset', '2px');
     await input.fill('A long account identifier');
     await input.evaluate((el) => el.setAttribute('aria-invalid', 'true'));
-    await expect(input).toHaveCSS('border-top-color', 'rgb(255, 100, 23)');
+    await expect(input).toHaveCSS('border-top-color', 'rgb(248, 137, 124)');
     await primary.hover();
-    await expect(primary).toHaveCSS('background-color', 'rgb(255, 224, 130)');
-    await expect(primary).toHaveCSS('color', 'rgb(0, 0, 0)');
+    await expect(primary).toHaveCSS('background-color', 'rgb(255, 211, 131)');
+    await expect(primary).toHaveCSS('color', 'rgb(16, 13, 9)');
     expect(await documentOverflow(page)).toBeLessThanOrEqual(1);
     expect(await horizontalOffenders(page)).toEqual([]);
   });

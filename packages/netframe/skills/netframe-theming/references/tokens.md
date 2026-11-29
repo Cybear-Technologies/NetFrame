@@ -290,25 +290,29 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-color-surface-high` | `#282618` |
 | `--nf-color-surface-highest` | `#332f1e` |
 | `--nf-color-surface-bright` | `#3e3928` |
-| `--nf-color-primary` | `#e5b100` |
-| `--nf-color-on-primary` | `#000000` |
+| `--nf-color-primary` | `#f2ab32` |
+| `--nf-color-on-primary` | `#100d09` |
 | `--nf-color-primary-dim` | `#c89800` |
-| `--nf-color-primary-fixed` | `#ffe082` |
-| `--nf-color-secondary` | `#e17676` |
-| `--nf-color-on-secondary` | `#000000` |
+| `--nf-color-primary-fixed` | `#ffd383` |
+| `--nf-color-secondary` | `#d3a875` |
+| `--nf-color-on-secondary` | `#100d09` |
 | `--nf-color-secondary-dim` | `#7a1a1a` |
 | `--nf-color-tertiary` | `#e0d8b8` |
-| `--nf-color-on-tertiary` | `#000000` |
+| `--nf-color-on-tertiary` | `#100d09` |
 | `--nf-color-tertiary-dim` | `#c8c098` |
-| `--nf-color-error` | `#ff6417` |
+| `--nf-color-error` | `#f8897c` |
 | `--nf-color-error-container` | `#5a1400` |
-| `--nf-color-on-error` | `#000000` |
+| `--nf-color-on-error` | `#100d09` |
+| `--nf-color-warning` | `#ff9641` |
+| `--nf-color-status-warning` | `var(--nf-color-warning)` |
+| `--nf-color-success` | `#b9ce70` |
+| `--nf-color-info` | `#76c9c1` |
 | `--nf-color-text` | `#e8e0cc` |
-| `--nf-color-text-muted` | `#c0b080` |
-| `--nf-color-text-subtle` | `#b09a70` |
-| `--nf-color-text-inverse` | `#000000` |
+| `--nf-color-text-muted` | `#c5b89a` |
+| `--nf-color-text-subtle` | `#b6a788` |
+| `--nf-color-text-inverse` | `#100d09` |
 | `--nf-color-border` | `#2c2618` |
-| `--nf-color-border-strong` | `#5a4820` |
+| `--nf-color-border-strong` | `#a18a5b` |
 | `--nf-font-display` | `'Didot', 'Palatino Linotype', 'Book Antiqua', 'Palatino', Georgia, serif` |
 | `--nf-font-interface` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
 | `--nf-font-control-heading` | `system-ui, -apple-system, 'Segoe UI', sans-serif` |
@@ -318,16 +322,26 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-pressed-offset` | `1px` |
 | `--nf-color-label` | `var(--nf-color-text-muted)` |
 | `--nf-color-input-text` | `var(--nf-color-text)` |
-| `--nf-color-input-border` | `var(--nf-color-text-subtle)` |
+| `--nf-color-input-border` | `var(--nf-color-border-strong)` |
 | `--nf-color-input-placeholder` | `var(--nf-color-text-muted)` |
+| `--nf-tab-selected-surface` | `color-mix(in srgb, var(--nf-color-primary) 12%, transparent)` |
 | `--nf-button-primary-hover` | `var(--nf-color-primary-fixed)` |
 | `--nf-button-primary-hover-text` | `var(--nf-color-on-primary)` |
-| `--nf-button-secondary-hover` | `var(--nf-color-secondary)` |
-| `--nf-button-secondary-hover-text` | `var(--nf-color-on-secondary)` |
-| `--nf-panel-header-surface` | `var(--nf-color-surface-container)` |
-| `--nf-panel-header-border` | `3px double var(--nf-color-border-strong)` |
+| `--nf-button-secondary-hover` | `var(--nf-color-surface-high)` |
+| `--nf-button-secondary-hover-text` | `var(--nf-color-primary-fixed)` |
+| `--nf-panel-header-surface` | `var(--nf-color-surface-lowest)` |
+| `--nf-panel-header-border` | `1px solid var(--nf-color-border-strong)` |
 | `--nf-panel-overflow` | `visible` |
 | `--nf-corner-content` | `''` |
+| `--nf-button-primary-bg` | `#403419` |
+| `--nf-button-primary-text` | `var(--nf-color-primary-fixed)` |
+| `--nf-button-primary-border` | `var(--nf-color-primary)` |
+| `--nf-button-secondary-bg` | `var(--nf-color-surface-container)` |
+| `--nf-button-secondary-text` | `var(--nf-color-text)` |
+| `--nf-button-secondary-border` | `var(--nf-color-border-strong)` |
+| `--nf-button-secondary-hover-border` | `var(--nf-color-secondary)` |
+| `--nf-tab-selected-shadow` | `inset 0 0 0 1px var(--nf-color-primary)` |
+| `--nf-focus-ring-color` | `var(--nf-color-tertiary)` |
 
 ### `nf-theme-renaissance`
 
@@ -373,6 +387,20 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-button-secondary-hover-text` | `HighlightText` |
 | `--nf-panel-header-surface` | `Canvas` |
 | `--nf-panel-header-border` | `1px solid CanvasText` |
+
+### `nf-theme-renaissance`
+
+| Token | Value |
+| --- | --- |
+| `--nf-button-primary-bg` | `Canvas` |
+| `--nf-button-primary-text` | `CanvasText` |
+| `--nf-button-primary-border` | `CanvasText` |
+| `--nf-button-secondary-bg` | `Canvas` |
+| `--nf-button-secondary-text` | `CanvasText` |
+| `--nf-button-secondary-border` | `CanvasText` |
+| `--nf-button-secondary-hover-border` | `CanvasText` |
+| `--nf-tab-selected-shadow` | `none` |
+| `--nf-focus-ring-color` | `Highlight` |
 
 ### `nf-theme-code-rain`
 

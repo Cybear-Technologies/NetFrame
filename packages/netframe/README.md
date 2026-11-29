@@ -35,8 +35,9 @@ Available alternate classes: `nf-theme-night-city`, `nf-theme-chiba-city`,
 `nf-theme-neon-80s`, `nf-theme-renaissance`, `nf-theme-code-rain`,
 `nf-theme-iron-signal`, `nf-theme-noir`. Remove the class to restore the default palette.
 
-Themes change component treatments as well as colors. Renaissance retains its gold,
-crimson and parchment palette with serif display headings and angular framing.
+Themes change component treatments as well as colors. Renaissance uses amber
+selection, bronze control edges and parchment text with serif display headings and
+angular framing.
 Noir pairs smoked surfaces with antique brass, ivory and mineral blue, square
 controls and selected-tab underlines. Both use system sans-serif interface text
 and platform serif display stacks; no additional serif font is downloaded.

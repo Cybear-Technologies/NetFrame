@@ -78,6 +78,7 @@ Commands/logs under `.theme-evaluation/`:
 | Focused Firefox + desktop WebKit | exit 1: 65 passed, 3 Firefox page crashes | `resume-cross-browser.log` |
 | Latest Firefox + WebKit consumers, one worker | exit 1: 7 passed, same 3 Firefox crashes | `expanded-final-consumer-desktop.log` |
 | Isolated Firefox settings with browser debug | exit 1: content process signal 11 | `firefox-consumer-debug.log` |
+| Theme specs (consumer, layout, media, code, Noir, Renaissance, foundation) on desktop Firefox + WebKit, rerun on final commit | exit 0: 168 passed, no Firefox crashes | `finish-cross-browser.log` |
 | Packed CSS = public CSS = production CSS; production llms-full = public llms-full | byte-equal, exit 0 | command recorded in evaluation record |
 | `git diff --check` | exit 0 | rerun before handoff |
 

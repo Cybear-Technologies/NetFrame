@@ -506,7 +506,7 @@ hr {
   outline: none;
 }
 .nf-button:focus-visible {
-  outline: 2px solid var(--nf-color-primary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-primary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-primary) 20%, transparent);
 }
@@ -517,9 +517,9 @@ hr {
 }
 
 .nf-button-primary {
-  background-color: var(--nf-color-primary);
-  color: var(--nf-color-on-primary);
-  border-color: var(--nf-color-primary);
+  background-color: var(--nf-button-primary-bg, var(--nf-color-primary));
+  color: var(--nf-button-primary-text, var(--nf-color-on-primary));
+  border-color: var(--nf-button-primary-border, var(--nf-color-primary));
   box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-primary));
 }
 .nf-button-primary:hover {
@@ -545,15 +545,15 @@ hr {
 }
 
 .nf-button-secondary {
-  background-color: var(--nf-color-secondary);
-  color: var(--nf-color-on-secondary);
-  border-color: var(--nf-color-secondary);
+  background-color: var(--nf-button-secondary-bg, var(--nf-color-secondary));
+  color: var(--nf-button-secondary-text, var(--nf-color-on-secondary));
+  border-color: var(--nf-button-secondary-border, var(--nf-color-secondary));
   box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-secondary));
 }
 .nf-button-secondary:hover {
   background-color: var(--nf-button-secondary-hover, var(--nf-color-tertiary));
   color: var(--nf-button-secondary-hover-text, var(--nf-color-on-tertiary));
-  border-color: var(--nf-button-secondary-hover, var(--nf-color-tertiary));
+  border-color: var(--nf-button-secondary-hover-border, var(--nf-button-secondary-hover, var(--nf-color-tertiary)));
   box-shadow: var(--nf-button-shadow, 4px 4px 0px 0px var(--nf-color-tertiary));
 }
 .nf-button-secondary:active {
@@ -684,7 +684,7 @@ hr {
 .nf-input:focus-visible,
 .nf-select:focus-visible,
 .nf-textarea:focus-visible {
-  outline: 2px solid var(--nf-color-tertiary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-tertiary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-tertiary) 20%, transparent);
 }
@@ -1444,7 +1444,7 @@ hr {
   outline: none;
 }
 .nf-tag-close:focus-visible {
-  outline: 2px solid var(--nf-color-tertiary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-tertiary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-tertiary) 20%, transparent);
 }
@@ -1565,7 +1565,7 @@ hr {
   outline: none;
 }
 .nf-modal:focus-visible {
-  outline: 2px solid var(--nf-color-primary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-primary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-primary) 20%, transparent);
 }
@@ -1632,7 +1632,7 @@ hr {
   outline: none;
 }
 .nf-modal-close:focus-visible {
-  outline: 2px solid var(--nf-color-primary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-primary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-primary) 20%, transparent);
 }
@@ -2159,7 +2159,7 @@ hr {
   outline: none;
 }
 .nf-tab:focus-visible {
-  outline: 2px solid var(--nf-color-primary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-primary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-primary) 20%, transparent);
 }
@@ -2171,6 +2171,7 @@ hr {
   color: var(--nf-color-primary);
   border-bottom-color: var(--nf-color-primary);
   background-color: var(--nf-tab-selected-surface, color-mix(in srgb, var(--nf-color-primary) 8%, transparent));
+  box-shadow: var(--nf-tab-selected-shadow, none);
 }
 .nf-tab:disabled, .nf-tab[aria-disabled=true] {
   opacity: 0.4;
@@ -2364,7 +2365,7 @@ hr {
   outline: none;
 }
 .nf-page-link:focus-visible {
-  outline: 2px solid var(--nf-color-primary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-primary));
   outline-offset: 0px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-primary) 20%, transparent);
 }
@@ -2595,7 +2596,7 @@ hr {
   outline: none;
 }
 .nf-alert-close:focus-visible {
-  outline: 2px solid var(--nf-color-tertiary);
+  outline: 2px solid var(--nf-focus-ring-color, var(--nf-color-tertiary));
   outline-offset: 2px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--nf-color-tertiary) 20%, transparent);
 }

@@ -165,9 +165,9 @@ RetroWave synthpop. Heavier scanlines. Grid-burst aesthetic. The decade that inv
 
 ### `nf-theme-renaissance`
 
-> Augmented Gold `#E5B100` · Renaissance Crimson `#E17676` · Warm Parchment `#E0D8B8`
+> Amber `#F2AB32` · Bronze `#D3A875` · Warm Parchment `#E0D8B8`
 
-Renaissance pairs gold and ink with fine double rules and selective angular framing. Platform serif display headings, calm sans-serif controls and quiet shadows retain its original gold, crimson and parchment palette.
+Renaissance pairs warm ink with amber selection, bronze control edges and thin chamfered framing. Platform serif display headings, compact sans-serif controls and quiet shadows keep its parchment text and dark title rails.
 
 ---
 
