@@ -100,8 +100,8 @@
   @include nf-focus-ring-inset(var(--nf-color-tertiary));
 
   &:hover {
-    background-color: color-mix(in srgb, var(--nf-color-primary) 8%, transparent);
-    color: var(--nf-color-primary);
+    background-color: var(--nf-dropdown-item-hover-bg, color-mix(in srgb, var(--nf-color-primary) 8%, transparent));
+    color: var(--nf-dropdown-item-hover-text, var(--nf-color-primary));
   }
 
   &:active {

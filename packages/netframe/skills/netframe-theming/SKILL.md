@@ -53,7 +53,7 @@ Typography tokens are `--nf-font-display`, `--nf-font-body`, `--nf-font-mono`, `
 
 ## Gotchas
 
-- Themes change component styling as well as colors. Renaissance uses angular gold framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
+- Themes change component styling as well as colors. Renaissance uses amber selection, bronze control edges and angular framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
 - Optional hooks include `--nf-font-interface`, `--nf-panel-shadow`, `--nf-button-shadow`, `--nf-pressed-offset`, `--nf-color-success` and `--nf-color-status-warning`. Keep semantic states distinct from decorative accents. Explicit effect utilities remain opt-in.
 - Nested named themes restore compiled base fonts/borders before applying their own overrides. Set custom fonts on the nested theme or change `--nf-default-font-display`; standalone root font overrides remain supported. System serif stacks use installed platform fonts, not a bundled serif.
 - Keep native select accessibility; platform popups cannot be completely themed.

@@ -98,7 +98,7 @@ Typography tokens are `--nf-font-display`, `--nf-font-body`, `--nf-font-mono`, `
 
 ## Gotchas
 
-- Themes change component styling as well as colors. Renaissance uses angular gold framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
+- Themes change component styling as well as colors. Renaissance uses amber selection, bronze control edges and angular framing; Noir uses rectangular smoked panels, brass actions and mineral-blue accents. Both keep square switches, serif display headings and calm sans-serif controls. Use existing component markup, not invented theme-specific component classes.
 - Optional hooks include `--nf-font-interface`, `--nf-panel-shadow`, `--nf-button-shadow`, `--nf-pressed-offset`, `--nf-color-success` and `--nf-color-status-warning`. Keep semantic states distinct from decorative accents. Explicit effect utilities remain opt-in.
 - Nested named themes restore compiled base fonts/borders before applying their own overrides. Set custom fonts on the nested theme or change `--nf-default-font-display`; standalone root font overrides remain supported. System serif stacks use installed platform fonts, not a bundled serif.
 - Keep native select accessibility; platform popups cannot be completely themed.
@@ -477,7 +477,7 @@ Docs: https://netframe.cybeartech.com/components/table/
 | `nf-badge` | Base — required on all badges |
 | `nf-button` | Base — required on all buttons |
 | `nf-table` | Table element — full width, collapsed borders |
-| `nf-table-row-active` | Green left border accent — selected row |
+| `nf-table-row-active` | Primary-role left border accent — selected row |
 | `nf-table-row-danger` | Error left border accent — critical row |
 | `nf-table-sort` | Header button — optional sorting controller uses `aria-sort` on its `<th>` |
 | `nf-table-striped` | Alternates even row background |
@@ -495,7 +495,7 @@ Docs: https://netframe.cybeartech.com/components/tabs/
 | `nf-tab-list` | Horizontal row of tab buttons |
 | `nf-tab-panel` | Content panel — hide inactive panels with `hidden` |
 | `nf-tabs` | Outer wrapper |
-| `nf-tabs-secondary` | Secondary magenta active underline |
+| `nf-tabs-secondary` | Secondary-role active underline |
 
 ## Tag (component)
 
@@ -505,9 +505,9 @@ Docs: https://netframe.cybeartech.com/components/tag/
 | --- | --- |
 | `nf-tag` | Base chip — neutral border and background |
 | `nf-tag-close` | `×` button inside the tag — renders via `::before` |
-| `nf-tag-primary` | Primary green tint + border |
-| `nf-tag-secondary` | Secondary magenta tint + border |
-| `nf-tag-tertiary` | Tertiary purple tint + border |
+| `nf-tag-primary` | Primary-role tint + border |
+| `nf-tag-secondary` | Secondary-role tint + border |
+| `nf-tag-tertiary` | Tertiary-role tint + border |
 
 ## Toast (component)
 
@@ -985,6 +985,20 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-button-secondary-hover-border` | `var(--nf-color-secondary)` |
 | `--nf-tab-selected-shadow` | `inset 0 0 0 1px var(--nf-color-primary)` |
 | `--nf-focus-ring-color` | `var(--nf-color-tertiary)` |
+| `--nf-badge-primary-bg` | `#403419` |
+| `--nf-badge-primary-text` | `var(--nf-color-primary-fixed)` |
+| `--nf-badge-primary-border` | `var(--nf-color-primary)` |
+| `--nf-badge-secondary-bg` | `var(--nf-color-surface-container)` |
+| `--nf-badge-secondary-text` | `var(--nf-color-secondary)` |
+| `--nf-badge-secondary-border` | `var(--nf-color-secondary)` |
+| `--nf-badge-tertiary-bg` | `var(--nf-color-surface-container)` |
+| `--nf-badge-tertiary-text` | `var(--nf-color-tertiary)` |
+| `--nf-badge-tertiary-border` | `var(--nf-color-tertiary)` |
+| `--nf-badge-error-bg` | `var(--nf-color-error-container)` |
+| `--nf-badge-error-text` | `var(--nf-color-error)` |
+| `--nf-badge-error-border` | `var(--nf-color-error)` |
+| `--nf-dropdown-item-hover-bg` | `#403419` |
+| `--nf-dropdown-item-hover-text` | `var(--nf-color-primary-fixed)` |
 
 ### `nf-theme-renaissance`
 
@@ -1044,6 +1058,20 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-button-secondary-hover-border` | `CanvasText` |
 | `--nf-tab-selected-shadow` | `none` |
 | `--nf-focus-ring-color` | `Highlight` |
+| `--nf-badge-primary-bg` | `Canvas` |
+| `--nf-badge-primary-text` | `CanvasText` |
+| `--nf-badge-primary-border` | `CanvasText` |
+| `--nf-badge-secondary-bg` | `Canvas` |
+| `--nf-badge-secondary-text` | `CanvasText` |
+| `--nf-badge-secondary-border` | `CanvasText` |
+| `--nf-badge-tertiary-bg` | `Canvas` |
+| `--nf-badge-tertiary-text` | `CanvasText` |
+| `--nf-badge-tertiary-border` | `CanvasText` |
+| `--nf-badge-error-bg` | `Canvas` |
+| `--nf-badge-error-text` | `CanvasText` |
+| `--nf-badge-error-border` | `CanvasText` |
+| `--nf-dropdown-item-hover-bg` | `Highlight` |
+| `--nf-dropdown-item-hover-text` | `HighlightText` |
 
 ### `nf-theme-code-rain`
 

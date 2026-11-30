@@ -22,7 +22,7 @@
   &[hidden] { display: none; }
 }
 
-.nf-alert-info    { border-inline-start-color: var(--nf-color-tertiary); }
+.nf-alert-info    { border-inline-start-color: var(--nf-color-info, var(--nf-color-tertiary)); }
 .nf-alert-success { border-inline-start-color: var(--nf-color-success, var(--nf-color-primary)); }
 .nf-alert-warning { border-inline-start-color: var(--nf-color-status-warning, var(--nf-color-secondary)); }
 .nf-alert-error   { border-inline-start-color: var(--nf-color-error); }

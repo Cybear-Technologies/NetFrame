@@ -60,7 +60,7 @@
 .nf-toast-success { border-left-color: var(--nf-color-success, var(--nf-color-primary)); }
 .nf-toast-error   { border-left-color: var(--nf-color-error); }
 .nf-toast-warning { border-left-color: var(--nf-color-status-warning, var(--nf-color-secondary)); }
-.nf-toast-info    { border-left-color: var(--nf-color-tertiary); }
+.nf-toast-info    { border-left-color: var(--nf-color-info, var(--nf-color-tertiary)); }
 
 // ---------------------------------------------------------------------------
 // Inner layout

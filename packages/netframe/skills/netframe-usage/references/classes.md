@@ -302,7 +302,7 @@ Docs: https://netframe.cybeartech.com/components/table/
 | `nf-badge` | Base — required on all badges |
 | `nf-button` | Base — required on all buttons |
 | `nf-table` | Table element — full width, collapsed borders |
-| `nf-table-row-active` | Green left border accent — selected row |
+| `nf-table-row-active` | Primary-role left border accent — selected row |
 | `nf-table-row-danger` | Error left border accent — critical row |
 | `nf-table-sort` | Header button — optional sorting controller uses `aria-sort` on its `<th>` |
 | `nf-table-striped` | Alternates even row background |
@@ -320,7 +320,7 @@ Docs: https://netframe.cybeartech.com/components/tabs/
 | `nf-tab-list` | Horizontal row of tab buttons |
 | `nf-tab-panel` | Content panel — hide inactive panels with `hidden` |
 | `nf-tabs` | Outer wrapper |
-| `nf-tabs-secondary` | Secondary magenta active underline |
+| `nf-tabs-secondary` | Secondary-role active underline |
 
 ## Tag (component)
 
@@ -330,9 +330,9 @@ Docs: https://netframe.cybeartech.com/components/tag/
 | --- | --- |
 | `nf-tag` | Base chip — neutral border and background |
 | `nf-tag-close` | `×` button inside the tag — renders via `::before` |
-| `nf-tag-primary` | Primary green tint + border |
-| `nf-tag-secondary` | Secondary magenta tint + border |
-| `nf-tag-tertiary` | Tertiary purple tint + border |
+| `nf-tag-primary` | Primary-role tint + border |
+| `nf-tag-secondary` | Secondary-role tint + border |
+| `nf-tag-tertiary` | Tertiary-role tint + border |
 
 ## Toast (component)
 
