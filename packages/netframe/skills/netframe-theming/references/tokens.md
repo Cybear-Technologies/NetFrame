@@ -50,6 +50,56 @@ Default values on `:root`. Override any token with plain CSS; no rebuild.
 | `--nf-color-text-inverse` | `#000000` |
 | `--nf-color-border` | `#3b4b35` |
 | `--nf-color-border-strong` | `#84967c` |
+| `--nf-color-bg` | `Canvas` |
+| `--nf-color-surface` | `Canvas` |
+| `--nf-color-surface-lowest` | `Canvas` |
+| `--nf-color-surface-low` | `Canvas` |
+| `--nf-color-surface-container` | `Canvas` |
+| `--nf-color-surface-high` | `Canvas` |
+| `--nf-color-surface-highest` | `Canvas` |
+| `--nf-color-surface-bright` | `Canvas` |
+| `--nf-color-primary` | `LinkText` |
+| `--nf-color-on-primary` | `Canvas` |
+| `--nf-color-primary-dim` | `LinkText` |
+| `--nf-color-primary-fixed` | `LinkText` |
+| `--nf-color-secondary` | `LinkText` |
+| `--nf-color-on-secondary` | `Canvas` |
+| `--nf-color-secondary-dim` | `LinkText` |
+| `--nf-color-tertiary` | `LinkText` |
+| `--nf-color-on-tertiary` | `Canvas` |
+| `--nf-color-tertiary-dim` | `LinkText` |
+| `--nf-color-success` | `CanvasText` |
+| `--nf-color-warning` | `CanvasText` |
+| `--nf-color-status-warning` | `CanvasText` |
+| `--nf-color-error` | `CanvasText` |
+| `--nf-color-error-container` | `Canvas` |
+| `--nf-color-on-error` | `CanvasText` |
+| `--nf-color-text` | `CanvasText` |
+| `--nf-color-text-muted` | `CanvasText` |
+| `--nf-color-text-subtle` | `CanvasText` |
+| `--nf-color-text-inverse` | `Canvas` |
+| `--nf-color-border` | `CanvasText` |
+| `--nf-color-border-strong` | `CanvasText` |
+| `--nf-color-label` | `CanvasText` |
+| `--nf-color-input-text` | `CanvasText` |
+| `--nf-color-input-border` | `CanvasText` |
+| `--nf-color-input-placeholder` | `GrayText` |
+
+## button
+
+| Token | Default |
+| --- | --- |
+| `--nf-button-primary-hover` | `Highlight` |
+| `--nf-button-primary-hover-text` | `HighlightText` |
+| `--nf-button-secondary-hover` | `Highlight` |
+| `--nf-button-secondary-hover-text` | `HighlightText` |
+
+## panel
+
+| Token | Default |
+| --- | --- |
+| `--nf-panel-header-surface` | `Canvas` |
+| `--nf-panel-header-border` | `1px solid CanvasText` |
 
 ## font
 
@@ -541,6 +591,7 @@ Apply one class to `<html>` (or any container). Each overrides the tokens listed
 | `--nf-color-warning` | `#d4ae69` |
 | `--nf-color-status-warning` | `var(--nf-color-warning)` |
 | `--nf-color-error` | `#da8e80` |
+| `--nf-color-info` | `#91a9ad` |
 | `--nf-color-error-container` | `#482721` |
 | `--nf-color-on-error` | `#10100f` |
 | `--nf-color-text` | `#e8e1d2` |

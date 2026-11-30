@@ -66,9 +66,14 @@ $nf-colors: (
 // Emit as CSS custom properties
 // ---------------------------------------------------------------------------
 
+// Forced-colors mapping mirrors the themed palettes (see themes/_treatment.scss),
+// so static contrast checks see system colours, not the authored green/pink/violet.
+@use '../themes/treatment' as treatment;
+
 :root {
   --nf-default-color-warning: #{map.get($nf-colors, 'warning')};
   @each $name, $value in $nf-colors {
     --nf-color-#{$name}: #{$value};
   }
+  @include treatment.nf-theme-forced-colors;
 }

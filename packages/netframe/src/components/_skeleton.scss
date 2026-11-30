@@ -21,6 +21,12 @@
   background-size: 200% 100%;
   background-repeat: no-repeat;
   animation: nf-shimmer 1.5s var(--nf-ease-default) infinite;
+
+  // Forced colors drop the shimmer and fill, leaving nothing to see. Keep a system-colour edge.
+  @media (forced-colors: active) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
 }
 
 // ---------------------------------------------------------------------------
