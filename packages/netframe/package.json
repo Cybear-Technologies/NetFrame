@@ -71,10 +71,10 @@
     "test": "tsx scripts/build.ts && node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "autoprefixer": "^10.6.2",
+    "@types/node": "^26.6.11",
+    "autoprefixer": "^10.7.0",
     "cssnano": "^9.9.0",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "sass": "^1.108.2",
     "stylelint": "^18.0.0",
     "stylelint-config-standard-scss": "^18.0.0",
