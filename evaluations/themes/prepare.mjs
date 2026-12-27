@@ -16,9 +16,11 @@ export function prepareConsumer() {
   fs.mkdirSync(ARTIFACTS, { recursive: true });
   const consumer = fs.mkdtempSync(path.join(os.tmpdir(), 'netframe-theme-consumer-'));
   try {
-    const packed = JSON.parse(execFileSync('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', consumer], {
+    // npm <=11 prints an array; npm 12 prints an object keyed by package name.
+    const parsed = JSON.parse(execFileSync('npm', ['pack', '--json', '--ignore-scripts', '--pack-destination', consumer], {
       cwd: path.join(REPO, 'packages/netframe'), encoding: 'utf8',
-    }))[0];
+    }));
+    const packed = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
     const tarball = path.join(consumer, packed.filename);
     fs.writeFileSync(path.join(consumer, 'package.json'), JSON.stringify({ name: 'netframe-theme-consumer', private: true, dependencies: { netframe: `file:./${packed.filename}` } }, null, 2));
     execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: consumer, encoding: 'utf8' });

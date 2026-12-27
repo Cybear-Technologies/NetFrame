@@ -15,15 +15,15 @@
     "test:visual:update": "playwright test --project=visual --update-snapshots"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/mdx": "^8.2.1",
     "@phosphor-icons/web": "^2.1.1",
-    "astro": "^7.4.12",
+    "astro": "^7.5.3",
     "netframe": "workspace:*"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   }
