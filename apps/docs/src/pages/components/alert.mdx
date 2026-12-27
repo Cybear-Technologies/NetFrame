@@ -15,7 +15,7 @@ Persistent in-page messages, never auto-dismissed. Hard-edged status rails share
 
 Static callouts have **no live-region role**. The optional controller below reveals the close button only after initialization. Each `data-alert-demo` requires a surviving `data-alert-return` focus target; choose a logical next control in your application. No focus moves when the notice appears or when dismissal happens while focus is elsewhere. Native `disabled` suppresses activation; `aria-disabled` alone needs the controller's guard.
 
-<ComponentDemo stacked title="Dismissible maintenance notice" code={`<section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
+<ComponentDemo stacked title="Dismissible maintenance notice" code={`<section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--nf-space-3)">
     <div class="nf-alert nf-alert-warning" data-alert>
       <span class="nf-alert-icon" aria-hidden="true">!</span>
       <div class="nf-alert-content">
@@ -30,7 +30,7 @@ Static callouts have **no live-region role**. The optional controller below reve
     </div>
     <button class="nf-button nf-button-ghost" type="button" data-alert-return>Continue working</button>
   </section>`}>
-  <section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%">
+  <section data-alert-demo aria-label="Persistent maintenance notice" style="min-width:0;max-width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--nf-space-3)">
     <div class="nf-alert nf-alert-warning" data-alert>
       <span class="nf-alert-icon" aria-hidden="true">!</span>
       <div class="nf-alert-content">
