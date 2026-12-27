@@ -1,11 +1,29 @@
 # netframe
 
+## 0.3.0
+
+### Minor Changes
+
+- [#109](https://github.com/Cybear-Technologies/NetFrame/pull/109) [`3eeb586`](https://github.com/Cybear-Technologies/NetFrame/commit/3eeb586ae4b1fb4ca7f7c8a4c012ee679b1b908e) Thanks [@JacksonChandler](https://github.com/JacksonChandler)! - Add backward-compatible component treatment hooks for interface typography, borders, shadows, pressed feedback, field colors, semantic status indicators, selected surfaces and decorative framing. Preserve explicit effect utilities and existing Sass mixins.
+
+  Add Noir with smoked surfaces, antique brass, mineral-blue accents, ivory fields and distinct semantic status colors. Support nested theme typography and register Noir in documentation selectors and consumer references.
+
+  Refine Renaissance with serif display headings, sans-serif controls, fine section rules, quiet depth, angular decorative corners and same-family action feedback while retaining its signature palette and correcting subtle-label contrast.
+
+  Improve enlarged-text reflow in overlapping avatar groups, labeled dividers and block-spinner labels. Keep documentation examples and their copied code usable in narrow containers without hiding page overflow.
+
+  Selects replace WebKit's rounded native border with a square border and a `currentColor` chevron, keeping the native popup and keyboard behaviour. The select's hard-coded green arrow stays removed.
+
+- [#109](https://github.com/Cybear-Technologies/NetFrame/pull/109) [`5d505d0`](https://github.com/Cybear-Technologies/NetFrame/commit/5d505d0672a9f6d49e3342b2b33e80bae04da543) Thanks [@JacksonChandler](https://github.com/JacksonChandler)! - Redesign the Renaissance theme's controls after the menus of _Deus Ex: Human Revolution_: warm near-black surfaces, amber selection, bronze control edges and dark title rails. Primary buttons use a shallow amber-tinted fill with an amber edge that brightens on interaction; secondary buttons use dark fills with bronze boundaries; selected tabs get an amber tint and perimeter; keyboard focus is ivory so it reads apart from selection.
+
+  Renaissance colours change: primary `#F2AB32`, secondary `#D3A875`, and semantic status colours for error, warning, success and info. The new hooks `--nf-button-primary-bg`, `--nf-button-primary-text`, `--nf-button-primary-border`, `--nf-button-secondary-bg`, `--nf-button-secondary-text`, `--nf-button-secondary-border`, `--nf-button-secondary-hover-border`, `--nf-tab-selected-shadow` and `--nf-focus-ring-color` are additive and fall back to the previous component values. Nested unrelated themes reset them.
+
 ## 0.2.4
 
 ### Changes
 
 - Mobile and narrow-container hardening for existing components, plus an accessible, responsive docs site. No class, token or Sass path was renamed or removed.
-  
+
   - **Wrapping instead of overflow.** Long labels and unbroken identifiers now break inside buttons, tags, badges, card titles and bodies, form labels and helper text, checkbox and radio labels, accordion triggers and bodies, tab panels, breadcrumb links, dropdown items, modal and drawer titles and bodies, and toasts. `.nf-button`, `.nf-tag` and `.nf-badge` no longer force `white-space: nowrap`; they wrap only when the container is narrower than the label.
   - **Groups wrap.** Card headers and footers, modal footers and drawer footers use `flex-wrap`, so several actions fit a narrow card or phone.
   - **Touch targets.** Under `pointer: coarse`, buttons, icon buttons, tabs, page links, dropdown items, accordion triggers, breadcrumb links, checkbox/radio rows, the range slider, and the modal and toast close buttons grow to about 44px. Mouse layouts are unchanged. This is a visible change on touch devices.
@@ -16,17 +34,18 @@
   - **Docs site (not part of the package):** copyable snippets keep their indentation (MDX had flattened one level on every page), inline code stays whole on one line, the landing title never wraps, the phone top bar no longer shows a bare page name next to MENU, and the sidebar brand reads "BY CYBEAR TECHNOLOGIES"; mobile drawer navigation (inert when closed, focus trap, Escape, scroll lock, skip link, `aria-current`), responsive top bar, landing page, prose, demos and token tables; new responsive, mobile, touch-target, accessibility-state and visual test suites.
 
 - Add persistent alerts, native checkbox switches, and attached input groups with an explicit stacked layout. Include accessible live documentation, native form examples, and generated agent references.
-  
+
   Restore visible keyboard focus for text controls, distinguish readonly fields from disabled fields, and replace the select's hard-coded green arrow with its theme-compatible native arrow. Existing classes, Sass entry points, exports, and runtime-free consumption are preserved.
 
 - Keep drawer footer actions reachable on short screens with a scrollable panel and sticky header. Update the documented tabs controller to keep the selected tab visible after font loading and container resizing.
 
 - Fix closable tag documentation alignment by avoiding MDX paragraph wrappers and run the displayed optional dismissal controller in the live demo. Preserve logical keyboard focus on removal, add visible close-button focus and disabled states, and keep close controls non-shrinking with 44px coarse-pointer targets.
 
-- ---
-  ---
-  
-  Fix the left-positioned tooltip documentation example so HOVER_ME remains on one line across all palettes, including Iron Signal. Give side-positioned previews full width and use bounded token-based spacing without disabling normal button-label wrapping. Keep the right tooltip inside narrow viewports in wider-font palettes as well.
+---
+
+---
+
+Fix the left-positioned tooltip documentation example so HOVER_ME remains on one line across all palettes, including Iron Signal. Give side-positioned previews full width and use bounded token-based spacing without disabling normal button-label wrapping. Keep the right tooltip inside narrow viewports in wider-font palettes as well.
 
 ## 0.2.2
 
