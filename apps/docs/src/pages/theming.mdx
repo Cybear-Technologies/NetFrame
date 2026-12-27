@@ -26,6 +26,8 @@ No named class means the default palette. Replace the previous class when switch
 
 Named themes can be nested. A nested boundary restores the compiled base font families, border widths and default warning color before applying its own choices, preventing an outer serif or heavy border from leaking inward. Explicit overrides on the nested theme still win. `--nf-default-font-*`, `--nf-default-border-*` and `--nf-default-color-warning` expose those compiled defaults (including Sass configuration). A standalone theme still inherits consumer root overrides for fonts it does not replace.
 
+Compositions that combine several components, such as the [device inventory recipe](/recipes/device-inventory/), show how the theme's tokens and treatments carry through a real layout.
+
 The docs shell quiets incidental CRT, grids and hero glitches under Renaissance and Noir. Explicit effect utilities remain demonstrable on their documentation pages and are not globally disabled by either package theme.
 
 ## Override the palette

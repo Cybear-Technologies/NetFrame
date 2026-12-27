@@ -1,0 +1,296 @@
+---
+layout: '../../layouts/DocsLayout.astro'
+title: 'Device inventory'
+description: 'A composed inventory example: selectable device list, status readout, segmented load meter, slot grid and inline confirmation, built only from NetFrame classes.'
+---
+
+import ComponentDemo from '../../components/ComponentDemo.astro';
+
+# Device inventory
+
+A recipe, not a new component. It composes existing NetFrame classes with a small scoped `<style>` block for the parts the library does not yet ship: the selectable list, the segmented load meter and the slot grid. Selection uses native radio buttons and the confirmation uses `<details>`, so the example needs no JavaScript.
+
+Layout: the device list sits beside the selected device's detail on wide screens and stacks above it on phones. Every control keeps its keyboard focus ring and labelled state.
+
+export const css = `.inv {
+  position: relative;
+  display: grid;
+  gap: var(--nf-space-4);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 44rem;
+  width: 100%;
+}
+.inv-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  opacity: 0;
+}
+.inv-row {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nf-space-2) var(--nf-space-3);
+  padding: var(--nf-space-3);
+  border: var(--nf-border-control, 1px) solid var(--nf-color-border-strong);
+  cursor: crosshair;
+  min-width: 0;
+}
+.inv-row:hover {
+  border-color: var(--nf-color-primary);
+}
+.inv-radio:checked + .inv-row {
+  border-color: var(--nf-color-primary);
+  background-color: color-mix(in srgb, var(--nf-color-primary) 12%, transparent);
+}
+.inv-radio:focus-visible + .inv-row {
+  outline: 2px solid var(--nf-color-tertiary);
+  outline-offset: 2px;
+}
+.inv-id {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--nf-font-mono);
+}
+.inv-panel {
+  display: none;
+  grid-column: 1;
+  min-width: 0;
+}
+.inv-meter {
+  display: flex;
+  gap: 2px;
+  margin-block: var(--nf-space-2);
+}
+.inv-meter span {
+  flex: 1;
+  height: 0.75rem;
+  border: 1px solid var(--nf-color-border-strong);
+}
+.inv-meter .is-on {
+  background-color: var(--nf-color-primary);
+  border-color: var(--nf-color-primary);
+}
+.inv-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+  gap: var(--nf-space-2);
+}
+.inv-slots span {
+  padding: var(--nf-space-2);
+  border: 1px solid var(--nf-color-border-strong);
+  font-family: var(--nf-font-mono);
+  font-size: var(--nf-text-sm);
+  text-align: center;
+}
+.inv-slots .is-on {
+  background-color: color-mix(in srgb, var(--nf-color-primary) 16%, transparent);
+  border-color: var(--nf-color-primary);
+}
+.inv-confirm > summary {
+  list-style: none;
+}
+.inv-confirm > summary::-webkit-details-marker {
+  display: none;
+}
+.inv-confirm[open] > p {
+  margin-block: var(--nf-space-3);
+  overflow-wrap: anywhere;
+}
+#inv-d1:checked ~ [data-panel='1'],
+#inv-d2:checked ~ [data-panel='2'],
+#inv-d3:checked ~ [data-panel='3'] {
+  display: block;
+}
+@media (min-width: 40rem) {
+  .inv {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+  .inv-panel {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+@media (pointer: coarse) {
+  .inv-row {
+    min-height: 2.75rem;
+  }
+}`;
+
+export const code = `<style>
+${css}
+</style>
+<div class="inv">
+  <input class="inv-radio" type="radio" id="inv-d1" name="inv-device" checked>
+  <label class="inv-row" for="inv-d1">
+    <span class="inv-id">NODE_01</span>
+    <span class="nf-tag nf-tag-primary">ONLINE</span>
+  </label>
+  <input class="inv-radio" type="radio" id="inv-d2" name="inv-device">
+  <label class="inv-row" for="inv-d2">
+    <span class="inv-id">RELAY_07</span>
+    <span class="nf-tag nf-tag-secondary">DEGRADED</span>
+  </label>
+  <input class="inv-radio" type="radio" id="inv-d3" name="inv-device">
+  <label class="inv-row" for="inv-d3">
+    <span class="inv-id">ARCHIVE_03</span>
+    <span class="nf-tag">OFFLINE</span>
+  </label>
+
+  <section class="nf-card inv-panel" data-panel="1" aria-labelledby="inv-h1">
+    <div class="nf-card-header">
+      <h3 class="nf-card-title" id="inv-h1">NODE_01</h3>
+    </div>
+    <div class="nf-card-body">
+      <p>Status ONLINE. Last heartbeat 4 s ago.</p>
+      <p id="inv-m1">Load 7 of 10</p>
+      <div class="inv-meter" role="meter" aria-labelledby="inv-m1" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7">
+        <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span>
+      </div>
+      <p>Slots 4 of 8 populated</p>
+      <div class="inv-slots" role="list" aria-label="Slots">
+        <span class="is-on" role="listitem">A1</span><span class="is-on" role="listitem">A2</span><span class="is-on" role="listitem">B1</span><span class="is-on" role="listitem">B2</span><span role="listitem">C1</span><span role="listitem">C2</span><span role="listitem">D1</span><span role="listitem">D2</span>
+      </div>
+    </div>
+    <div class="nf-card-footer">
+      <details class="inv-confirm">
+        <summary class="nf-button nf-button-danger nf-button-sm">DECOMMISSION</summary>
+        <p>Decommission NODE_01? Its traffic moves to RELAY_07.</p>
+        <button type="button" class="nf-button nf-button-danger nf-button-sm">CONFIRM</button>
+      </details>
+    </div>
+  </section>
+
+  <section class="nf-card inv-panel" data-panel="2" aria-labelledby="inv-h2">
+    <div class="nf-card-header">
+      <h3 class="nf-card-title" id="inv-h2">RELAY_07</h3>
+    </div>
+    <div class="nf-card-body">
+      <p>Status DEGRADED. Two packets dropped in the last minute.</p>
+      <p id="inv-m2">Load 9 of 10</p>
+      <div class="inv-meter" role="meter" aria-labelledby="inv-m2" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9">
+        <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span>
+      </div>
+      <p>Slots 8 of 8 populated</p>
+    </div>
+    <div class="nf-card-footer">
+      <details class="inv-confirm">
+        <summary class="nf-button nf-button-danger nf-button-sm">DECOMMISSION</summary>
+        <p>Decommission RELAY_07? Its traffic moves to NODE_01.</p>
+        <button type="button" class="nf-button nf-button-danger nf-button-sm">CONFIRM</button>
+      </details>
+    </div>
+  </section>
+
+  <section class="nf-card inv-panel" data-panel="3" aria-labelledby="inv-h3">
+    <div class="nf-card-header">
+      <h3 class="nf-card-title" id="inv-h3">ARCHIVE_03</h3>
+    </div>
+    <div class="nf-card-body">
+      <p>Status OFFLINE. Last heartbeat 3 h ago.</p>
+      <p id="inv-m3">Load 0 of 10</p>
+      <div class="inv-meter" role="meter" aria-labelledby="inv-m3" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="nf-card-footer">
+      <p>Offline devices can be removed from the inventory.</p>
+    </div>
+  </section>
+</div>`;
+
+## Example
+
+<ComponentDemo stacked title="Device inventory" code={code}>
+  <style>{css}</style>
+  <div class="inv">
+    <input class="inv-radio" type="radio" id="inv-d1" name="inv-device" checked />
+    <label class="inv-row" for="inv-d1">
+      <span class="inv-id">NODE_01</span>
+      <span class="nf-tag nf-tag-primary">ONLINE</span>
+    </label>
+    <input class="inv-radio" type="radio" id="inv-d2" name="inv-device" />
+    <label class="inv-row" for="inv-d2">
+      <span class="inv-id">RELAY_07</span>
+      <span class="nf-tag nf-tag-secondary">DEGRADED</span>
+    </label>
+    <input class="inv-radio" type="radio" id="inv-d3" name="inv-device" />
+    <label class="inv-row" for="inv-d3">
+      <span class="inv-id">ARCHIVE_03</span>
+      <span class="nf-tag">OFFLINE</span>
+    </label>
+
+    <section class="nf-card inv-panel" data-panel="1" aria-labelledby="inv-h1">
+      <div class="nf-card-header">
+        <h3 class="nf-card-title" id="inv-h1">NODE_01</h3>
+      </div>
+      <div class="nf-card-body">
+        <p>Status ONLINE. Last heartbeat 4 s ago.</p>
+        <p id="inv-m1">Load 7 of 10</p>
+        <div class="inv-meter" role="meter" aria-labelledby="inv-m1" aria-valuemin="0" aria-valuemax="10" aria-valuenow="7">
+          <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span><span></span><span></span>
+        </div>
+        <p>Slots 4 of 8 populated</p>
+        <div class="inv-slots" role="list" aria-label="Slots">
+          <span class="is-on" role="listitem">A1</span><span class="is-on" role="listitem">A2</span><span class="is-on" role="listitem">B1</span><span class="is-on" role="listitem">B2</span><span role="listitem">C1</span><span role="listitem">C2</span><span role="listitem">D1</span><span role="listitem">D2</span>
+        </div>
+      </div>
+      <div class="nf-card-footer">
+        <details class="inv-confirm">
+          <summary class="nf-button nf-button-danger nf-button-sm">DECOMMISSION</summary>
+          <p>Decommission NODE_01? Its traffic moves to RELAY_07.</p>
+          <button type="button" class="nf-button nf-button-danger nf-button-sm">CONFIRM</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="nf-card inv-panel" data-panel="2" aria-labelledby="inv-h2">
+      <div class="nf-card-header">
+        <h3 class="nf-card-title" id="inv-h2">RELAY_07</h3>
+      </div>
+      <div class="nf-card-body">
+        <p>Status DEGRADED. Two packets dropped in the last minute.</p>
+        <p id="inv-m2">Load 9 of 10</p>
+        <div class="inv-meter" role="meter" aria-labelledby="inv-m2" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9">
+          <span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span><span></span>
+        </div>
+        <p>Slots 8 of 8 populated</p>
+      </div>
+      <div class="nf-card-footer">
+        <details class="inv-confirm">
+          <summary class="nf-button nf-button-danger nf-button-sm">DECOMMISSION</summary>
+          <p>Decommission RELAY_07? Its traffic moves to NODE_01.</p>
+          <button type="button" class="nf-button nf-button-danger nf-button-sm">CONFIRM</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="nf-card inv-panel" data-panel="3" aria-labelledby="inv-h3">
+      <div class="nf-card-header">
+        <h3 class="nf-card-title" id="inv-h3">ARCHIVE_03</h3>
+      </div>
+      <div class="nf-card-body">
+        <p>Status OFFLINE. Last heartbeat 3 h ago.</p>
+        <p id="inv-m3">Load 0 of 10</p>
+        <div class="inv-meter" role="meter" aria-labelledby="inv-m3" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="nf-card-footer">
+        <p>Offline devices can be removed from the inventory.</p>
+      </div>
+    </section>
+  </div>
+</ComponentDemo>
+
+## Notes
+
+- **Selection** uses native radios, so arrow keys and screen readers work without script. Visible focus sits on the row (`:focus-visible`), separate from the amber selected state.
+- **Confirmation** is an inline `<details>` disclosure rather than a modal. Use `nf-modal` with a script when the confirmation must interrupt the page.
+- **Meters** are `role="meter"` with `aria-valuenow`; the visible sentence states the same number, so the value is not conveyed by colour or segments alone.
+- **Narrow screens:** the list and detail stack; rows wrap and identifiers break with `overflow-wrap: anywhere`.
+- **Theme:** the recipe uses only theme tokens. Under `nf-theme-renaissance` the selected row and the active meter segments use amber; the danger action keeps its theme's error role.

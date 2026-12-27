@@ -9,6 +9,8 @@ import { documentOverflow, finishAnimations, rect, settle } from './helpers/layo
 
 for (const width of [320, 390, 1024, 1153, 1200, 1280, 1366, 1440]) {
   test(`tooltip demo trigger labels stay on one line at ${width}px`, async ({ page }) => {
+    // Checks nine themes, each waiting on fade-in transitions; slower under full parallel load.
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/components/tooltip/');
     await settle(page);

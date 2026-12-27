@@ -41,9 +41,10 @@ test('page titles include the canonical product and company name', async ({ page
 const EXPECTED_COMPONENTS = ['alert', 'accordion', 'avatar', 'badge', 'breadcrumb', 'button', 'card', 'divider', 'drawer', 'dropdown', 'input', 'input-group', 'modal', 'pagination', 'progress', 'skeleton', 'switch', 'spinner', 'table', 'tabs', 'tag', 'toast', 'tooltip'];
 const EXPECTED_UTILITIES = ['glitch', 'glow', 'layout', 'scanlines'];
 const EXPECTED_GUIDES = ['agents', 'getting-started', 'theming'];
+const EXPECTED_RECIPES = ['device-inventory'];
 
 test('docs build contains exactly the expected pages', () => {
-  const expected = ['/', ...EXPECTED_GUIDES.map((g) => `/${g}/`), ...EXPECTED_COMPONENTS.map((c) => `/components/${c}/`), ...EXPECTED_UTILITIES.map((u) => `/utilities/${u}/`)];
+  const expected = ['/', ...EXPECTED_GUIDES.map((g) => `/${g}/`), ...EXPECTED_COMPONENTS.map((c) => `/components/${c}/`), ...EXPECTED_UTILITIES.map((u) => `/utilities/${u}/`), ...EXPECTED_RECIPES.map((r) => `/recipes/${r}/`)];
   expect([...routes].sort()).toEqual([...expected].sort());
 });
 

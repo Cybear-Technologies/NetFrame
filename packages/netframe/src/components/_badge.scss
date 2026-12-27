@@ -27,28 +27,30 @@
 // Color variants
 // ---------------------------------------------------------------------------
 
+// Solid by default. Hooks let a theme use tinted status markers instead; the
+// fallbacks are the previous solid colours.
 .nf-badge-primary {
-  background-color: var(--nf-color-primary);
-  color: var(--nf-color-on-primary);
-  border-color: var(--nf-color-primary);
+  background-color: var(--nf-badge-primary-bg, var(--nf-color-primary));
+  color: var(--nf-badge-primary-text, var(--nf-color-on-primary));
+  border-color: var(--nf-badge-primary-border, var(--nf-color-primary));
 }
 
 .nf-badge-secondary {
-  background-color: var(--nf-color-secondary);
-  color: var(--nf-color-on-secondary);
-  border-color: var(--nf-color-secondary);
+  background-color: var(--nf-badge-secondary-bg, var(--nf-color-secondary));
+  color: var(--nf-badge-secondary-text, var(--nf-color-on-secondary));
+  border-color: var(--nf-badge-secondary-border, var(--nf-color-secondary));
 }
 
 .nf-badge-tertiary {
-  background-color: var(--nf-color-tertiary);
-  color: var(--nf-color-on-tertiary);
-  border-color: var(--nf-color-tertiary);
+  background-color: var(--nf-badge-tertiary-bg, var(--nf-color-tertiary));
+  color: var(--nf-badge-tertiary-text, var(--nf-color-on-tertiary));
+  border-color: var(--nf-badge-tertiary-border, var(--nf-color-tertiary));
 }
 
 .nf-badge-error {
-  background-color: var(--nf-color-error);
-  color: var(--nf-color-on-error);
-  border-color: var(--nf-color-error);
+  background-color: var(--nf-badge-error-bg, var(--nf-color-error));
+  color: var(--nf-badge-error-text, var(--nf-color-on-error));
+  border-color: var(--nf-badge-error-border, var(--nf-color-error));
 }
 
 .nf-badge-outline {

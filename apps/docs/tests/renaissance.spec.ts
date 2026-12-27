@@ -112,3 +112,39 @@ test('production docs persist Renaissance and quiet only incidental shell effect
   await expect(page.locator('.nf-button-primary').first()).toHaveCSS('background-color', 'rgb(0, 255, 0)');
   expect(errors).toEqual([]);
 });
+
+test('Renaissance status colours apply to alerts and reset inside nested themes', async ({ page }) => {
+  await loadFixture(page, `<section class="nf-theme-renaissance">
+    <div class="nf-alert nf-alert-info" id="info">Info</div>
+    <div class="nf-alert nf-alert-success" id="ok">Saved</div>
+    <div class="nf-theme-noir"><div class="nf-alert nf-alert-info" id="nested">Info</div></div>
+  </section>
+  <div class="nf-theme-noir"><div class="nf-alert nf-alert-info" id="plain">Info</div></div>`);
+  await settle(page);
+  await expect(page.locator('#info')).toHaveCSS('border-inline-start-color', 'rgb(118, 201, 193)');
+  await expect(page.locator('#ok')).toHaveCSS('border-inline-start-color', 'rgb(185, 206, 112)');
+  const edge = (id: string) => page.locator(`#${id}`).evaluate((el) => getComputedStyle(el).borderInlineStartColor);
+  expect(await edge('nested')).toBe(await edge('plain'));
+});
+
+test('Renaissance status badges are tinted, readable and reset inside nested themes', async ({ page }) => {
+  const badges = ['primary', 'secondary', 'tertiary', 'error'];
+  const markup = badges.map((v) => `<span class="nf-badge nf-badge-${v}" id="b-${v}">${v}</span>`).join('');
+  await loadFixture(page, `<section class="nf-theme-renaissance">${markup}<div class="nf-theme-noir"><span class="nf-badge nf-badge-primary" id="nested">n</span></div></section>
+    <div class="nf-theme-noir"><span class="nf-badge nf-badge-primary" id="plain">n</span></div>`);
+  await settle(page);
+  const contrast = (id: string) => page.locator(`#${id}`).evaluate((el) => {
+    const parse = (c: string) => c.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number);
+    const lum = ([r, g, b]: number[]) => {
+      const [R, G, B] = [r, g, b].map((v) => { const x = (v ?? 0) / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * R! + 0.7152 * G! + 0.0722 * B!;
+    };
+    const s = getComputedStyle(el);
+    const [hi, lo] = [lum(parse(s.color)), lum(parse(s.backgroundColor))].sort((a, b) => b - a) as [number, number];
+    return (hi + 0.05) / (lo + 0.05);
+  });
+  for (const v of badges) expect(await contrast(`b-${v}`), `badge ${v}`).toBeGreaterThanOrEqual(4.5);
+  await expect(page.locator('#b-primary')).toHaveCSS('background-color', 'rgb(64, 52, 25)');
+  expect(await page.locator('#nested').evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe(await page.locator('#plain').evaluate((el) => getComputedStyle(el).backgroundColor));
+});

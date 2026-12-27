@@ -125,6 +125,7 @@ test('alerts use opaque surfaces with readable text and links in all palettes', 
   }
   for (const [variant, token] of Object.entries({ info: 'tertiary', success: 'primary', warning: 'secondary', error: 'error' })) {
     const expected = variant === 'success' ? 'var(--nf-color-success, var(--nf-color-primary))'
+      : variant === 'info' ? 'var(--nf-color-info, var(--nf-color-tertiary))'
       : variant === 'warning' ? 'var(--nf-color-status-warning, var(--nf-color-secondary))'
       : `var(--nf-color-${token})`;
     assert.equal(rules.get(`.nf-alert-${variant}`)['border-inline-start-color'], expected);
