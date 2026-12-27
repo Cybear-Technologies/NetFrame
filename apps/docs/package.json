@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
-    "@phosphor-icons/web": "^2.1.1",
+    "@phosphor-icons/web": "^2.1.2",
     "astro": "^7.5.3",
     "netframe": "workspace:*"
   },

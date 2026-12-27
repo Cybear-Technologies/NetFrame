@@ -919,7 +919,7 @@ hr {
   }
   .nf-range {
     height: 2.75rem;
-    background: linear-gradient(var(--nf-color-surface-highest), var(--nf-color-surface-highest)) center/100% 2px no-repeat;
+    background: linear-gradient(var(--nf-color-surface-highest), var(--nf-color-surface-highest)) center / 100% 2px no-repeat;
   }
   .nf-range::-webkit-slider-thumb {
     width: 1.5rem;
@@ -2551,7 +2551,7 @@ hr {
 
 .nf-skeleton-image {
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
 }
 
 @keyframes nf-shimmer {
