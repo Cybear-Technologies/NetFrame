@@ -122,12 +122,18 @@ test('Sass consumers can @use the shipped sources via pkg: and relocate fonts', 
   assert.match(mixins, /\.x\s*\{[^}]*box-shadow/);
 });
 
+// npm <=11 prints an array; npm 12 prints an object keyed by package name.
+function packEntry(out) {
+  const parsed = JSON.parse(out);
+  return Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0];
+}
+
 test('npm tarball contains compiled CSS, fonts and Sass sources', () => {
   const out = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], {
     cwd: ROOT,
     encoding: 'utf8',
   });
-  const files = new Set(JSON.parse(out)[0].files.map((f) => f.path));
+  const files = new Set(packEntry(out).files.map((f) => f.path));
   for (const required of [
     'package.json',
     'README.md',
@@ -178,9 +184,9 @@ test('release changelog configuration supplies the canonical repository', () => 
 test('a real packed installation resolves CSS, fonts and Sass without workspace links', (t) => {
   const consumer = fs.mkdtempSync(path.join(os.tmpdir(), 'netframe-packed-'));
   t.after(() => fs.rmSync(consumer, { recursive: true, force: true }));
-  const packed = JSON.parse(execFileSync('npm', [
+  const packed = packEntry(execFileSync('npm', [
     'pack', '--json', '--ignore-scripts', '--pack-destination', consumer,
-  ], { cwd: ROOT, encoding: 'utf8' }))[0];
+  ], { cwd: ROOT, encoding: 'utf8' }));
   fs.writeFileSync(path.join(consumer, 'package.json'), JSON.stringify({ private: true }));
   execFileSync('npm', [
     'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
